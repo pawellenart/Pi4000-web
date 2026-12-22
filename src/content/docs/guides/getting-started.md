@@ -1,0 +1,81 @@
+---
+title: Getting started
+description: From the SD card image to a running Amiga on the Raspberry Pi.
+---
+
+## What you need
+
+- A [supported Raspberry Pi](/hardware/models/): 3A+, 3B, 3B+, Zero 2 W, 4, 400 or 500
+- A microSD card of 8 GB or more. Everything on it will be erased
+- An HDMI monitor or TV, a USB keyboard and a USB mouse
+- For most Amiga software, [your own Kickstart ROM](/guides/kickstart/) and Workbench disks
+
+## 1. Write the card
+
+1. [Download](/download/) the image, `Pi4000v….img.xz`. You do not need to unpack it.
+2. Write it to the card with the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) (Operating System → Use
+   custom) or [balenaEtcher](https://etcher.balena.io/).
+3. If the Imager offers to apply OS settings, answer **No**. Pi4000 is not Linux and does not read them.
+4. If Windows then offers to format the card, choose **Cancel**.
+
+## 2. Start it for the first time
+
+Put the card into the Pi, connect the monitor and keyboard, and then the power.
+
+Pi4000 now makes the data partition **PI4000** on the rest of the card and copies the starter files into it. This takes a
+few seconds.
+
+:::caution
+Do not switch off until the welcome window appears.
+:::
+
+![The welcome window, which lists the folders for your own files](../../../assets/welcome.png)
+
+Press Enter on **Continue**. The Amiga is running, with the free AROS.
+
+:::tip[No picture?]
+A Pi 4, 400 or 500 has two HDMI sockets, and Pi4000 uses only one of them. Try the other one.
+:::
+
+## 3. Add your own files
+
+[Switch off](#switch-off-properly), put the card into your PC and open the drive **PI4000**:
+
+| Your file | Goes into |
+| --- | --- |
+| Kickstart ROMs | `amiga/rom` |
+| Floppies (`.adf`) | `amiga/adf` |
+| Hard disk images (`.hdf`) | `amiga/hdf` |
+| Folders to use as hard disks | `amiga/hdd` |
+| CD images | `amiga/iso` |
+
+With [WLAN](/guides/network/) you can also do this without taking the card out.
+
+## 4. Choose them
+
+Put the card back into the Pi and start it.
+
+| Keys | Opens |
+| --- | --- |
+| **F11** or **Ctrl + Esc** | Settings, such as [Kickstart](/guides/kickstart/) and [hard disks](/guides/disks-and-workbench/) |
+| **F12** or **Ctrl + Tab** | Floppies |
+
+On a Pi 400, use the ones with Ctrl. In the menus, Up and Down choose, Left and Right change a value, Enter does it and Esc
+goes back.
+
+:::note
+Settings only last after **F11 → Save**. For some of them, the Pi then restarts.
+:::
+
+## Switch off properly
+
+Press **F11 → Power off**, or Ctrl + F10 (Fn + F10 on the Pi 400), and wait for **You can switch off now**. If you pull the
+power earlier, the last changes can be lost.
+
+On the PC, eject the card before you take it out.
+
+## Next
+
+- [Set up your Kickstart ROM](/guides/kickstart/)
+- [Install Workbench or use a hard disk you already have](/guides/disks-and-workbench/)
+- [Get smooth scrolling, sound and controllers](/guides/picture-sound-controllers/)

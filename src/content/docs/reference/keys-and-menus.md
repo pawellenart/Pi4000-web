@@ -1,0 +1,48 @@
+---
+title: Keys and menus
+description: All Pi4000 key combinations and what is in the F11 settings menu.
+---
+
+## Keys
+
+| Key | Function |
+| --- | --- |
+| **F11** or **Ctrl + Esc** | Settings |
+| **F12** or **Ctrl + Tab** | Floppy menu (keys 1 to 4 choose DF0 to DF3) |
+| **Shift + F11** or **Ctrl + Shift + Esc** | Pause or resume the Amiga |
+| **Ctrl + both Amiga keys** (Windows keys) | Amiga reset |
+| **Ctrl + left Alt + F11** | Amiga reset |
+| **Ctrl + left Shift + F11** or **Ctrl + left Shift + Backspace** | Restart the whole Pi |
+| **Ctrl + F10** or **Fn + F10** (Pi 400) | Power off |
+| **Print** | Screenshot into `amiga/scr` |
+
+In the menus, Up and Down choose, Left and Right change a value, and Enter or Space does it. Esc or Backspace goes one step
+back, and F11 or F12 closes the menu at once.
+
+**No right Windows key?** On keyboards such as the Pi 400's, **F11 → System → Right Ctrl → Right Amiga** turns the right
+Ctrl key into the right Amiga key.
+
+The keys are also listed on screen, in **F11 → Help → Keys**.
+
+![The list of keys in the Help menu](../../../assets/help-keys.png)
+
+## Settings (F11)
+
+| Area | What is in it |
+| --- | --- |
+| System | Kickstart, CPU speed, Pi clock and temperature, AGA or ECS, PAL or NTSC, Amiga reset |
+| Memory | Chip RAM and Fast RAM, each free and total |
+| Display | Scanlines, CRT mask, size, scale, brightness, gamma, flicker fixer, HDMI output |
+| Drives | Floppy drives and turbo, hard disks DH0 to DH3, CD drive, new hard disk |
+| Controller | Amiga port, button mapping, autofire, keyboard joystick, mouse speed, menu button |
+| Bluetooth | Search for, pair and show controllers |
+| WLAN | On or off, network, status, file page address, network share |
+| Sound | Output, volume, stereo, audio filter, channels |
+| Menu | Language: English or German |
+
+Below them are the actions:
+
+- **Save** keeps the settings. After some changes the Pi restarts, and the menu then shows "+ restart".
+- **Defaults** goes back to the settings of a new card.
+- **Restart** restarts without saving.
+- **Power off** finishes writing and tells you when you can switch off.

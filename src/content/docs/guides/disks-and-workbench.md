@@ -1,0 +1,61 @@
+---
+title: Floppies, hard disks and Workbench
+description: Use ADF and HDF files with Pi4000, install Workbench 3.1 and run games.
+---
+
+## Floppies
+
+Copy `.adf` files into `amiga/adf`. Subfolders are fine.
+
+**F12** opens the floppy menu. Left and Right choose the drive, Up and Down the disk, and Enter inserts it.
+`< new blank disk >` makes an empty one.
+
+![The floppy menu](../../../assets/menu-f12.png)
+
+- **Saving works.** Whatever the Amiga writes goes into the `.adf` file a few seconds later. Keep a copy of disks that
+  matter to you.
+- **Games on several disks:** put disk 2 into DF1, or change the disk in DF0 when the game asks.
+- **Size:** a normal disk is exactly 901120 bytes and an HD disk 1802240 bytes. Other sizes are not shown.
+- **Long names:** keep file and folder names to 63 characters, including `.adf`.
+
+## Hard disks
+
+Pi4000 takes up to four hard disks, DH0 to DH3. **DH0 starts the system.** Each can be one of two kinds:
+
+| Kind | Example | In the menu | Good for |
+| --- | --- | --- | --- |
+| Image | `amiga/hdf/Work.hdf` | `Work.hdf` | Complete systems, existing WinUAE images |
+| Folder | `amiga/hdd/Work/` | `[Work]` | Swapping files with the PC |
+
+### Use one you already have
+
+1. Copy it onto the card as in the table.
+2. Press **F11 → Drives → DH0**, then Left or Right until it is shown.
+3. Choose **Save**. The Pi restarts from it.
+
+A system made for another Amiga may need another Kickstart. AmigaOS 3.2 needs its own 3.2 ROM, and Workbench 3.1 goes with
+Kickstart 3.1.
+
+## Install Workbench 3.1
+
+You need Kickstart 3.1, already [chosen in the menu](/guides/kickstart/), and the Workbench 3.1 floppies as `.adf` files in
+`amiga/adf`.
+
+1. Press **F11 → Drives → New hard disk**. Left and Right set the size, and 500 MB is plenty. Press **Enter** and wait until
+   `Neu1.hdf made` is shown.
+2. Set **DH0** to `Neu1.hdf` and choose **Save**. The Pi restarts.
+3. Press **F12** and insert the `Install` disk in DF0. If the Amiga does not start from it, choose **RESET** in the same menu.
+4. Click the unformatted DH0 icon once, hold the right mouse button and choose **Icons → Format Disk**. Name it `System`,
+   switch **Fast File System** on and choose **Quick Format**.
+5. Open the `Install` disk and start the installation. Change disks with F12 when it asks for one.
+6. At the end, remove the floppy and reset. The Amiga starts from DH0.
+
+You do not need HDToolBox or partitions. The wording differs a little between Workbench versions.
+
+To install AmigaOS from a CD, see [CD-ROM drive](/guides/cd-rom/#install-amigaos-from-a-cd).
+
+## Games
+
+- **Installed with WHDLoad:** these games cause the least trouble.
+- **Runs too fast:** set **F11 → System → CPU speed** to `68020` or `68000`.
+- **Does not load from floppy:** switch off **F11 → Drives → Floppy turbo**.

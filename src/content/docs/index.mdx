@@ -1,40 +1,89 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Pi4000
+description: Pi4000 turns a Raspberry Pi into a standalone Amiga 4000. No Linux, no real Amiga, no PiStorm.
+template: splash
+head:
+  - tag: title
+    content: Pi4000, an Amiga 4000 on your Raspberry Pi
 hero:
-  tagline: Congrats on setting up a new Starlight project!
+  title: Your Raspberry Pi, now an Amiga 4000
+  tagline: Pi4000 starts straight from the SD card. No Linux, no real Amiga, no PiStorm.
   image:
-    file: ../../assets/houston.webp
+    # As HTML, because Starlight crops picture files to a square here.
+    html: <img src="/boot-screen.png" width="800" height="534" alt="The Pi4000 start picture, a red and white checked ball" />
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Download
+      link: /download/
+      icon: down-arrow
+    - text: Get started
+      link: /guides/getting-started/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+import menu from '../../assets/menu-f11.png';
+import sysinfo from '../../assets/sysinfo.png';
 
-## Next steps
+## What you get
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
+<CardGrid>
+	<Card title="A fast 68040 with AGA">
+		Emu68 runs the Amiga code on the Pi's processor, and AGA-Storm provides the chipset. There is up to 2 MB of Chip RAM
+		and plenty of Fast RAM.
 	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
+	<Card title="Smooth PAL scrolling">
+		50 Hz over HDMI for PAL and 60 Hz for NTSC, with scanlines, a CRT mask and a flicker fixer on most models.
 	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
+	<Card title="Floppies, hard disks and CDs">
+		Use your `.adf`, `.hdf` and `.iso` files, or let the Amiga use a plain folder on the SD card as a hard disk.
 	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
+	<Card title="WLAN, for you and the Amiga">
+		On the Pi 3 and Pi 4 families, copy files from your PC or phone over the network, and take the Amiga itself online.
+		Raspberry Pi 500 WLAN support is currently in beta.
 	</Card>
 </CardGrid>
+
+## Everything is one key away
+
+<div class="split">
+	<Image src={menu} alt="The Pi4000 settings menu, open at Display" />
+	<div>
+
+**F11** opens the settings and **F12** the floppies, while the Amiga waits. Choose a Kickstart, make a new hard disk, join
+your WLAN or pair a controller without going near a PC.
+
+The settings are stored in the same format as WinUAE and Amiberry.
+
+[All keys and menus](/reference/keys-and-menus/)
+
+	</div>
+</div>
+
+## Which Raspberry Pi?
+
+<div class="split">
+	<div>
+
+| Model | State |
+| --- | --- |
+| Pi 3A+, 3B, 3B+, Zero 2 W | Supported |
+| Pi 4, Pi 400 | Supported |
+| Pi 500 | Supported (beta) |
+| Pi 5 | Not yet supported |
+
+One image fits all supported models and picks the right kernel by itself. [Compare the models](/hardware/models/)
+
+	</div>
+	<Image src={sysinfo} alt="SysInfo on Pi4000 showing a 68040 with FPU and the AGA chipset" />
+</div>
+
+## Ready in four steps
+
+1. Write the image to an SD card.
+2. Start the Pi. It prepares the card and starts the free AROS.
+3. Copy your own Kickstart ROM and disks onto the card.
+4. Choose them with F11 and F12.
+
+<LinkButton href="/guides/getting-started/" icon="right-arrow">Read the guide</LinkButton>
