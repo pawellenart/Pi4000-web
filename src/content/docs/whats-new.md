@@ -1,0 +1,82 @@
+---
+title: What's new
+description: The changes that matter to you, version by version, since v1.42.
+---
+
+This page is a short version. If there is a newer one, you find it under
+[latest release](https://github.com/simplemusic-repo/Pi4000/releases/latest). Every small change is in the
+[changelog](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/CHANGELOG.md).
+
+To get a new version, see [Updating](/guides/updating/).
+
+## v1.54
+
+- **LEDs in your own case.** A power, a drive and a WLAN LED on the Pi's pins, on the Pi 3, 4 and 400. Not tested with real
+  LEDs yet. [How to set them up](/guides/leds/)
+- **WaitNet.** This Shell command waits until WLAN is connected, so that a network drive is not mounted too early. Not tested
+  on a real Pi yet. [How to use it](/guides/network/#mount-a-network-drive-at-the-start)
+
+## v1.53
+
+- **Chip RAM speed.** You can choose the A4000's real 7 MHz, or Fast.
+  [What it does](/guides/disks-and-workbench/#slow-programs-on-the-workbench)
+- **Many resets no longer use up memory.** Before, after many Amiga resets no floppy could be inserted any more. This was fixed
+  on all models.
+
+## v1.52
+
+- **CPUSpeed.** This Shell command slows down a single WHDLoad game, while the Workbench stays at full speed. Not tested on a
+  real Pi yet. [How to use it](/guides/disks-and-workbench/#cpu-speed-for-one-game)
+
+## v1.51
+
+- **AmigaVision and similar disks.** They stopped with "No disk present in device DH0". A user confirmed that AmigaVision now
+  starts.
+- **Raspberry Pi 500.** It is no longer experimental, starts about 3.5 seconds faster, and has WLAN as a beta.
+
+## v1.50
+
+- **The F11 menu by controller.** Choose a button that opens it, under **F11 → Controller → Menu button**.
+- **Network share on the Mac.** Files no longer appear and disappear in the Finder.
+- **The menu is never cut off**, also when a game uses only a small picture.
+
+## v1.49
+
+- **Pi 400 with a grey screen.** Some of them showed only the background colour. This is fixed.
+- **Bigger hard disks.** New hard disk files of 1 GiB or more can be used in full with Kickstart 3.1.
+- **The right Kickstart.** If two ROMs had almost the same name, the wrong one could start.
+
+## v1.48
+
+- **CD0 automatic.** The CD drive is there without installing anything on the Amiga. Not tested on a real Pi yet.
+  [How to use it](/guides/cd-rom/#the-simplest-way)
+
+## v1.47
+
+- **The Amiga's own address** in your home network, so that other devices can reach it. Only partly proven.
+  [How to use it](/guides/network/#let-other-devices-reach-the-amiga)
+- **The clock works again** with `SetClock` and at the start.
+
+## v1.46
+
+- **Update file.** From here on you can update without writing the whole card.
+
+## v1.45
+
+- **Faster sprites**, and screenshots of large Picasso96 screens.
+
+## v1.44
+
+- **Raspberry Pi 500.** The normal image now also starts on it.
+- **Kickstart 3.1 of the A4000** starts. Before, the screen stayed black.
+- **State of the Art**, the demo by Spaceballs, is drawn correctly.
+- **Right Ctrl as the right Amiga key**, for keyboards such as the Pi 400's.
+
+## v1.43
+
+- **Network for the Amiga.** Surf, use FTP and mail from the Amiga over the Pi's WLAN.
+  [How to set it up](/guides/network/#take-the-amiga-online)
+
+## v1.42
+
+- **A CD-ROM drive** for `.iso` and `.cue` with `.bin`. [How to use it](/guides/cd-rom/)

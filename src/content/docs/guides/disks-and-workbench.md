@@ -27,6 +27,8 @@ Pi4000 takes up to four hard disks, DH0 to DH3. **DH0 starts the system.** Each 
 | Image | `amiga/hdf/Work.hdf` | `Work.hdf` | Complete systems, existing WinUAE images |
 | Folder | `amiga/hdd/Work/` | `[Work]` | Swapping files with the PC |
 
+![The Drives page, with an image as DH0 and the tools folder as DH1](../../../assets/menu-drives.png)
+
 ### Use one you already have
 
 1. Copy it onto the card as in the table.
@@ -82,5 +84,7 @@ ExecuteCleanup=CPUSpeed RESTORE
 ## Slow programs on the Workbench
 
 As on a real A4000, the CPU reaches Chip RAM only at 7 MHz. This makes some programs slow, for example when unpacking files.
-Since v1.53 you can set **F11 → System → Chip RAM speed** to **Fast**. Some games and demos may then run differently, and how
-much it helps has not been measured on a real Pi yet.
+Since v1.53 you can set **F11 → System → Chip RAM speed** to **Fast**. Some games and demos may then run differently.
+
+Do not expect too much from it yet: the one user who reported back tried it with the program Amelinium and saw no difference
+([issue 24](https://github.com/simplemusic-repo/Pi4000/issues/24)).

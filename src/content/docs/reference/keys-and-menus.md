@@ -28,6 +28,10 @@ The keys are also listed on screen, in **F11 → Help → Keys**.
 
 ## Settings (F11)
 
+![The settings menu, open at System](../../../assets/menu-f11.png)
+
+You can [try this menu](/#menu) on the start page. It explains every row.
+
 | Area | What is in it |
 | --- | --- |
 | System | Kickstart, CPU speed, Chip RAM speed, Pi clock and temperature, AGA or ECS, PAL or NTSC, Amiga reset |
@@ -43,6 +47,7 @@ The keys are also listed on screen, in **F11 → Help → Keys**.
 Below them are the actions:
 
 - **Save** keeps the settings. After some changes the Pi restarts, and the menu then shows "+ restart".
-- **Defaults** goes back to the settings of a new card.
+- **Defaults** goes back to the settings of a new card. Choose **Save** afterwards to keep them.
 - **Restart** restarts without saving.
 - **Power off** finishes writing and tells you when you can switch off.
+- **Close** closes the menu, and **Help** shows the folders, the keys and how to set up the graphics card.

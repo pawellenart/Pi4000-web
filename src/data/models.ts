@@ -1,0 +1,65 @@
+// What works on which Raspberry Pi. Shown on the start page and on /hardware/models/.
+export const features = [
+	'HDMI picture and sound',
+	'Headphone jack',
+	'USB sound card',
+	'USB keyboard and mouse',
+	'USB controllers',
+	'Bluetooth controllers',
+	'WLAN',
+	'CRT effects',
+	'Graphics card (RTG)',
+	'LEDs in your own case',
+];
+
+/** yes = works, part = beta or not tested, no = missing */
+export type State = ['yes' | 'part' | 'no', string];
+
+export interface Model {
+	id: string;
+	name: string;
+	state: string;
+	text: string;
+	works: State[];
+	href?: string;
+	link?: string;
+}
+
+const yes: State = ['yes', 'Yes'];
+const untested: State = ['part', 'Not tested yet'];
+const notYet: State = ['no', 'Not yet'];
+
+export const models: Model[] = [
+	{
+		id: 'pi3',
+		name: 'Pi 3A+, 3B, 3B+',
+		state: 'Supported',
+		text: 'The Pi 3B uses the 2.4 GHz WLAN band only.',
+		works: [yes, yes, untested, yes, yes, yes, yes, yes, ['yes', '8, 16 and 32 bit'], untested],
+	},
+	{
+		id: 'zero',
+		name: 'Zero 2 W',
+		state: 'Supported',
+		text: 'It can also drive an old TV over composite.',
+		works: [yes, ['no', 'No jack'], yes, yes, yes, yes, yes, yes, ['yes', '8, 16 and 32 bit'], untested],
+		href: 'https://github.com/simplemusic-repo/Pi4000/blob/main/docs/ZERO2W-COMPOSITE-USB-AUDIO.md',
+		link: 'Notes on composite and USB sound',
+	},
+	{
+		id: 'pi4',
+		name: 'Pi 4, Pi 400',
+		state: 'Supported',
+		text: 'Only one of the two HDMI sockets is used. If there is no picture, try the other one.',
+		works: [yes, ['no', 'No sound there'], yes, yes, untested, yes, yes, yes, ['yes', '8, 16 and 32 bit'], untested],
+	},
+	{
+		id: 'pi500',
+		name: 'Pi 500',
+		state: 'Supported',
+		text: 'WLAN is still a beta. Only one of the two HDMI sockets is used.',
+		works: [yes, ['no', 'No jack'], untested, yes, untested, notYet, ['part', 'Beta'], notYet, ['yes', '16 and 32 bit'], notYet],
+		href: '/hardware/pi-500/',
+		link: 'More about the Pi 500',
+	},
+];

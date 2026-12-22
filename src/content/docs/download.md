@@ -5,7 +5,9 @@ description: Get the Pi4000 image for the Raspberry Pi, and find out which file 
 
 Pi4000 is free. All versions are on the project's GitHub page:
 
-**[Download the latest release](https://github.com/simplemusic-repo/Pi4000/releases/latest)**
+<p class="cta"><a class="button primary" href="https://github.com/simplemusic-repo/Pi4000/releases/latest">Go to the latest release</a></p>
+
+On that page, open **Assets** and click the file you need.
 
 ## Which file
 
@@ -26,7 +28,7 @@ ROM](/guides/kickstart/).
 
 ## What has changed
 
-Each release lists its changes. The whole history is in the
+See [What's new](/whats-new/) for the short version. The whole history is in the
 [changelog](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/CHANGELOG.md).
 
 ## Next

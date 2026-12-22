@@ -72,6 +72,8 @@ Settings only last after **F11 → Save**. For some of them, the Pi then restart
 Press **F11 → Power off**, or Ctrl + F10 (Fn + F10 on the Pi 400), and wait for **You can switch off now**. If you pull the
 power earlier, the last changes can be lost.
 
+![A small window says that Pi4000 is switching off and saving the drives](../../../assets/menu-off.png)
+
 On the PC, eject the card before you take it out.
 
 ## Next

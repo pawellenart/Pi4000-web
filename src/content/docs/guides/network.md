@@ -6,13 +6,16 @@ description: Copy files to Pi4000 over WLAN and take the Amiga online.
 WLAN does two things: it lets you copy files to the SD card from another device, and it connects the Amiga itself.
 
 :::note[Raspberry Pi 500]
-WLAN on the Pi 500 is in beta since v1.51, and the Amiga's own network has not been tested there. See [Raspberry Pi 500](/hardware/pi-500/#wlan).
+WLAN on the Pi 500 is a beta since v1.51. Check big files after copying. The Amiga's own network has not been tested there. See [Raspberry Pi 500](/hardware/pi-500/#wlan).
 :::
 
 ## Connect to WLAN
 
 1. Press **F11 → WLAN** and switch it on.
 2. Open **Network**, choose yours and enter the password.
+
+   ![The list of networks](../../../assets/menu-wlan-list.png)
+
 3. Wait until the status says **connected**.
 
 ![The WLAN page of the settings menu](../../../assets/menu-wlan.png)
@@ -72,8 +75,25 @@ In this mode the Amiga cannot reach the Pi's own file page and share. If your ro
 
 ## Mount a network drive at the start
 
-The Amiga is ready after a few seconds, but WLAN needs 5 to 15 seconds to connect. If you mount a network drive in
-`S:User-Startup`, put `Wait 15` before it.
+The Amiga is ready after a few seconds, but WLAN needs 5 to 15 seconds to connect. A network drive in `S:User-Startup` then
+comes too early.
+
+The Shell command `WaitNet` (since v1.54) waits until WLAN is connected, for 30 seconds at most. It has been tested on a PC
+bench, but not on a real Pi yet.
+
+1. Press **F11 → Drives**, set a free drive such as DH1 to `[tools]`, then **Save**.
+2. In a Shell, type `copy tools:waitnet/WaitNet C:`
+3. In `S:User-Startup`, put these lines after the network block, with your mount command in the middle:
+
+```
+WaitNet
+If NOT WARN
+  ; mount your network drive here
+EndIf
+```
+
+`WaitNet 60` waits for up to 60 seconds. If the folder `waitnet` is missing, see [Updating](/guides/updating/). With an older
+version, put `Wait 15` before the mount command instead.
 
 ## If it does not work
 
@@ -85,5 +105,6 @@ Steps 2 and 3 with these addresses are for **Behind the Pi**.
 
 A user reports that WLAN sometimes does not connect after several restarts, with messages such as a wrong password
 ([issue 29](https://github.com/simplemusic-repo/Pi4000/issues/29)). Waiting a few minutes helped there.
- More details are in the
+
+More details are in the
 [technical notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/NETWORK.md).

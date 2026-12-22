@@ -1,0 +1,236 @@
+---
+// Start page: Pi4000's start picture, alive. The ball is drawn pixel by pixel on a canvas.
+const { hero } = Astro.locals.starlightRoute.entry.data;
+---
+
+<div class="scene not-content" id="scene">
+	<canvas aria-hidden="true"></canvas>
+	<div class="inner">
+		<div class="copy">
+			<h1 id="_top">{hero?.title}</h1>
+			<p class="lead" set:html={hero?.tagline} />
+			<div class="actions">
+				<a class="button primary" href="/download/">Download</a>
+				<a class="button" href="/guides/getting-started/">Get started</a>
+			</div>
+			<p class="fits">Free. One image for the Raspberry Pi 3A+, 3B, 3B+, Zero 2 W, 4, 400 and 500.</p>
+		</div>
+		<div class="stage"></div>
+	</div>
+	<div class="status">
+		<span><span class="wide">Emu68 AGA · </span>Amiga in your pocket</span>
+		<button type="button" id="ball-pause" hidden>Pause ball</button>
+	</div>
+</div>
+
+<script>
+	const scene = document.getElementById('scene')!;
+	const canvas = scene.querySelector('canvas')!;
+	const stage = scene.querySelector('.stage')!;
+	const button = document.getElementById('ball-pause') as HTMLButtonElement;
+	const ctx = canvas.getContext('2d')!;
+
+	const TILT = (-17 * Math.PI) / 180;
+	const STEP = Math.PI / 8;
+	const BLACK_SKY = [5, 5, 18];
+	const LOW_SKY = [16, 12, 34];
+
+	let px = 3; // screen pixels per picture pixel
+	let W = 0, H = 0, r = 0, floor = 0, left = 0, right = 0, high = 0;
+	let back: HTMLCanvasElement;
+	let ball: HTMLCanvasElement, ballCtx: CanvasRenderingContext2D, image: ImageData;
+	let lat: Int8Array, lon: Float32Array, light: Float32Array;
+
+	/** Everything about the ball that does not change while it turns. */
+	function makeBall() {
+		const d = r * 2;
+		ball = document.createElement('canvas');
+		ball.width = ball.height = d;
+		ballCtx = ball.getContext('2d')!;
+		image = ballCtx.createImageData(d, d);
+		lat = new Int8Array(d * d);
+		lon = new Float32Array(d * d);
+		light = new Float32Array(d * d);
+		for (let j = 0; j < d; j++)
+			for (let i = 0; i < d; i++) {
+				const x = (i + 0.5 - r) / r, y = (r - j - 0.5) / r, q = x * x + y * y, k = j * d + i;
+				if (q > 1) { lat[k] = -1; continue; }
+				const z = Math.sqrt(1 - q);
+				const tx = x * Math.cos(TILT) - y * Math.sin(TILT);
+				const ty = x * Math.sin(TILT) + y * Math.cos(TILT);
+				lat[k] = Math.floor((Math.asin(Math.max(-1, Math.min(1, ty))) + Math.PI / 2) / STEP);
+				lon[k] = Math.atan2(tx, z) + Math.PI * 2;
+				// seven steps of light from the upper left, as in the start picture
+				const l = Math.max(0, -0.5 * x + 0.58 * y + 0.64 * z);
+				light[k] = 0.34 + 0.66 * Math.min(1, Math.round(l * 6.6) / 6);
+			}
+	}
+
+	function makeBack() {
+		back = document.createElement('canvas');
+		back.width = W;
+		back.height = H;
+		const b = back.getContext('2d')!;
+		const horizon = Math.round(H * 0.8);
+		for (let y = 0; y < H; y++) {
+			const t = Math.floor((Math.min(1, y / horizon)) * 12) / 12;
+			b.fillStyle = `rgb(${BLACK_SKY.map((c, i) => Math.round(c + (LOW_SKY[i] - c) * t)).join()})`;
+			b.fillRect(0, y, W, 1);
+		}
+		const cx = Math.round((left + right) / 2);
+		const depth = H - horizon;
+		b.fillStyle = '#2a2768';
+		// lines running away from you: filled from one row to the next, so that flat ones have no gaps
+		const at = (n: number, y: number) => cx + n * (26 + (y / depth) * 44);
+		for (let n = -30; n <= 30; n++)
+			for (let y = 0; y < depth; y++) {
+				const p = Math.round(at(n, y)), q = Math.round(at(n, y + 1));
+				if (Math.max(p, q) >= 0 && Math.min(p, q) < W) b.fillRect(Math.min(p, q), horizon + y, Math.max(1, Math.abs(q - p)), 1);
+			}
+		for (let n = 0; n < 6; n++) b.fillRect(0, horizon + Math.round(depth * (n / 6) ** 1.6), W, 1);
+	}
+
+	function layout() {
+		const s = scene.getBoundingClientRect(), g = stage.getBoundingClientRect();
+		px = s.width < 700 ? 2 : 3;
+		W = canvas.width = Math.ceil(s.width / px);
+		H = canvas.height = Math.ceil(s.height / px);
+		left = Math.round((g.left - s.left) / px);
+		right = Math.round((g.right - s.left) / px);
+		const top = Math.round((g.top - s.top) / px), bottom = Math.round((g.bottom - s.top) / px);
+		r = Math.max(20, Math.round(Math.min((right - left) * 0.27, (bottom - top) * 0.32)));
+		floor = bottom - Math.round(r * 0.14);
+		high = Math.max(8, floor - top - 2 * r);
+		makeBall();
+		makeBack();
+		x = Math.min(Math.max(x || (left + right) / 2, left + r), right - r);
+	}
+
+	let x = 0, dir = 1, spin = 0.3, phase = 0.32, kick = 0;
+
+	function draw() {
+		const d = r * 2, data = image.data;
+		for (let k = 0; k < d * d; k++) {
+			if (lat[k] < 0) continue;
+			const red = (lat[k] + Math.floor((lon[k] + spin) / STEP)) & 1, l = light[k], o = k * 4;
+			data[o] = (red ? 236 : 246) * l;
+			data[o + 1] = (red ? 27 : 246) * l;
+			data[o + 2] = (red ? 27 : 250) * l;
+			data[o + 3] = 255;
+		}
+		ballCtx.putImageData(image, 0, 0);
+		ctx.drawImage(back, 0, 0);
+		const lift = Math.abs(Math.sin(phase * Math.PI)) * high;
+		const wide = r * (1 - (lift / high) * 0.28);
+		ctx.fillStyle = '#04040c';
+		for (let j = -5; j <= 5; j++) {
+			const w = Math.round(wide * Math.sqrt(1 - (j / 5.5) ** 2));
+			ctx.fillRect(Math.round(x) - w, floor + Math.round((j * r) / 42), 2 * w, Math.ceil(r / 42));
+		}
+		ctx.drawImage(ball, Math.round(x) - r, Math.round(floor - lift) - d);
+	}
+
+	let last = 0, frame = 0, visible = true, running = false;
+	const still = matchMedia('(prefers-reduced-motion: reduce)');
+	let paused = still.matches;
+
+	function tick(now: number) {
+		const dt = Math.min(0.05, (now - last) / 1000 || 0);
+		last = now;
+		const speed = 1 + kick;
+		kick = Math.max(0, kick - dt * 1.2);
+		phase = (phase + dt * 0.78) % 2;
+		x += dir * dt * r * 0.62 * speed;
+		if (x > right - r) { x = right - r; dir = -1; }
+		if (x < left + r) { x = left + r; dir = 1; }
+		spin = (spin - dir * dt * 1.5 * speed + STEP * 32) % (STEP * 2);
+		draw();
+		if (running) frame = requestAnimationFrame(tick);
+	}
+	function update() {
+		const go = !paused && visible && !document.hidden;
+		button.textContent = paused ? 'Start ball' : 'Pause ball';
+		if (go === running) return;
+		running = go;
+		cancelAnimationFrame(frame);
+		if (go) { last = performance.now(); frame = requestAnimationFrame(tick); }
+	}
+
+	const overBall = (e: PointerEvent) => {
+		const s = canvas.getBoundingClientRect();
+		const lift = Math.abs(Math.sin(phase * Math.PI)) * high;
+		return Math.hypot((e.clientX - s.left) / px - x, (e.clientY - s.top) / px - (floor - lift - r)) < r * 1.1
+			? (e.clientX - s.left) / px - x
+			: undefined;
+	};
+	scene.addEventListener('pointermove', (e) => {
+		scene.style.cursor = overBall(e) === undefined ? '' : 'pointer';
+	});
+	// A click kicks the ball away from the pointer.
+	scene.addEventListener('pointerdown', (e) => {
+		const side = overBall(e);
+		if (side === undefined) return;
+		dir = side > 0 ? -1 : 1;
+		kick = 3;
+	});
+
+	button.hidden = false;
+	button.addEventListener('click', () => { paused = !paused; update(); });
+	still.addEventListener('change', () => { paused = still.matches; update(); });
+	document.addEventListener('visibilitychange', update);
+	new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(scene);
+	new ResizeObserver(() => { layout(); draw(); }).observe(scene);
+	layout();
+	draw();
+	update();
+</script>
+
+<style>
+	.scene {
+		position: relative;
+		isolation: isolate;
+		margin-inline: calc(50% - 50vw);
+		margin-top: calc(-1 * var(--sl-content-gap-y, 1rem) - 0.5rem);
+		background: linear-gradient(#050512, #100c22 73%, #0d0a1e);
+		color: #fff;
+	}
+	canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; image-rendering: pixelated; }
+	.inner {
+		display: grid;
+		gap: 1rem;
+		max-width: var(--home-width);
+		margin-inline: auto;
+		padding: 2.5rem var(--home-pad) 1rem;
+	}
+	.stage { min-height: 15rem; pointer-events: none; }
+	h1 {
+		font-family: var(--pixel);
+		font-weight: 600;
+		font-size: clamp(2.625rem, 1.6rem + 3.4vw, 4.25rem);
+		line-height: 1;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+	.lead { max-width: 34rem; margin-top: 1.25rem; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.5; text-wrap: pretty; }
+	.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+	.fits { max-width: 30rem; margin-top: 1.25rem; color: #b9b9dc; font-size: var(--sl-text-sm); line-height: 1.5; }
+	.status {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.5rem max(var(--home-pad), calc(50vw - var(--home-width) / 2 + var(--home-pad)));
+		background: #16153c;
+		border-top: 2px solid #3d3b86;
+		border-bottom: 3px solid var(--menu-orange);
+		font: 16px/1.5 var(--menu-font);
+		color: #7fbf7f;
+	}
+	@media (max-width: 30rem) { .wide { display: none; } }
+	.status button { white-space: nowrap; padding: 0 0.5rem; border: 0; background: none; color: #b9b9ee; font: inherit; cursor: pointer; }
+	.status button:hover { background: #fff; color: #16153c; }
+	@media (min-width: 56rem) {
+		.inner { grid-template-columns: 11fr 10fr; min-height: min(38rem, 78vh); padding-block: 3.5rem 1.5rem; }
+		.copy { align-self: center; padding-bottom: 6.5rem; }
+		.stage { min-height: 24rem; }
+	}
+</style>

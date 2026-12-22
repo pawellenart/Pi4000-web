@@ -1,0 +1,22 @@
+---
+// Title, then the page's description as its first sentence.
+const { entry } = Astro.locals.starlightRoute;
+---
+
+<div class="page-title">
+	<h1 id="_top">{entry.data.title}</h1>
+	{entry.data.description && <p>{entry.data.description}</p>}
+</div>
+
+<style>
+	.page-title { padding-block: 0.5rem 1.25rem; border-bottom: 3px solid var(--menu-orange); }
+	h1 {
+		font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+		font-weight: 750;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
+		color: var(--sl-color-white);
+		text-wrap: balance;
+	}
+	p { margin-top: 0.75rem; max-width: 38rem; font-size: var(--sl-text-lg); line-height: 1.5; color: var(--sl-color-gray-2); text-wrap: pretty; }
+</style>

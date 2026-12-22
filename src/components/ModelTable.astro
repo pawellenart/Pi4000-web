@@ -1,0 +1,25 @@
+---
+import { features, models } from '../data/models';
+---
+
+<div class="scroll" tabindex="0" role="region" aria-label="What works on which model">
+	<table>
+		<thead><tr><th scope="col">Feature</th>{models.map((m) => <th scope="col">{m.name}</th>)}</tr></thead>
+		<tbody>
+			{features.map((f, i) => <tr><td>{f}</td>{models.map((m) => <td class={m.works[i][0]}>{m.works[i][1]}</td>)}</tr>)}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.scroll { overflow-x: auto; }
+	table { font-size: var(--sl-text-sm); }
+	@media (max-width: 40rem) {
+		/* The features stay in view, and a cut-off column shows that there is more */
+		.scroll table { display: table; overflow: visible; }
+		:is(th, td) { min-width: 7rem; }
+		:is(th, td):first-child { position: sticky; left: 0; min-width: 5.5rem; padding-inline-start: 0.375rem; }
+		td:first-child { background: var(--sl-color-bg); }
+		td:is(.yes, .part, .no) { white-space: normal; }
+	}
+</style>

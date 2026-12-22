@@ -11,6 +11,8 @@ If games stutter while scrolling, the monitor probably runs at 60 Hz. A PAL Amig
 
 Set **F11 → Display → HDMI output** to **720p** or **1080p**, then **Save**. The Pi restarts and sends 50 Hz from then on.
 
+![The Display page, with HDMI output near the bottom](../../../assets/menu-display.png)
+
 - Some PC monitors accept 50 Hz but show it at 60 Hz. Only another monitor or a TV helps then.
 - On the Pi 500 this setting has no effect, because its firmware chooses the resolution.
 

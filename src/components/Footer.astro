@@ -1,10 +1,36 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+
+const home = Boolean(Astro.locals.starlightRoute.entry.data.hero);
+const map = [
+	['Start', [['Download', '/download/'], ['Getting started', '/guides/getting-started/'], ['Kickstart ROMs', '/guides/kickstart/'], ['Updating', '/guides/updating/'], ['What’s new', '/whats-new/']]],
+	['Use', [['Floppies and hard disks', '/guides/disks-and-workbench/'], ['Picture, sound, controllers', '/guides/picture-sound-controllers/'], ['CD-ROM drive', '/guides/cd-rom/'], ['WLAN and network', '/guides/network/'], ['LEDs in your own case', '/guides/leds/']]],
+	['Look up', [['Supported models', '/hardware/models/'], ['Raspberry Pi 500', '/hardware/pi-500/'], ['Keys and menus', '/reference/keys-and-menus/'], ['SD card and settings file', '/reference/card-and-config/']]],
+	['Help', [['Troubleshooting', '/help/troubleshooting/'], ['Known issues', '/help/known-issues/'], ['Report a problem', '/help/troubleshooting/#report-a-problem'], ['Credits and licences', '/credits/']]],
+] as const;
 ---
 
-<Default><slot /></Default>
-<p class="site-note">
+{!home && <Default><slot /></Default>}
+{home && (
+	<nav id="all-pages" class="map not-content" aria-label="All pages">
+		<div>
+			{map.map(([title, links]) => (
+				<section><h2>{title}</h2><ul>{links.map(([label, href]) => <li><a {href}>{label}</a></li>)}</ul></section>
+			))}
+		</div>
+	</nav>
+)}
+<p class:list={['site-note', { home }]}>
 	A community site for <a href="https://github.com/simplemusic-repo/Pi4000">Pi4000</a>. No Kickstart ROMs, AmigaOS or
 	games are included or offered here. Amiga is a trademark of its respective owner; this project is not affiliated with
 	it. <a href="/credits/">Credits and licences</a>
 </p>
+
+<style>
+	.map { margin-inline: calc(50% - 50vw); background: var(--menu-blue); border-top: 3px solid var(--menu-orange); color: #fff; }
+	.map > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; max-width: var(--home-width); margin-inline: auto; padding: 3rem var(--home-pad); }
+	h2 { font: 400 16px/1.5 var(--menu-font); color: #c4d8f2; }
+	ul { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+	.map a { display: inline-block; padding-block: 0.25rem; color: #fff; text-decoration: none; }
+	.map a:hover { text-decoration: underline; }
+</style>

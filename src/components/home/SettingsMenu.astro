@@ -1,0 +1,199 @@
+---
+// The F11 menu, working, with an explanation of every row beside it.
+import { actions, areas, menuVersion } from '../../data/menu';
+
+const labelWidth = (rows: { label: string }[]) => Math.max(...rows.map((r) => r.label.length)) + 2;
+---
+
+<div class="try not-content" id="f11">
+	<div class="osd" role="group" aria-label="The Pi4000 settings menu">
+		<div class="title"><span>Pi4000 settings</span><span class="dim">{menuVersion}</span></div>
+		<div class="body">
+			<div class="left">
+				{areas.map((a, i) => <button type="button" data-area={i} class:list={[{ on: i === 0 }]} tabindex={i ? -1 : 0} data-text={a.text}>{a.name}</button>)}
+				<div class="gap"></div>
+				{actions.map((a) => <button type="button" class="act" data-action tabindex="-1" data-line={a.line} data-hint={a.hint} data-text={a.text}>{a.name}</button>)}
+			</div>
+			<div class="right">
+				{areas.map((a, i) => (
+					<div class="rows" data-rows={i} hidden={i !== 0} style={`--label: ${labelWidth(a.rows)}`}>
+						{a.rows.map((r) => (
+							<button type="button" tabindex="-1" data-choices={r.choices && JSON.stringify(r.choices)} data-text={r.text} data-href={r.href} data-link={r.link}>
+								<span>{r.label}</span>
+								{' '}
+								{r.choices
+									? <span class="value"><i aria-hidden="true">&lt; </i><b>{r.choices[0]}</b><i aria-hidden="true"> &gt;</i></span>
+									: r.shows && <span class="value shown">{r.shows}</span>}
+							</button>
+						))}
+					</div>
+				))}
+				<div class="rows about" data-about hidden><p></p><p class="dim"></p></div>
+			</div>
+		</div>
+		<div class="foot dim" aria-hidden="true">Up/Down choose  Enter/Right open  Esc close</div>
+	</div>
+	<div class="say">
+		<p class="where" aria-hidden="true"><kbd>F11</kbd> <span>System</span></p>
+		<div aria-live="polite">
+			<h3>System</h3>
+			<p class="text">{areas[0].text}</p>
+		</div>
+		<p class="more" hidden><a href="/guides/kickstart/"></a></p>
+		<div class="pad" aria-hidden="true">
+			<button type="button" tabindex="-1" data-key="ArrowUp">↑</button>
+			<button type="button" tabindex="-1" data-key="ArrowDown">↓</button>
+			<button type="button" tabindex="-1" data-key="ArrowLeft">←</button>
+			<button type="button" tabindex="-1" data-key="ArrowRight">→</button>
+			<button type="button" tabindex="-1" data-key="Enter">Enter</button>
+			<button type="button" tabindex="-1" data-key="Escape">Esc</button>
+		</div>
+		<p class="note">Click a row, or use the keys as on the Pi. Nothing you change here is saved. Names and numbers are examples.</p>
+	</div>
+</div>
+
+<script>
+	const root = document.getElementById('f11')!;
+	const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+	const left = [...root.querySelectorAll<HTMLButtonElement>('.left button')];
+	const panels = [...root.querySelectorAll<HTMLElement>('[data-rows]')];
+	const about = $('[data-about]');
+	let at = 0; // the row on the left
+	let row = -1; // the row on the right, -1 while the left side is active
+
+	const rowsOf = () => (panels[at] ? [...panels[at].querySelectorAll<HTMLButtonElement>('button')] : []);
+
+	function show(focus = true) {
+		const area = left[at], rows = rowsOf(), item = rows[row] ?? area;
+		panels.forEach((p, i) => (p.hidden = i !== at));
+		about.hidden = !('action' in area.dataset);
+		about.children[0].textContent = area.dataset.line ?? '';
+		about.children[1].textContent = area.dataset.hint ?? '';
+		for (const b of root.querySelectorAll<HTMLElement>('.osd button')) {
+			b.tabIndex = b === item ? 0 : -1;
+			b.classList.toggle('on', b === item);
+			b.classList.toggle('open', b === area && row >= 0);
+		}
+		const label = item.querySelector('span')?.textContent ?? item.textContent!;
+		$('.where span').textContent = area.textContent! + (row >= 0 ? ` → ${label}` : '');
+		$('.say h3').textContent = label;
+		$('.say .text').textContent = item.dataset.text ?? '';
+		const more = $('.more'), a = more.querySelector('a')!;
+		more.hidden = !item.dataset.href;
+		if (item.dataset.href) { a.href = item.dataset.href; a.textContent = item.dataset.link!; }
+		$('.foot').textContent = row < 0 ? 'Up/Down choose  Enter/Right open  Esc close' : '<> value  Up/Down line  Enter  Esc back';
+		if (focus) item.focus({ preventScroll: true });
+	}
+	function change(step: number) {
+		const item = rowsOf()[row], b = item?.querySelector('b');
+		if (!b) return;
+		const all: string[] = JSON.parse(item.dataset.choices!);
+		b.textContent = all[(all.indexOf(b.textContent!) + step + all.length) % all.length];
+	}
+	function key(k: string, focus = true) {
+		const n = row < 0 ? left.length : rowsOf().length;
+		if (k === 'ArrowDown' || k === 'ArrowUp') {
+			const d = k === 'ArrowDown' ? 1 : -1;
+			if (row < 0) at = (at + d + n) % n;
+			else row = (row + d + n) % n;
+		} else if (row < 0 && (k === 'ArrowRight' || k === 'Enter' || k === ' ')) {
+			if (panels[at]) row = 0;
+		} else if (row >= 0 && (k === 'ArrowRight' || k === 'Enter' || k === ' ')) change(1);
+		else if (row >= 0 && k === 'ArrowLeft') change(-1);
+		else if (row >= 0 && (k === 'Escape' || k === 'Backspace')) row = -1;
+		else return false;
+		show(focus);
+		return true;
+	}
+	$('.osd').addEventListener('keydown', (e) => {
+		if (!e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey && key(e.key)) e.preventDefault();
+	});
+	$('.osd').addEventListener('click', (e) => {
+		if (!e.detail) return; // Enter and Space are handled above
+		const b = (e.target as HTMLElement).closest('button');
+		if (!b) return;
+		const l = left.indexOf(b as HTMLButtonElement);
+		if (l >= 0) { at = l; row = -1; }
+		else {
+			const r = rowsOf().indexOf(b as HTMLButtonElement);
+			if (r === row) change(1);
+			row = r;
+		}
+		show();
+	});
+	$('.pad').addEventListener('click', (e) => {
+		const k = (e.target as HTMLElement).dataset.key;
+		if (k) key(k, false);
+	});
+</script>
+
+<style>
+	.try { display: grid; gap: 2rem; }
+	.osd {
+		--dim: #c4d8f2;
+		width: 100%;
+		max-width: 34.5em;
+		padding: 0.625em 0.5em 0.5em;
+		background: var(--menu-blue);
+		border: 3px solid #fff;
+		outline: 1px solid #0003;
+		color: #fff;
+		font: 16px/1 var(--menu-font);
+		-webkit-font-smoothing: none;
+	}
+	.dim { color: var(--dim); }
+	.title { display: flex; justify-content: space-between; padding: 0 0.5em 0.5em; border-bottom: 2px solid var(--menu-orange); }
+	.osd button {
+		border: 0;
+		border-radius: 0;
+		padding: 0 0.25em;
+		background: none;
+		color: inherit;
+		font: inherit;
+		line-height: 1.375;
+		text-align: start;
+		cursor: pointer;
+		white-space: pre;
+	}
+	.osd button:hover { background: #ffffff26; }
+	.osd button.on { background: #fff; color: var(--menu-blue); }
+	.osd button.open { background: var(--dim); color: var(--menu-blue); }
+	.osd button:focus-visible { outline: 2px solid var(--menu-orange); outline-offset: 0; }
+	.left { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 0.25em; padding-block: 0.5em; }
+	.left .gap { display: none; }
+	.left .act { color: var(--dim); }
+	.right { padding-top: 0.5em; border-top: 1px solid var(--dim); }
+	.rows { min-height: 21em; }
+	.rows button { display: flex; width: 100%; color: var(--dim); }
+	.rows button > span:first-child { flex: 0 0 calc(var(--label) * 0.5em); }
+	.value { color: #fff; }
+	.value b { font-weight: 400; }
+	.value i { font-style: normal; }
+	.value.shown { padding-inline-start: 1em; color: #c4d8f2; }
+	.on .value, .on .value.shown { color: inherit; }
+	.about p { padding: 0 0.25em; line-height: 1.375; }
+	.foot { overflow: hidden; margin-top: 0.5em; padding: 0.75em 0.5em 0.25em; border-top: 2px solid var(--dim); white-space: pre; }
+
+	.say h3 { margin-top: 0.875rem; font-size: 1.75rem; font-weight: 700; line-height: 1.15; }
+	.say .text { margin-top: 0.75rem; max-width: 30rem; font-size: var(--sl-text-lg); line-height: 1.55; text-wrap: pretty; }
+	.where { font: 16px/1.5 var(--menu-font); color: var(--soft); }
+	.more { margin-top: 0.75rem; font-weight: 600; }
+	.pad { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 1.5rem; }
+	.note { max-width: 30rem; margin-top: 1rem; color: var(--soft); font-size: var(--sl-text-sm); line-height: 1.5; }
+	@media (max-width: 40rem) {
+		.osd button { line-height: 2; }
+		.rows { min-height: 28em; }
+		.foot { display: none; }
+	}
+	@media (max-width: 25rem) { .osd { font-size: 14px; } }
+	@media (min-width: 40rem) {
+		.body { display: grid; grid-template-columns: 6.25em 1fr; }
+		.left { display: flex; flex-direction: column; padding-block: 0.625em; }
+		.left .gap { display: block; height: 1.375em; }
+		.right { padding: 0.625em 0 0 0.25em; border-top: 0; border-inline-start: 1px solid var(--dim); }
+	}
+	@media (min-width: 60rem) {
+		.try { grid-template-columns: 34.5rem 1fr; gap: 3.5rem; align-items: center; }
+		.say { min-height: 22rem; display: flex; flex-direction: column; justify-content: center; }
+	}
+</style>

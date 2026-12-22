@@ -12,6 +12,8 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 - WHDLoad games and RTG programs differ from title to title.
 - With the video standard set to PAL, sound can be wrong when a program shows an NTSC screen, as AmigaVision does
   ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
+- Some programs that work a lot in Chip RAM are slow, as on a real A4000. In the one report so far, **Chip RAM speed** set to
+  Fast did not help ([issue 24](https://github.com/simplemusic-repo/Pi4000/issues/24)).
 - Kickstart 1.3 has hardly been tested.
 - Audio tracks on CDs are not played, and there is no CD32 or CDTV support.
 

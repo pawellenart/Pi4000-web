@@ -1,0 +1,54 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const links = [
+	['Get started', '/guides/getting-started/'],
+	['Download', '/download/'],
+	['Which Pi?', '/hardware/models/'],
+	['Help', '/help/troubleshooting/'],
+];
+const { hasSidebar, entry } = Astro.locals.starlightRoute;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<div class="bar">
+	<div class="title"><SiteTitle /></div>
+	<nav class="links print:hidden" aria-label="Main pages">
+		{links.map(([label, href]) => <a {href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
+	</nav>
+	<div class="search print:hidden"><Search /></div>
+	<div class="tools print:hidden">
+		<SocialIcons />
+		<ThemeSelect />
+	</div>
+	{!hasSidebar && <a class="all print:hidden" href={entry.data.hero ? '#all-pages' : '/#all-pages'}>All pages</a>}
+</div>
+
+<style>
+	.bar { display: flex; align-items: center; gap: 1.5rem; height: 100%; }
+	.title { overflow: clip; padding: 0.25rem; margin: -0.25rem; min-width: 0; }
+	.links { display: none; gap: 0.25rem; }
+	.links a {
+		padding: 0.25rem 0.625rem;
+		color: #fff;
+		font-size: var(--sl-text-sm);
+		font-weight: 550;
+		text-decoration: none;
+	}
+	.links a:hover { background: #ffffff26; }
+	.links a[aria-current] { background: #fff; color: var(--menu-blue); }
+	.all { padding: 0.25rem 0.625rem; border: 1px solid #fff; color: #fff; font-size: var(--sl-text-sm); font-weight: 550; text-decoration: none; white-space: nowrap; }
+	.all:hover { background: #fff; color: var(--menu-blue); }
+	.search { margin-inline-start: auto; }
+	.tools { display: none; align-items: center; gap: 1rem; }
+	@media (min-width: 50rem) {
+		.tools { display: flex; }
+	}
+	@media (min-width: 64rem) {
+		.links { display: flex; }
+		.all { display: none; }
+	}
+</style>

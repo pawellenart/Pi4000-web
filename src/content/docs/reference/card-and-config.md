@@ -13,12 +13,12 @@ Windows, macOS and Linux.
 | `amiga/rom` | [Kickstart ROMs](/guides/kickstart/) |
 | `amiga/adf` | Floppy images, also in subfolders |
 | `amiga/hdf` | Hard disk images, also one folder deeper |
-| `amiga/hdd` | Folders the Amiga sees as hard disks. `tools` has the installers for CD and network |
+| `amiga/hdd` | Folders the Amiga sees as hard disks. `tools` has the installers for CD and network, and the commands `CPUSpeed` and `WaitNet` |
 | `amiga/iso` | CD images, also one folder deeper |
 | `amiga/config` | The settings file `A4000.uae` |
 | `amiga/scr` | Your screenshots |
 | `amiga/splash` | Your own start picture, `start.png` or `start.jpg` |
-| `amiga/dat` | Pi4000's own files, such as menu settings, the clock and the WLAN password |
+| `amiga/dat` | Pi4000's own files, such as menu settings, the clock and the WLAN password. The pins for [LEDs](/guides/leds/) are set here, in `bm-amiga.ini` |
 | `amiga/sys` | `log.txt`, only for [finding faults](/help/troubleshooting/#make-a-log) |
 | `amiga/bt`, `amiga/wlan` | Firmware for the Pi's radio chip |
 
@@ -34,6 +34,7 @@ Pi4000 reads these entries and leaves all other lines as they are:
 | `ntsc` | `false` for PAL, `true` for NTSC |
 | `chipmem_size` | `1` = 512 KB, `2` = 1 MB, `4` = 2 MB |
 | `bogomem_size` | Slow RAM, added to the Chip RAM |
+| `z3mem_size` | Zorro III Fast RAM in MB: `0`, `16`, `32`, `64` or `128` |
 | `floppy0`, `floppy1` | Floppies inserted at the start |
 | `cdimage0` | The disc in the CD drive |
 | `bm_*` | Display settings, written when you save |

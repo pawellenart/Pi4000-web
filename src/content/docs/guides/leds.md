@@ -1,0 +1,56 @@
+---
+title: LEDs in your own case
+description: Light a power, a drive and a WLAN LED from the Raspberry Pi's pins, like the front of a real A4000.
+---
+
+Since v1.54, Pi4000 can light three LEDs on the Pi's GPIO pins. This is for people who build a case.
+
+:::caution[Not tested with real LEDs yet]
+The project tested this on a PC only. It is for the Pi 3, 4 and 400. The Pi 500 cannot do it yet.
+:::
+
+## What they show
+
+| LED | Lights up |
+| --- | --- |
+| Power | While the Amiga runs. It dims when a program switches the audio filter off, as on a real Amiga. It goes off once you can switch off safely |
+| Drives | Whenever the Amiga uses a hard disk or the CD drive |
+| WLAN | While the Pi is connected. It goes out for a moment when data moves |
+
+## Wire them
+
+:::danger
+Never connect an LED without a resistor, and leave the 5 V pins alone. You can damage the Pi.
+:::
+
+Switch the Pi off and unplug it first. Put a resistor of about 330 Ω to 1 kΩ in line with each LED, and connect it from a GPIO
+pin to a ground pin. A pin can only give about 8 mA.
+
+You can use GPIO 2 to 27, except 14 and 15.
+
+## Switch them on
+
+1. Open `amiga/dat/bm-amiga.ini` on the drive **PI4000** with a text editor.
+2. Add the GPIO numbers you used, for example:
+
+   ```ini
+   led_power=23
+   led_disk=24
+   led_wlan=25
+   ```
+
+3. Leave out the LEDs you do not have. Save the file and start the Pi.
+
+These are GPIO numbers, not the positions on the pin header.
+
+## Two more settings
+
+| Line | What it does |
+| --- | --- |
+| `led_active_low=on` | For LEDs wired from 3.3 V to the pin instead of from the pin to ground |
+| `led_power_dim=off` | The power LED always stays bright |
+
+## If an LED stays dark
+
+[Make a log](/help/troubleshooting/#make-a-log). It says at the start which LED is on which pin, or why one was left out. The
+project's [LED notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/LEDS.md) have the details.

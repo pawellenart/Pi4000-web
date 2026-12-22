@@ -1,0 +1,18 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage frontmatter={{ title: 'Page not found', template: 'splash', pagefind: false }}>
+	<div class="guru not-content">
+		<p>Page not found.   Choose a link below to continue.</p>
+		<p>Guru Meditation #00000404.0PI4000</p>
+	</div>
+	<p>This address does not lead anywhere. The page may have moved.</p>
+	<p><a href="/">Start page</a> · <a href="/guides/getting-started/">Getting started</a> · <a href="/help/troubleshooting/">Troubleshooting</a></p>
+</StarlightPage>
+
+<style>
+	.guru { padding: 1.25rem 1rem; background: #000; border: 6px solid #ff2222; color: #ff2222; font: 16px/2 var(--menu-font); text-align: center; animation: guru 1.6s steps(1) 4; }
+	@keyframes guru { 50% { border-color: #000; } }
+	@media (prefers-reduced-motion: reduce) { .guru { animation: none; } }
+</style>

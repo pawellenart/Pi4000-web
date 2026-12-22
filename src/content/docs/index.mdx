@@ -7,83 +7,96 @@ head:
     content: Pi4000, an Amiga 4000 on your Raspberry Pi
 hero:
   title: Your Raspberry Pi, now an Amiga 4000
-  tagline: Pi4000 starts straight from the SD card. No Linux, no real Amiga, no PiStorm.
-  image:
-    # As HTML, because Starlight crops picture files to a square here.
-    html: <img src="/boot-screen.png" width="800" height="534" alt="The Pi4000 start picture, a red and white checked ball" />
-  actions:
-    - text: Download
-      link: /download/
-      icon: down-arrow
-    - text: Get started
-      link: /guides/getting-started/
-      icon: right-arrow
-      variant: minimal
+  tagline: Pi4000 starts straight from the SD card, with a fast 68040 and the AGA chipset. No Linux, no real Amiga, no PiStorm.
 ---
 
 import { Image } from 'astro:assets';
-import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
-import menu from '../../assets/menu-f11.png';
+import SettingsMenu from '../../components/home/SettingsMenu.astro';
+import ModelPicker from '../../components/home/ModelPicker.astro';
+import CardMap from '../../components/home/CardMap.astro';
 import sysinfo from '../../assets/sysinfo.png';
 
-## What you get
-
-<CardGrid>
-	<Card title="A fast 68040 with AGA">
-		Emu68 runs the Amiga code on the Pi's processor, and AGA-Storm provides the chipset. There is up to 2 MB of Chip RAM
-		and plenty of Fast RAM.
-	</Card>
-	<Card title="Smooth PAL scrolling">
-		50 Hz over HDMI for PAL and 60 Hz for NTSC, with scanlines, a CRT mask and a flicker fixer on most models.
-	</Card>
-	<Card title="Floppies, hard disks and CDs">
-		Use your `.adf`, `.hdf` and `.iso` files, or let the Amiga use a plain folder on the SD card as a hard disk.
-	</Card>
-	<Card title="WLAN, for you and the Amiga">
-		On the Pi 3 and Pi 4 families, copy files from your PC or phone over the network, and take the Amiga itself online.
-		Raspberry Pi 500 WLAN support is currently in beta.
-	</Card>
-</CardGrid>
-
-## Everything is one key away
-
-<div class="split">
-	<Image src={menu} alt="The Pi4000 settings menu, open at Display" />
-	<div>
-
-**F11** opens the settings and **F12** the floppies, while the Amiga waits. Choose a Kickstart, make a new hard disk, join
-your WLAN or pair a controller without going near a PC.
-
-The settings are stored in the same format as WinUAE and Amiberry.
-
-[All keys and menus](/reference/keys-and-menus/)
-
+<section class="band not-content">
+	<div class="intro">
+		<h2 id="menu">Try the menu</h2>
+		<p>On the Pi, <kbd>F11</kbd> stops the Amiga and opens this menu. You choose a Kickstart, make a hard disk, join your WLAN or pair a controller here, without a PC. Have a go: it works.</p>
 	</div>
-</div>
+	<SettingsMenu />
+</section>
 
-## Which Raspberry Pi?
-
-<div class="split">
-	<div>
-
-| Model | State |
-| --- | --- |
-| Pi 3A+, 3B, 3B+, Zero 2 W | Supported |
-| Pi 4, Pi 400 | Supported |
-| Pi 500 | Supported |
-| Pi 5 | Not yet supported |
-
-One image fits all supported models and picks the right kernel by itself. [Compare the models](/hardware/models/)
-
+<section class="band tinted not-content">
+	<div class="intro">
+		<h2 id="inside">What is inside</h2>
+		<p>An Amiga 4000, and a few things it never had.</p>
 	</div>
-	<Image src={sysinfo} alt="SysInfo on Pi4000 showing a 68040 with FPU and the AGA chipset" />
-</div>
+	<div class="inside">
+		<dl class="specs">
+			<div><dt>Processor</dt><dd>A 68040 with FPU, by Emu68. You can slow it down to roughly a 68060, 68030, 68020 or 68000.</dd></div>
+			<div><dt>Chipset</dt><dd>AGA or ECS, by AGA-Storm.</dd></div>
+			<div><dt>Memory</dt><dd>512 KB, 1 MB or 2 MB of Chip RAM, and up to about 1 GB of Fast RAM.</dd></div>
+			<div><dt>Floppies</dt><dd>Up to four drives with <code>.adf</code> files. What a game saves ends up in the file.</dd></div>
+			<div><dt>Hard disks</dt><dd>Up to four: <code>.hdf</code> images, or plain folders on the SD card.</dd></div>
+			<div><dt>CD drive</dt><dd><code>.iso</code>, or <code>.cue</code> with <code>.bin</code>. You can change the disc at any time.</dd></div>
+			<div><dt>Picture</dt><dd>HDMI at 50 Hz for PAL and 60 Hz for NTSC. Scanlines, a CRT mask and a flicker fixer on most models.</dd></div>
+			<div><dt>Graphics card</dt><dd>Picasso96 screens up to 1920x1080.</dd></div>
+			<div><dt>Network</dt><dd>Take the Amiga online over the Pi’s WLAN, and copy files to it from a PC or phone.</dd></div>
+		</dl>
+		<figure>
+			<Image src={sysinfo} alt="SysInfo on Pi4000. It shows a 68040 with FPU, the AGA chipset with 2 MB, PAL, and 35 times the speed of an A4000." />
+			<figcaption>
+				<strong>35 times an A4000.</strong> That is the processor in this SysInfo picture from the project’s README, next to
+				an A4000 with a 25 MHz 68040. It does not say which Pi it was. A Pi 500 has shown 163 times.
+				<a href="https://github.com/simplemusic-repo/Pi4000/blob/main/docs/PI500-ISSUE-TESTS.md">Test results</a>
+			</figcaption>
+		</figure>
+	</div>
+</section>
 
-## Ready in four steps
+<section class="band not-content">
+	<div class="intro">
+		<h2 id="which-pi">Which Pi do you have?</h2>
+		<p>One image fits all supported models and picks the right kernel by itself. Choose yours to see what works.</p>
+	</div>
+	<ModelPicker />
+</section>
 
-1. Write the image to an SD card.
-2. Start the Pi. It prepares the card and starts the free AROS.
-3. Copy your own Kickstart ROM and disks onto the card.
-4. Choose them with F11 and F12.
+<section class="band tinted not-content">
+	<div class="start">
+		<div>
+			<h2 id="start">From card to Amiga</h2>
+			<ol class="steps">
+				<li><h3>Write the card</h3><p>Write the image to a microSD card of 8 GB or more, with the Raspberry Pi Imager or balenaEtcher. This erases the card.</p></li>
+				<li><h3>Switch on</h3><p>Pi4000 prepares the card in a few seconds and starts the free AROS. A welcome window shows where your files go.</p></li>
+				<li><h3>Add your files</h3><p>Copy your own Kickstart ROM, floppies and hard disks into the folders shown here, on a PC or over WLAN.</p></li>
+				<li><h3>Choose them</h3><p>Press <kbd>F11</kbd> for the Kickstart and hard disks, and <kbd>F12</kbd> for floppies. On a Pi 400 these are <kbd>Ctrl</kbd> + <kbd>Esc</kbd> and <kbd>Ctrl</kbd> + <kbd>Tab</kbd>.</p></li>
+			</ol>
+			<p class="go"><a class="button primary" href="/guides/getting-started/">Read the full guide</a></p>
+		</div>
+		<CardMap />
+	</div>
+</section>
 
-<LinkButton href="/guides/getting-started/" icon="right-arrow">Read the guide</LinkButton>
+<section class="band not-content">
+	<div class="two">
+		<div>
+			<h2 id="news">New lately</h2>
+			<ul class="news">
+				<li><b>v1.54</b><p>Power, drive and WLAN LEDs for your own case, and <code>WaitNet</code>, which waits for the WLAN at the start.</p></li>
+				<li><b>v1.53</b><p>Chip RAM can run at the A4000’s 7 MHz or faster. Many resets no longer use up memory.</p></li>
+				<li><b>v1.52</b><p><code>CPUSpeed</code> slows down a single WHDLoad game, while the Workbench stays fast.</p></li>
+				<li><b>v1.51</b><p>AmigaVision’s disk starts. WLAN on the Pi 500, as a beta.</p></li>
+			</ul>
+			<p><a href="/whats-new/">All the news since v1.42</a>, or see the <a href="https://github.com/simplemusic-repo/Pi4000/releases/latest">latest release</a> on GitHub.</p>
+		</div>
+		<div>
+			<h2 id="limits">Good to know first</h2>
+			<ul class="limits">
+				<li><strong>Bring your own Kickstart and software.</strong> There are no ROMs, no AmigaOS and no games in the download. AROS is enough for a first look.</li>
+				<li><strong>It is still in development.</strong> New versions come often, and not everything has been tested on every Pi.</li>
+				<li><strong>It is not cycle exact.</strong> Some old games run too fast at full speed. Slow the CPU down, or start them with WHDLoad.</li>
+				<li><strong>No CD32 or CDTV.</strong> Audio tracks on CDs are not played either.</li>
+			</ul>
+			<p><a href="/help/known-issues/">All known issues</a></p>
+		</div>
+	</div>
+</section>

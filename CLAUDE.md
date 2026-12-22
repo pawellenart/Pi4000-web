@@ -34,4 +34,12 @@ Static site (Astro + Starlight) for Pi4000, a bare-metal Amiga 4000 for the Rasp
 ## Look
 
 Colours come from the Pi4000 menu (blue, white, orange) and the start picture's red ball. They are set in
-`src/styles/custom.css`. Pixelify Sans is only for the site title and the landing page's headings.
+`src/styles/custom.css`. Pixelify Sans is only for the site title and the landing page's headings. Archivo is for text.
+`Pi4000 Menu` is the menu's own 8x8 font, for keys, menu paths and small labels; it is sharp at 16 and 32 px only.
+
+- `src/data/menu.ts`: every row of the F11 menu, for "Try the menu" on the start page. Compare it with the menu code of
+  each new release and set `menuVersion`.
+- `src/data/models.ts`: what works on which Pi, for the start page and "Supported models".
+- In the pages, bold text such as `**F11 → WLAN**` or `**Ctrl**` becomes a menu path or a key (`src/plugins/menu-paths.js`).
+- The menu pictures (`src/assets/menu-*.png`, `help-keys.png`, `welcome.png`) are drawn on a PC by the release's own menu
+  code, with example values. They are not photos of a Pi and prove nothing about one.

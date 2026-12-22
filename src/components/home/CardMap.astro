@@ -1,0 +1,42 @@
+---
+// The SD card and its folders: what goes where.
+const folders = [
+	['rom', 'Kickstart ROMs'],
+	['adf', 'Floppies, .adf'],
+	['hdf', 'Hard disk images, .hdf'],
+	['hdd', 'Folders as hard disks'],
+	['iso', 'CDs, .iso or .cue with .bin'],
+	['scr', 'Your screenshots'],
+];
+---
+
+<div class="card not-content" role="group" aria-label="The folders on the SD card">
+	<div class="contacts" aria-hidden="true">{Array.from({ length: 8 }, () => <i />)}</div>
+	<div class="part boot"><b>PI4000-BOOT</b><span>Pi4000 itself. About 256 MB. Leave it alone until you update.</span></div>
+	<div class="part data">
+		<b>PI4000</b><span>The rest of the card, for your files. Windows, macOS and Linux can read it.</span>
+		<ul>{folders.map(([name, what]) => <li><code>amiga/{name}</code><span>{what}</span></li>)}</ul>
+	</div>
+</div>
+
+<style>
+	.card {
+		position: relative;
+		max-width: 27rem;
+		padding: 5rem 1.25rem 1.25rem;
+		background: #2b2966;
+		color: #fff;
+		clip-path: polygon(0 0, calc(100% - 4rem) 0, 100% 4rem, 100% 100%, 0 100%);
+	}
+	.contacts { position: absolute; inset: 0.875rem 5rem auto 1.25rem; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.375rem; }
+	.contacts i { height: 2.75rem; background: #d9a441; }
+	.part { padding: 0.875rem 1rem; line-height: 1.45; }
+	.part b { display: block; font: 400 16px/1.5 var(--menu-font); color: var(--menu-orange); }
+	.part span { font-size: var(--sl-text-sm); }
+	.boot { background: #1a1945; color: #d6d6f2; }
+	.data { margin-top: 0.5rem; background: var(--menu-blue); }
+	.data b { color: #ffc27a; }
+	ul { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+	li { display: grid; grid-template-columns: 6rem 1fr; gap: 0.5rem; align-items: baseline; padding: 0.375rem 0; border-top: 1px solid #ffffff40; }
+	.card code { font: 16px/1.4 var(--menu-font); color: #fff; }
+</style>

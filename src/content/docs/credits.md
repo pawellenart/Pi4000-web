@@ -28,6 +28,14 @@ Handling and folders follow [BMCA](https://github.com/simplemusic-repo/bmca). Pl
 - **nobody** from the English Amiga Board for the faster chipset core and sprites, and for the Pi Zero 2 W work
 - **Gennaro gtv3000** for kernel and joypad tests during the EMU68AGA development
 
+## This website
+
+Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The ball on the
+start page follows Pi4000's start picture, and the SysInfo picture comes from its repository. The menu pictures were drawn on a PC with the menu code of v1.54 and example values. The menu's
+letters are Daniel Hepper's font8x8, which is in the public domain. The other fonts are
+[Archivo](https://github.com/Omnibus-Type/Archivo) and [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), both under the
+SIL Open Font License.
+
 ## Licences
 
 Pi4000 combines parts under different licences. The full texts and notices are in the repository, in
