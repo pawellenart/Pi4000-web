@@ -15,7 +15,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Pi4000',
-			description: 'A standalone Amiga on the Raspberry Pi. No Linux, no real Amiga, no PiStorm.',
+			description: 'Pi4000 turns your Raspberry Pi into an Amiga 4000. No Linux, no real Amiga, no PiStorm.',
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/simplemusic-repo/Pi4000' }],
 			customCss: [
 				'@fontsource-variable/archivo/wght.css',

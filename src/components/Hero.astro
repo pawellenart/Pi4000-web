@@ -1,5 +1,5 @@
 ---
-// Start page: Pi4000's start picture, alive. The ball is drawn pixel by pixel on a canvas.
+// Start page: a floppy disk turning among copper bars and stars, drawn pixel by pixel on a canvas.
 const { hero } = Astro.locals.starlightRoute.entry.data;
 ---
 
@@ -16,7 +16,7 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 			<p class="fits">Free. One image for the Raspberry Pi 3A+, 3B, 3B+, Zero 2 W, 4, 400 and 500.</p>
 		</div>
 		<div class="stage">
-			<button type="button" id="ball-toggle" aria-label="Pause the ball" title="Pause" hidden>
+			<button type="button" id="disk-toggle" aria-label="Pause the disk" title="Pause" hidden>
 				<svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
 					<path class="pause" d="M2 1h3v10H2zM7 1h3v10H7z" />
 					<path class="play" d="M3 1h2v1h1v1h2v1h1v1h1v2H9v1H8v1H6v1H5v1H3z" />
@@ -33,110 +33,190 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 	const scene = document.getElementById('scene')!;
 	const canvas = scene.querySelector('canvas')!;
 	const stage = scene.querySelector('.stage')!;
-	const button = document.getElementById('ball-toggle') as HTMLButtonElement;
+	const copy = scene.querySelector('.copy')!;
+	const button = document.getElementById('disk-toggle') as HTMLButtonElement;
 	const ctx = canvas.getContext('2d')!;
 
-	const TILT = (-17 * Math.PI) / 180;
-	const STEP = Math.PI / 8;
-	const BLACK_SKY = [5, 5, 18];
-	const LOW_SKY = [16, 12, 34];
+	// The disk is 2 units wide. Its picture is TW x TH pixels a side.
+	const TW = 128, TH = 134, TALL = TH / TW, THICK = 0.055, CUT = 0.13, EYE = 7;
+	const TURN = Math.PI * 2;
+	// the flat sides of the disk: which way each one points, and how far out it is
+	const SIDES = [
+		[0, 0, 1, THICK], [0, 0, -1, THICK],
+		[1, 0, 0, 1], [-1, 0, 0, 1], [0, 1, 0, TALL], [0, -1, 0, TALL],
+		[-Math.SQRT1_2, -Math.SQRT1_2, 0, (1 + TALL - CUT) * Math.SQRT1_2],
+	];
+	const EDGE = [0, 74, 150];
+	// copper bars, from the edge of a bar to its middle and back
+	const BLUE = ['#00234a', '#003a78', '#0055aa', '#3b8ae0', '#9cc8fb', '#3b8ae0', '#0055aa', '#003a78', '#00234a'];
+	const ORANGE = ['#4a1e00', '#8a3f00', '#c96200', '#ff8800', '#ffd08a', '#ff8800', '#c96200', '#8a3f00', '#4a1e00'];
+	const BARS = [BLUE, BLUE, ORANGE, BLUE, BLUE, ORANGE, BLUE, BLUE];
+	const STARS = Array.from({ length: 110 }, (_, i) => ({ x: Math.random(), y: Math.random(), near: i % 3 }));
+	const STAR_COLOURS = ['#26254f', '#3d3b76', '#6967a8'];
 
 	let px = 3; // screen pixels per picture pixel
-	let W = 0, H = 0, r = 0, floor = 0, left = 0, right = 0, high = 0;
-	let back: HTMLCanvasElement;
-	let ball: HTMLCanvasElement, ballCtx: CanvasRenderingContext2D, image: ImageData;
-	let lat: Int8Array, lon: Float32Array, light: Float32Array;
+	let W = 0, H = 0, r = 0, size = 0, midX = 0, midY = 0, swing = 0, bob = 0, barY = 0, barSwing = 0;
+	let sprite: HTMLCanvasElement, spriteCtx: CanvasRenderingContext2D, image: ImageData;
+	let front: Uint8ClampedArray, rear: Uint8ClampedArray;
 
-	/** Everything about the ball that does not change while it turns. */
-	function makeBall() {
-		const d = r * 2;
-		ball = document.createElement('canvas');
-		ball.width = ball.height = d;
-		ballCtx = ball.getContext('2d')!;
-		image = ballCtx.createImageData(d, d);
-		lat = new Int8Array(d * d);
-		lon = new Float32Array(d * d);
-		light = new Float32Array(d * d);
-		for (let j = 0; j < d; j++)
-			for (let i = 0; i < d; i++) {
-				const x = (i + 0.5 - r) / r, y = (r - j - 0.5) / r, q = x * x + y * y, k = j * d + i;
-				if (q > 1) { lat[k] = -1; continue; }
-				const z = Math.sqrt(1 - q);
-				const tx = x * Math.cos(TILT) - y * Math.sin(TILT);
-				const ty = x * Math.sin(TILT) + y * Math.cos(TILT);
-				lat[k] = Math.floor((Math.asin(Math.max(-1, Math.min(1, ty))) + Math.PI / 2) / STEP);
-				lon[k] = Math.atan2(tx, z) + Math.PI * 2;
-				// seven steps of light from the upper left, as in the start picture
-				const l = Math.max(0, -0.5 * x + 0.58 * y + 0.64 * z);
-				light[k] = 0.34 + 0.66 * Math.min(1, Math.round(l * 6.6) / 6);
-			}
-	}
-
-	function makeBack() {
-		back = document.createElement('canvas');
-		back.width = W;
-		back.height = H;
-		const b = back.getContext('2d')!;
-		const horizon = Math.round(H * 0.8);
-		for (let y = 0; y < H; y++) {
-			const t = Math.floor((Math.min(1, y / horizon)) * 12) / 12;
-			b.fillStyle = `rgb(${BLACK_SKY.map((c, i) => Math.round(c + (LOW_SKY[i] - c) * t)).join()})`;
-			b.fillRect(0, y, W, 1);
+	/** Paints one side of the disk, shutter down, as you see it when you look at that side. */
+	function paint(isFront: boolean) {
+		const c = document.createElement('canvas');
+		c.width = TW;
+		c.height = TH;
+		const b = c.getContext('2d', { willReadFrequently: true })!;
+		const box = (colour: string, x: number, y: number, w: number, h: number) => {
+			b.fillStyle = colour;
+			b.fillRect(isFront ? x : TW - x - w, y, w, h);
+		};
+		box('#0a62bd', 0, 0, TW, TH);
+		box('#0055aa', 2, 2, TW - 4, TH - 4);
+		// the shutter and the slot in it
+		box('#003a78', 30, 90, 72, TH - 90);
+		box('#c3cad8', 32, 92, 60, TH - 92);
+		box('#eef1f7', 32, 92, 60, 2);
+		box('#8f98ad', 90, 92, 2, TH - 92);
+		box('#1a1a2c', 42, 98, 15, 30);
+		if (isFront) {
+			box('#003a78', 15, 0, 98, 76);
+			box('#f6f7fb', 16, 0, 96, 74);
+			box('#ff8800', 16, 34, 96, 5);
+			for (const y of [49, 58, 67]) box('#a9bfdc', 23, y, 82, 1);
+			b.fillStyle = '#0055aa';
+			b.font = "16px 'Pi4000 Menu'";
+			b.textAlign = 'center';
+			b.fillText('Pi4000', 64, 25);
+		} else {
+			// the metal hub
+			const disc = (colour: string, radius: number) => {
+				b.fillStyle = colour;
+				b.beginPath();
+				b.arc(64, 50, radius, 0, TURN);
+				b.fill();
+			};
+			disc('#003a78', 25);
+			disc('#c3cad8', 22);
+			disc('#dfe4ed', 17);
+			box('#1a1a2c', 60, 46, 8, 8);
+			box('#1a1a2c', 71, 56, 5, 9);
 		}
-		const cx = Math.round((left + right) / 2);
-		const depth = H - horizon;
-		b.fillStyle = '#2a2768';
-		// lines running away from you: filled from one row to the next, so that flat ones have no gaps
-		const at = (n: number, y: number) => cx + n * (26 + (y / depth) * 44);
-		for (let n = -30; n <= 30; n++)
-			for (let y = 0; y < depth; y++) {
-				const p = Math.round(at(n, y)), q = Math.round(at(n, y + 1));
-				if (Math.max(p, q) >= 0 && Math.min(p, q) < W) b.fillRect(Math.min(p, q), horizon + y, Math.max(1, Math.abs(q - p)), 1);
-			}
-		for (let n = 0; n < 6; n++) b.fillRect(0, horizon + Math.round(depth * (n / 6) ** 1.6), W, 1);
+		// the write-protect hole goes right through
+		b.clearRect(isFront ? 4 : TW - 11, 8, 7, 8);
+		return b.getImageData(0, 0, TW, TH).data;
 	}
 
 	function layout() {
-		const s = scene.getBoundingClientRect(), g = stage.getBoundingClientRect();
+		const s = scene.getBoundingClientRect(), g = stage.getBoundingClientRect(), t = copy.lastElementChild!.getBoundingClientRect();
 		px = s.width < 700 ? 2 : 3;
 		W = canvas.width = Math.ceil(s.width / px);
 		H = canvas.height = Math.ceil(s.height / px);
-		left = Math.round((g.left - s.left) / px);
-		right = Math.round((g.right - s.left) / px);
-		const top = Math.round((g.top - s.top) / px), bottom = Math.round((g.bottom - s.top) / px);
-		r = Math.max(20, Math.round(Math.min((right - left) * 0.27, (bottom - top) * 0.32)));
-		floor = bottom - Math.round(r * 0.14);
-		// at the top of a bounce the ball stays clear of the button in the corner
-		const near = r - Math.min(r, button.offsetWidth / px + 2);
-		const gap = Math.max(0, Math.sqrt(r * r - near * near) - near);
-		high = Math.max(8, floor - top - gap - 2 * r);
-		makeBall();
-		makeBack();
-		x = Math.min(Math.max(x || (left + right) / 2, left + r), right - r);
+		const at = (v: number) => (v - s.top) / px;
+		const wide = g.width / px, tall = g.height / px, corner = button.offsetWidth / px;
+		r = Math.round(Math.min(wide * 0.3, tall * 0.33));
+		size = Math.ceil(r * 2.9);
+		sprite = document.createElement('canvas');
+		sprite.width = sprite.height = size;
+		spriteCtx = sprite.getContext('2d')!;
+		image = spriteCtx.createImageData(size, size);
+		// the disk stays clear of the button in the corner
+		swing = Math.max(0, Math.min(wide / 2 - r - corner - 4, r * 0.5));
+		bob = Math.max(3, tall * 0.45 - r * 1.2);
+		midX = (g.left - s.left) / px + wide / 2;
+		midY = at(g.top) + tall * 0.45;
+		// the bars keep below the words
+		const top = Math.max(at(t.bottom) + 8, at(g.top) + tall * 0.62), bottom = at(g.bottom);
+		barY = (top + bottom) / 2;
+		barSwing = Math.max(6, (bottom - top) / 2 - 4);
 	}
 
-	let x = 0, dir = 1, spin = 0.3, phase = 0.32, kick = 0;
+	let time = 0, turn = TURN - 0.7, kick = 0;
+
+	/** Looks from the eye through every pixel and paints what it meets of the turned disk. */
+	function drawDisk(yaw: number, pitch: number, roll: number) {
+		const data = image.data;
+		data.fill(0);
+		const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
+		// the disk's own x, y and z directions, as seen on the screen
+		const X = [cy * cr, cy * sr, -sy];
+		const Y = [sp * sy * cr - cp * sr, sp * sy * sr + cp * cr, sp * cy];
+		const Z = [cp * sy * cr + sp * sr, cp * sy * sr - sp * cr, cp * cy];
+		const turned = SIDES.map(([a, b, c, far]) => {
+			const n = [0, 1, 2].map((i) => a * X[i] + b * Y[i] + c * Z[i]);
+			const l = Math.max(0, -0.35 * n[0] + 0.5 * n[1] + 0.79 * n[2]);
+			return { a, b, c, start: far - n[2] * EYE, light: 0.45 + (0.65 * Math.round(l * 10)) / 10 };
+		});
+		const shine = Math.sin(yaw) * 5;
+		for (let j = 0; j < size; j++)
+			for (let i = 0; i < size; i++) {
+				let red = 0, green = 0, blue = 0, hits = 0;
+				for (let part = 0; part < 4; part++) {
+					const vx = (i + 0.25 + (part & 1) * 0.5 - size / 2) / r, vy = (size / 2 - j - 0.25 - (part >> 1) * 0.5) / r;
+					const dx = vx * X[0] + vy * X[1] - EYE * X[2];
+					const dy = vx * Y[0] + vy * Y[1] - EYE * Y[2];
+					const dz = vx * Z[0] + vy * Z[1] - EYE * Z[2];
+					let near = 0, away = 99, side = -1;
+					for (let k = 0; k < 7; k++) {
+						const f = turned[k], along = f.a * dx + f.b * dy + f.c * dz;
+						if (along < 0) { const q = f.start / along; if (q > near) { near = q; side = k; } }
+						else if (along > 0) { const q = f.start / along; if (q < away) away = q; }
+						else if (f.start < 0) away = 0;
+					}
+					if (side < 0 || near >= away) continue;
+					let l = turned[side].light, from: ArrayLike<number> = EDGE, o = 0;
+					if (side < 2) {
+						const x = EYE * X[2] + near * dx, y = EYE * Y[2] + near * dy;
+						const u = Math.min(TW - 1, Math.max(0, Math.floor(((side ? 1 - x : 1 + x) / 2) * TW)));
+						const v = Math.min(TH - 1, Math.max(0, Math.floor(((TALL - y) / 2) * TW)));
+						from = side ? rear : front;
+						o = (v * TW + u) * 4;
+						if (!from[o + 3]) continue;
+						if (Math.abs(x + y * 0.5 - shine) < 0.22) l += 0.22; // a glint runs over it as it turns
+					}
+					red += from[o] * l;
+					green += from[o + 1] * l;
+					blue += from[o + 2] * l;
+					hits++;
+				}
+				if (hits < 2) continue;
+				const o = (j * size + i) * 4;
+				data[o] = red / hits;
+				data[o + 1] = green / hits;
+				data[o + 2] = blue / hits;
+				data[o + 3] = 255;
+			}
+		spriteCtx.putImageData(image, 0, 0);
+	}
+
+	/** Where the disk is now. */
+	const place = () => ({ x: midX + Math.sin(time * 0.55) * swing, y: midY - Math.sin(time * 1.5) * bob });
+
+	function drawBars(inFront: boolean) {
+		const thick = Math.max(1, Math.round(r / 34));
+		BARS.map((colours, i) => ({ colours, a: time * 1.15 + i * 0.7 }))
+			.filter(({ a }) => Math.cos(a) > 0 === inFront)
+			.sort((p, q) => Math.cos(p.a) - Math.cos(q.a))
+			.forEach(({ colours, a }) => {
+				const y = Math.round(barY + Math.sin(a) * barSwing - (colours.length * thick) / 2);
+				colours.forEach((colour, n) => {
+					ctx.fillStyle = colour;
+					ctx.fillRect(0, y + n * thick, W, thick);
+				});
+			});
+	}
 
 	function draw() {
-		const d = r * 2, data = image.data;
-		for (let k = 0; k < d * d; k++) {
-			if (lat[k] < 0) continue;
-			const red = (lat[k] + Math.floor((lon[k] + spin) / STEP)) & 1, l = light[k], o = k * 4;
-			data[o] = (red ? 236 : 246) * l;
-			data[o + 1] = (red ? 27 : 246) * l;
-			data[o + 2] = (red ? 27 : 250) * l;
-			data[o + 3] = 255;
+		ctx.clearRect(0, 0, W, H);
+		for (const star of STARS) {
+			ctx.fillStyle = STAR_COLOURS[star.near];
+			const x = (((star.x * W - time * (3 + star.near * 7)) % W) + W) % W;
+			ctx.fillRect(Math.floor(x), Math.floor(star.y * H), 1, 1);
 		}
-		ballCtx.putImageData(image, 0, 0);
-		ctx.drawImage(back, 0, 0);
-		const lift = Math.abs(Math.sin(phase * Math.PI)) * high;
-		const wide = r * (1 - (lift / high) * 0.28);
-		ctx.fillStyle = '#04040c';
-		for (let j = -5; j <= 5; j++) {
-			const w = Math.round(wide * Math.sqrt(1 - (j / 5.5) ** 2));
-			ctx.fillRect(Math.round(x) - w, floor + Math.round((j * r) / 42), 2 * w, Math.ceil(r / 42));
-		}
-		ctx.drawImage(ball, Math.round(x) - r, Math.round(floor - lift) - d);
+		drawBars(false);
+		// it lingers when a side faces you, longest with the label
+		drawDisk(turn - 0.3 * Math.sin(turn) - 0.22 * Math.sin(2 * turn), 0.16 * Math.sin(time * 0.9), -0.1 + 0.07 * Math.sin(time * 0.7));
+		const { x, y } = place();
+		ctx.drawImage(sprite, Math.round(x - size / 2), Math.round(y - size / 2));
+		drawBars(true);
 	}
 
 	let last = 0, frame = 0, visible = true, running = false;
@@ -145,13 +225,9 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 	function tick(now: number) {
 		const dt = Math.min(0.05, (now - last) / 1000 || 0);
 		last = now;
-		const speed = 1 + kick;
-		kick = Math.max(0, kick - dt * 1.2);
-		phase = (phase + dt * 0.78) % 2;
-		x += dir * dt * r * 0.62 * speed;
-		if (x > right - r) { x = right - r; dir = -1; }
-		if (x < left + r) { x = left + r; dir = 1; }
-		spin = (spin - dir * dt * 1.5 * speed + STEP * 32) % (STEP * 2);
+		time += dt;
+		kick = Math.max(0, kick - dt * 5);
+		turn = (turn + dt * (1.1 + kick)) % TURN;
 		draw();
 		if (running) frame = requestAnimationFrame(tick);
 	}
@@ -159,39 +235,37 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 		const go = !paused && visible && !document.hidden;
 		button.classList.toggle('paused', paused);
 		button.title = paused ? 'Play' : 'Pause';
-		button.setAttribute('aria-label', paused ? 'Start the ball' : 'Pause the ball');
+		button.setAttribute('aria-label', paused ? 'Start the disk' : 'Pause the disk');
 		if (go === running) return;
 		running = go;
 		cancelAnimationFrame(frame);
 		if (go) { last = performance.now(); frame = requestAnimationFrame(tick); }
 	}
 
-	const overBall = (e: PointerEvent) => {
-		const s = canvas.getBoundingClientRect();
-		const lift = Math.abs(Math.sin(phase * Math.PI)) * high;
-		return Math.hypot((e.clientX - s.left) / px - x, (e.clientY - s.top) / px - (floor - lift - r)) < r * 1.1
-			? (e.clientX - s.left) / px - x
-			: undefined;
+	const overDisk = (e: PointerEvent) => {
+		const s = canvas.getBoundingClientRect(), { x, y } = place();
+		return Math.hypot((e.clientX - s.left) / px - x, (e.clientY - s.top) / px - y) < r * 1.1;
 	};
 	scene.addEventListener('pointermove', (e) => {
-		scene.style.cursor = overBall(e) === undefined ? '' : 'pointer';
+		scene.style.cursor = overDisk(e) ? 'pointer' : '';
 	});
-	// A click kicks the ball away from the pointer.
+	// A click gives the disk a good spin.
 	scene.addEventListener('pointerdown', (e) => {
-		const side = button.contains(e.target as Node) ? undefined : overBall(e);
-		if (side === undefined) return;
-		dir = side > 0 ? -1 : 1;
-		kick = 3;
+		if (!button.contains(e.target as Node) && overDisk(e)) kick = 12;
 	});
 
+	const paintBoth = () => { front = paint(true); rear = paint(false); };
 	button.hidden = false;
 	button.addEventListener('click', () => { paused = !paused; update(); });
 	document.addEventListener('visibilitychange', update);
 	new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(scene);
 	new ResizeObserver(() => { layout(); draw(); }).observe(scene);
+	paintBoth();
 	layout();
 	draw();
 	update();
+	// the label again, once the menu's letters are here
+	document.fonts.load("16px 'Pi4000 Menu'", 'Pi4000').then(() => { paintBoth(); draw(); });
 </script>
 
 <style>
@@ -213,7 +287,7 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 	}
 	.stage { position: relative; min-height: 16.5rem; }
 	/* a raised Workbench gadget, pressed in while you hold it */
-	#ball-toggle {
+	#disk-toggle {
 		position: absolute;
 		top: 0;
 		right: 0;
@@ -227,11 +301,11 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 		color: #fff;
 		cursor: pointer;
 	}
-	#ball-toggle:hover { background: var(--menu-orange); color: #000; }
-	#ball-toggle:active { border-color: #001f45 #fff #fff #001f45; }
-	#ball-toggle:focus-visible { outline: 3px solid var(--menu-orange); outline-offset: 3px; }
-	#ball-toggle svg { display: block; width: 1.5rem; height: 1.5rem; }
-	#ball-toggle:not(.paused) .play, #ball-toggle.paused .pause { display: none; }
+	#disk-toggle:hover { background: var(--menu-orange); color: #000; }
+	#disk-toggle:active { border-color: #001f45 #fff #fff #001f45; }
+	#disk-toggle:focus-visible { outline: 3px solid var(--menu-orange); outline-offset: 3px; }
+	#disk-toggle svg { display: block; width: 1.5rem; height: 1.5rem; }
+	#disk-toggle:not(.paused) .play, #disk-toggle.paused .pause { display: none; }
 	h1 {
 		font-family: var(--pixel);
 		font-weight: 600;

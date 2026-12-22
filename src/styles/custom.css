@@ -1,5 +1,5 @@
-/* Colours: the Pi4000 menu (blue #0055aa, white, orange #ff8800) and the start
-   picture (night blue, red ball). "Pi4000 Menu" is the menu's own 8 x 8 font;
+/* Colours: the Pi4000 menu (blue #0055aa, white, orange #ff8800) on night blue.
+   "Pi4000 Menu" is the menu's own 8 x 8 font;
    it is sharpest at 16px and 32px. */
 @font-face {
 	font-family: 'Pi4000 Menu';
