@@ -1,4 +1,4 @@
-// The F11 menu of Pi4000 v1.54, for the working copy of it on the start page.
+// The F11 menu of Pi4000 v1.55, for the working copy of it on the start page.
 // Areas, rows, choices and their order come from machine/arm/aga_hvs.c and bm_cfg.c.
 // A row without `choices` only shows something, or does something on Enter.
 
@@ -17,7 +17,7 @@ export interface Area {
 	rows: Row[];
 }
 
-export const menuVersion = 'v1.54';
+export const menuVersion = 'v1.55';
 
 export const areas: Area[] = [
 	{
@@ -174,7 +174,7 @@ export const areas: Area[] = [
 	},
 	{
 		name: 'WLAN',
-		text: 'Copy files without taking the card out, and take the Amiga online. On the Pi 500 this is a beta.',
+		text: 'Copy files without taking the card out, and take the Amiga online. On the Pi 500 the Amiga’s own network is not tested yet.',
 		rows: [
 			{ label: 'WLAN', choices: ['On', 'Off'], text: 'Switches WLAN on or off.', href: '/guides/network/', link: 'WLAN and network' },
 			{ label: 'Network', shows: 'HomeNetwork', text: 'Press Enter for the list of networks, choose yours and type the password. The name here is an example.' },

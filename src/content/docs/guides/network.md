@@ -6,7 +6,7 @@ description: Copy files to Pi4000 over WLAN and take the Amiga online.
 WLAN does two things: it lets you copy files to the SD card from another device, and it connects the Amiga itself.
 
 :::note[Raspberry Pi 500]
-WLAN on the Pi 500 is a beta since v1.51. Check big files after copying. The Amiga's own network has not been tested there. See [Raspberry Pi 500](/hardware/pi-500/#wlan).
+Copying files over WLAN works on the Pi 500. The Amiga's own network has not been tested there yet. See [Raspberry Pi 500](/hardware/pi-500/#wlan).
 :::
 
 ## Connect to WLAN
@@ -103,8 +103,12 @@ version, put `Wait 15` before the mount command instead.
 
 Steps 2 and 3 with these addresses are for **Behind the Pi**.
 
-A user reports that WLAN sometimes does not connect after several restarts, with messages such as a wrong password
-([issue 29](https://github.com/simplemusic-repo/Pi4000/issues/29)). Waiting a few minutes helped there.
+**"Wrong password?" although it is correct?** Since v1.55, Pi4000 tries again by itself when the first try fails right after the
+start. This was tried on a Pi 500, but not on a Pi 3 or 4 yet.
+
+Before v1.55, a user reported that WLAN sometimes does not connect after several restarts
+([issue 29](https://github.com/simplemusic-repo/Pi4000/issues/29)). Waiting a few minutes helped there. It is not known yet
+whether v1.55 fixes this.
 
 More details are in the
 [technical notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/NETWORK.md).

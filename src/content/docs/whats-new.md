@@ -9,6 +9,14 @@ This page is a short version. If there is a newer one, you find it under
 
 To get a new version, see [Updating](/guides/updating/).
 
+## v1.55
+
+- **Faster WLAN.** Copies to the network share run about four times as fast, and downloads from the file page about three times.
+  Measured on a Pi 500, not on a Pi 3 or 4 yet.
+- **Changing WLAN networks** works again without switching WLAN off and on.
+- **No false "Wrong password?"** right after the start: Pi4000 tries again by itself.
+- **Raspberry Pi 500.** WLAN is no longer a beta. [What was tested](/hardware/pi-500/#wlan)
+
 ## v1.54
 
 - **LEDs in your own case.** A power, a drive and a WLAN LED on the Pi's pins, on the Pi 3, 4 and 400. Not tested with real
