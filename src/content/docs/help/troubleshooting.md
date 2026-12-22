@@ -33,6 +33,8 @@ Pi4000 then uses the monitor's own default.
 | "Insert disk" picture | Correct without a disk. Insert a floppy with F12, or choose a hard disk for DH0 |
 | My hard disk does not start | It must be DH0, and saved. Images go into `amiga/hdf`, folders into `amiga/hdd`. Try the matching Kickstart |
 | DH0 is shown but cannot be read | It is empty. [Format it](/guides/disks-and-workbench/#install-workbench-31) |
+| After many Amiga resets, no floppy can be inserted | Restart the Pi, and [update](/guides/updating/) to v1.53 or newer |
+| AmigaVision stops with "No disk present in device DH0" | [Update](/guides/updating/) to v1.51 or newer |
 | A floppy is missing or does not load | Shorten its name to 63 characters. If a game does not load, switch the floppy turbo off |
 
 For network problems, see [WLAN and network](/guides/network/#if-it-does-not-work).

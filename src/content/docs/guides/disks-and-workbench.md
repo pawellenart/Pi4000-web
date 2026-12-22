@@ -57,5 +57,30 @@ To install AmigaOS from a CD, see [CD-ROM drive](/guides/cd-rom/#install-amigaos
 ## Games
 
 - **Installed with WHDLoad:** these games cause the least trouble.
-- **Runs too fast:** set **F11 → System → CPU speed** to `68020` or `68000`.
+- **Runs too fast:** set **F11 → System → CPU speed** to `68020` or `68000`, or
+  [set it for one WHDLoad game](#cpu-speed-for-one-game).
 - **Does not load from floppy:** switch off **F11 → Drives → Floppy turbo**.
+- **AmigaVision** starts since v1.51, as a user confirmed on a Pi 400. If its music sounds wrong, set **F11 → System → Video
+  standard** to NTSC ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
+
+### CPU speed for one game
+
+The Shell command `CPUSpeed` (since v1.52) slows down one WHDLoad game, while the Workbench stays at full speed. It has been
+tested on a PC bench, but no test on a real Pi is on record yet.
+
+1. Press **F11 → Drives**, set a free drive such as DH1 to `[tools]`, then **Save**.
+2. In a Shell, type `copy tools:cpuspeed/CPUSpeed C:`
+3. Add these lines to the tooltypes of the game's icon:
+
+```
+ExecuteStartup=CPUSpeed A1200
+ExecuteCleanup=CPUSpeed RESTORE
+```
+
+`CPUSpeed LIST` shows all speeds. If the folder `cpuspeed` is missing, see [Updating](/guides/updating/).
+
+## Slow programs on the Workbench
+
+As on a real A4000, the CPU reaches Chip RAM only at 7 MHz. This makes some programs slow, for example when unpacking files.
+Since v1.53 you can set **F11 → System → Chip RAM speed** to **Fast**. Some games and demos may then run differently, and how
+much it helps has not been measured on a real Pi yet.

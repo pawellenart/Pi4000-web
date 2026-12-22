@@ -6,7 +6,7 @@ description: Copy files to Pi4000 over WLAN and take the Amiga online.
 WLAN does two things: it lets you copy files to the SD card from another device, and it connects the Amiga itself.
 
 :::note[Raspberry Pi 500]
-WLAN support for the Pi 500 is currently in beta and not in a released version yet. See [Raspberry Pi 500](/hardware/pi-500/#wlan).
+WLAN on the Pi 500 is in beta since v1.51, and the Amiga's own network has not been tested there. See [Raspberry Pi 500](/hardware/pi-500/#wlan).
 :::
 
 ## Connect to WLAN
@@ -62,13 +62,18 @@ games, or an FTP server on the Amiga, give it its own address (since v1.47):
 1. Set **F11 → WLAN → Amiga in network** to **Own address**, then **Save**.
 2. Restart the Amiga. Your router gives it an address, which the menu shows.
 
-:::caution[Not reliable yet]
-This is new. With v1.50, one user still could not reach the Amiga from other devices
+:::caution[Only partly proven]
+With v1.50, a user's Amiga copied files to and from a network drive this way, but other devices could not reach the Amiga
 ([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
 :::
 
 In this mode the Amiga cannot reach the Pi's own file page and share. If your router gives it no address, go back to
 **Behind the Pi**.
+
+## Mount a network drive at the start
+
+The Amiga is ready after a few seconds, but WLAN needs 5 to 15 seconds to connect. If you mount a network drive in
+`S:User-Startup`, put `Wait 15` before it.
 
 ## If it does not work
 
@@ -76,5 +81,9 @@ In this mode the Amiga cannot reach the Pi's own file page and share. If your ro
 2. In a Shell, type `ShowNetStatus`. Behind the Pi, `uaenet` should have the address 10.0.2.15.
 3. Try `ping 10.0.2.2` (Pi4000), `ping 8.8.8.8` (the internet) and `ping aminet.net` (names).
 
-Steps 2 and 3 with these addresses are for **Behind the Pi**. More details are in the
+Steps 2 and 3 with these addresses are for **Behind the Pi**.
+
+A user reports that WLAN sometimes does not connect after several restarts, with messages such as a wrong password
+([issue 29](https://github.com/simplemusic-repo/Pi4000/issues/29)). Waiting a few minutes helped there.
+ More details are in the
 [technical notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/NETWORK.md).

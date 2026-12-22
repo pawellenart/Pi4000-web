@@ -7,14 +7,14 @@ One image fits all supported models and picks the right kernel by itself.
 
 | | Pi 3A+, 3B, 3B+, Zero 2 W | Pi 4, 400 | Pi 500 |
 | --- | --- | --- | --- |
-| State | Supported | Supported | [Supported (beta)](/hardware/pi-500/) |
+| State | Supported | Supported | [Supported](/hardware/pi-500/) |
 | HDMI picture and sound | Yes | Yes | Yes |
 | Headphone jack | Models that have one | No | No jack |
 | USB sound card | Zero 2 W: yes. Others: not tested | Yes | Not tested |
 | USB keyboard and mouse | Yes | Yes | Yes |
 | USB controllers | Yes | Not tested | Not tested |
 | Bluetooth controllers | Yes | Yes | Not yet |
-| WLAN | Yes | Yes | Beta, not released yet |
+| WLAN | Yes | Yes | [Beta](/hardware/pi-500/#wlan) |
 | CRT effects | Yes | Yes | Not yet |
 | RTG graphics | 8, 16 and 32 bit | 8, 16 and 32 bit | 16 and 32 bit |
 

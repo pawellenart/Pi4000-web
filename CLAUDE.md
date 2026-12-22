@@ -17,6 +17,8 @@ Static site (Astro + Starlight) for Pi4000, a bare-metal Amiga 4000 for the Rasp
 - Without such proof, write "not tested yet".
 - That checkout is a fork and can be ahead of the release. Describe what the latest release at
   `simplemusic-repo/Pi4000` does, and mark anything newer as "not released yet".
+- Check what a release holds against its tag, not the fork's changelog: the fork can list its own changes under a version
+  that was released without them.
 
 ## Content rules
 

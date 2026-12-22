@@ -10,6 +10,8 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 - The CPU is always a 68040. **CPU speed** slows it down roughly to that of older models, but it is not cycle exact.
 - WHDLoad games and RTG programs differ from title to title.
+- With the video standard set to PAL, sound can be wrong when a program shows an NTSC screen, as AmigaVision does
+  ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
 - Kickstart 1.3 has hardly been tested.
 - Audio tracks on CDs are not played, and there is no CD32 or CDTV support.
 
@@ -19,6 +21,7 @@ Pi4000 is still in development. These are the limits you are most likely to meet
   full size, make a new disk and copy the files over.
 - Folder drives do not keep Amiga protection bits, comments and dates. AmigaOS cannot open files over 4 GB in them.
 - File names of disk images can have at most 63 characters.
+- Up to v1.52, many Amiga resets used up Pi4000's memory, until floppies could no longer be inserted. Update to v1.53.
 - If you pull the power right after saving, the last changes are lost.
 
 ## Picture and sound
@@ -34,6 +37,8 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 - The network share does not encrypt the transfer. Use it only at home.
 - With **Own address**, other devices may still not reach the Amiga
   ([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
+- WLAN sometimes does not connect after several restarts
+  ([issue 29](https://github.com/simplemusic-repo/Pi4000/issues/29)).
 - If an upload breaks off, it leaves an incomplete file.
 
 ## Clock

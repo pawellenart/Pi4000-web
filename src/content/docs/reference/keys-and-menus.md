@@ -30,7 +30,7 @@ The keys are also listed on screen, in **F11 → Help → Keys**.
 
 | Area | What is in it |
 | --- | --- |
-| System | Kickstart, CPU speed, Pi clock and temperature, AGA or ECS, PAL or NTSC, Amiga reset |
+| System | Kickstart, CPU speed, Chip RAM speed, Pi clock and temperature, AGA or ECS, PAL or NTSC, Amiga reset |
 | Memory | Chip RAM and Fast RAM, each free and total |
 | Display | Scanlines, CRT mask, size, scale, brightness, gamma, flicker fixer, HDMI output |
 | Drives | Floppy drives and turbo, hard disks DH0 to DH3, CD drive, new hard disk |

@@ -13,10 +13,13 @@ This keeps your files and settings.
    directly, and on Windows 10 you can use [7-Zip](https://www.7-zip.org/).
 3. Copy everything from its folder `PI4000-BOOT` onto the drive **PI4000-BOOT**, and replace the files there. This is the
    small drive of about 256 MB, not the drive PI4000.
-4. Put the card back and start the Pi. The F11 menu shows the new version.
+4. If the package also has a folder `PI4000`, copy the folder `amiga` from it onto the drive **PI4000**. It holds new tools
+   for the Amiga.
+5. Put the card back and start the Pi. The F11 menu shows the new version.
 
 :::note
-Check the release notes first. They say from which version the update file works. If yours is older, write the full image.
+Check the release notes first. They say from which version the update file works. So far this has only been the version
+just before. If yours is older, write the full image.
 :::
 
 ## With the full image
