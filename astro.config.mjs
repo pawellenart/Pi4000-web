@@ -4,9 +4,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
 import { menuPaths } from './src/plugins/menu-paths.js';
 
-// Vercel sets this while building; it is the site's production domain.
-const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const site = domain ? `https://${domain}` : undefined;
+const site = 'https://pi4000.com';
 
 // https://astro.build/config
 export default defineConfig({
@@ -31,12 +29,10 @@ export default defineConfig({
 				Footer: './src/components/Footer.astro',
 			},
 			disable404Route: true,
-			head: site
-				? [
-						{ tag: 'meta', attrs: { property: 'og:image', content: `${site}/social-preview.png` } },
-						{ tag: 'meta', attrs: { name: 'twitter:image', content: `${site}/social-preview.png` } },
-					]
-				: [],
+			head: [
+				{ tag: 'meta', attrs: { property: 'og:image', content: `${site}/social-preview.png` } },
+				{ tag: 'meta', attrs: { name: 'twitter:image', content: `${site}/social-preview.png` } },
+			],
 			sidebar: [
 				{ label: 'Download', slug: 'download' },
 				{ label: 'What’s new', slug: 'whats-new' },

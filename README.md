@@ -1,6 +1,6 @@
 # Pi4000 website
 
-The community website for [Pi4000](https://github.com/simplemusic-repo/Pi4000), a standalone Amiga on the
+[pi4000.com](https://pi4000.com), the community website for [Pi4000](https://github.com/simplemusic-repo/Pi4000), a standalone Amiga on the
 Raspberry Pi. Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build).
 
 ```sh

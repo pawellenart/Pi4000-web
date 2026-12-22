@@ -1,6 +1,7 @@
 # Pi4000 website
 
-Static site (Astro + Starlight) for Pi4000, a bare-metal Amiga 4000 for the Raspberry Pi. Vercel builds it from `main`.
+Static site (Astro + Starlight) for Pi4000, a bare-metal Amiga 4000 for the Raspberry Pi. Vercel builds it from `main`
+and serves it at https://pi4000.com.
 
 @AGENTS.md
 
