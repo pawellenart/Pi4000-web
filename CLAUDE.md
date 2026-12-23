@@ -40,6 +40,8 @@ Pixelify Sans is only for the site title and the landing page's headings. Archiv
 
 - Never show the red and white checkered ball ("boing ball"): it is a registered trademark. The site's own sign is a blue
   floppy disk, on the start page (`src/components/Hero.astro`) and as the tab icon (`public/favicon.svg`).
+- `public/social-preview.png` is the picture for shared links (1200x630). It holds the headline, the address and the Pi
+  models as pixels: redraw it when one of them changes.
 - `src/data/menu.ts`: every row of the F11 menu, for "Try the menu" on the start page. Compare it with the menu code of
   each new release and set `menuVersion`.
 - `src/data/models.ts`: what works on which Pi, for the start page and "Supported models".
