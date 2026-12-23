@@ -1,0 +1,29 @@
+# Opens an issue when Pi4000 has a release or known issues that the pages were not checked against yet.
+name: Check for new Pi4000 releases
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - src/data/synced.json
+      - scripts/check-upstream.mjs
+      - .github/workflows/upstream-check.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: upstream-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/check-upstream.mjs --issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

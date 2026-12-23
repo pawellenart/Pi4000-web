@@ -8,6 +8,7 @@ pnpm install
 pnpm dev          # http://localhost:4321
 pnpm build        # into dist/
 pnpm check:links  # after a build
+pnpm check:upstream  # is there a newer Pi4000 release?
 ```
 
 Pages are in `src/content/docs`, the menu is in `astro.config.mjs`. Rules for the content: [CLAUDE.md](CLAUDE.md).

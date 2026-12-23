@@ -9,6 +9,7 @@ and serves it at https://pi4000.com.
 
 - `pnpm dev`: local server; `pnpm build`: build into `dist/`; `pnpm preview`: show the build
 - `pnpm check:links`: check internal links and anchors in `dist/` (build first)
+- `pnpm check:upstream`: compare the pages with the latest Pi4000 release
 
 ## Source of truth
 
@@ -20,6 +21,14 @@ and serves it at https://pi4000.com.
   `simplemusic-repo/Pi4000` does, and mark anything newer as "not released yet".
 - Check what a release holds against its tag, not the fork's changelog: the fork can list its own changes under a version
   that was released without them.
+
+## Keeping up with Pi4000
+
+- `src/data/synced.json` says which release and which `KNOWN_ISSUES.md` the pages were checked against. Change it only after
+  checking the pages.
+- `.github/workflows/upstream-check.yml` compares it with the original repo every 6 hours and opens an issue
+  (`upstream-sync`) with the pages to check.
+- To update the pages, use the `sync-release` skill.
 
 ## Content rules
 
