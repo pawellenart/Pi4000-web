@@ -24,8 +24,8 @@ and serves it at https://pi4000.com.
 
 ## Keeping up with Pi4000
 
-- `src/data/synced.json` says which release and which `KNOWN_ISSUES.md` the pages were checked against. Change it only after
-  checking the pages.
+- `src/data/synced.json` says which release (its tag, commit and upload time) and which `KNOWN_ISSUES.md` the pages were
+  checked against. Change it only after checking the pages.
 - `.github/workflows/upstream-check.yml` compares it with the original repo every 6 hours and opens an issue
   (`upstream-sync`) with the pages to check.
 - To update the pages, use the `sync-release` skill.

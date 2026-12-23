@@ -53,9 +53,14 @@ const newer = (a, b) => a.localeCompare(b, 'en', { numeric: true }) > 0;
 
 async function makeReport() {
 	const synced = JSON.parse(readFileSync(new URL('../src/data/synced.json', import.meta.url), 'utf8'));
-	const latest = (await api(`${UPSTREAM}/releases/latest`)).tag_name;
+	const release = await api(`${UPSTREAM}/releases/latest`);
+	const latest = release.tag_name;
+	const commit = (await api(`${UPSTREAM}/commits/${latest}`)).sha;
+	// The project can replace the files of a release, or move its tag, without a new version number.
+	const uploaded = release.assets.map((a) => a.updated_at).sort().at(-1) ?? 'nothing';
 	const knownIssues = (await api(`${UPSTREAM}/contents/KNOWN_ISSUES.md`)).sha;
-	const releaseChanged = latest !== synced.release;
+	const newVersion = latest !== synced.release;
+	const releaseChanged = newVersion || commit !== synced.commit || uploaded !== synced.uploaded;
 	const knownIssuesChanged = knownIssues !== synced.knownIssues;
 	if (!releaseChanged && !knownIssuesChanged) {
 		return { inSync: true, text: `The pages are in sync with Pi4000 ${synced.release}.` };
@@ -69,16 +74,24 @@ async function makeReport() {
 			.filter((r) => !r.draft && !r.prerelease && newer(r.tag_name, synced.release))
 			.sort((a, b) => (newer(a.tag_name, b.tag_name) ? 1 : -1));
 		lines.push(`The latest release is **${latest}**.`, '');
-		if (!releases.length) lines.push(`That is older than ${synced.release}: was a release taken back?`, '');
+		if (!newVersion) {
+			lines.push(`Its version number is the same, but the release was changed. Files uploaded: ${synced.uploaded} before, ${uploaded} now.`, '');
+			if (commit === synced.commit) {
+				lines.push(`Its tag did not move, so the source of the new files is not certain. See the [release notes](${release.html_url}) and the [commits since](${url}/compare/${commit}...main).`, '');
+			}
+		} else if (!releases.length) lines.push(`That is older than ${synced.release}: was a release taken back?`, '');
 		for (const r of releases) {
 			const headline = r.body?.match(/^#\s+(.+)/)?.[1] ?? r.name ?? r.tag_name;
 			lines.push(`- [${clean(headline)}](${r.html_url})`);
 		}
-		lines.push('', `[All changes](${url}/compare/${synced.release}...${latest})`, '');
-		// 404: the tag in synced.json was deleted
-		const compared = await api(`${UPSTREAM}/compare/${synced.release}...${latest}`, { allow: [404] });
-		if (!compared.files) lines.push('**GitHub cannot compare the two versions, so check all pages.**', '');
-		files.push(...(compared.files ?? []).map((f) => f.filename));
+		if (commit !== synced.commit) {
+			const range = `compare/${synced.commit}...${commit}`;
+			lines.push('', `[All changes](${url}/${range})`, '');
+			// 404: the commit in synced.json is gone
+			const compared = await api(`${UPSTREAM}/${range}`, { allow: [404] });
+			if (!compared.files) lines.push('**GitHub cannot compare the two versions, so check all pages.**', '');
+			files.push(...(compared.files ?? []).map((f) => f.filename));
+		}
 		if (files.length >= 300) lines.push('**GitHub lists 300 files at most, so the pages below may not be all.**', '');
 	}
 	if (knownIssuesChanged) {
@@ -103,10 +116,14 @@ async function makeReport() {
 	lines.push('', 'To update the pages, run `/sync-release` in Claude Code. This issue closes itself when `src/data/synced.json` is up to date on `main`.');
 	return {
 		inSync: false,
-		title: releaseChanged ? `Bring the pages up to Pi4000 ${latest}` : 'Check the changed KNOWN_ISSUES.md of Pi4000',
+		title: newVersion
+			? `Bring the pages up to Pi4000 ${latest}`
+			: releaseChanged
+				? `Check the changed release of Pi4000 ${latest}`
+				: 'Check the changed KNOWN_ISSUES.md of Pi4000',
 		// In the issue's text, to see later whether the original repo or synced.json has moved on.
-		upstreamMarker: `<!-- upstream: ${latest} ${knownIssues} -->`,
-		syncedMarker: `<!-- synced: ${synced.release} ${synced.knownIssues} -->`,
+		upstreamMarker: `<!-- upstream: ${latest} ${commit} ${uploaded} ${knownIssues} -->`,
+		syncedMarker: `<!-- synced: ${synced.release} ${synced.commit} ${synced.uploaded} ${synced.knownIssues} -->`,
 		text: lines.join('\n'),
 	};
 }
