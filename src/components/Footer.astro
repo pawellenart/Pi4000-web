@@ -1,5 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+import Analytics from '@vercel/analytics/astro';
 
 const home = Boolean(Astro.locals.starlightRoute.entry.data.hero);
 const map = [
@@ -25,6 +26,8 @@ const map = [
 	games are included or offered here. Amiga is a trademark of its respective owner; this project is not affiliated with
 	it. <a href="/credits/">Credits and licences</a>
 </p>
+
+<Analytics />
 
 <style>
 	.map { margin-inline: calc(50% - 50vw); background: var(--menu-blue); border-top: 3px solid var(--menu-orange); color: #fff; }
