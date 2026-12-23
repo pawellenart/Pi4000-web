@@ -10,7 +10,8 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 - The CPU is always a 68040. **CPU speed** slows it down roughly to that of older models, but it is not cycle exact.
 - WHDLoad games and RTG programs differ from title to title.
-- With the video standard set to PAL, sound can be wrong when a program shows an NTSC screen, as AmigaVision does
+- Up to v1.55, sound crackled when a program showed an NTSC screen with the video standard set to PAL, as AmigaVision does.
+  v1.56 should fix this, but nobody has confirmed it yet
   ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
 - Some programs that work a lot in Chip RAM are slow, as on a real A4000. In the one report so far, **Chip RAM speed** set to
   Fast did not help ([issue 24](https://github.com/simplemusic-repo/Pi4000/issues/24)).
@@ -24,6 +25,8 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 - Folder drives do not keep Amiga protection bits, comments and dates. AmigaOS cannot open files over 4 GB in them.
 - File names of disk images can have at most 63 characters.
 - Up to v1.52, many Amiga resets used up Pi4000's memory, until floppies could no longer be inserted. Update to v1.53.
+- [USB sticks](/guides/disks-and-workbench/#usb-sticks) can only be read, must be FAT32 or exFAT, and do not work on the Pi 3 and
+  Zero 2 W. They have not been tested on a real Pi yet.
 - If you pull the power right after saving, the last changes are lost.
 
 ## Picture and sound

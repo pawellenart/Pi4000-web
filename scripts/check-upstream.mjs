@@ -21,7 +21,7 @@ const RULES = [
 	[/^docs\/LEDS\.md$|\/bm_led\./, [`${DOCS}guides/leds.md`]],
 	[/^docs\/GPIO_ATARI\.md$|\/bm_(bt|gpio_joy|port1|usb|xhci)\./, [`${DOCS}guides/picture-sound-controllers.md`, 'src/data/models.ts']],
 	[/^docs\/USB-STICK\.md$|\/bm_(fat|fat_usb|hd|msc|sd)\.|^tools\/(bmhd|cpuspeed)\//, [`${DOCS}guides/disks-and-workbench.md`]],
-	[/^machine\/arm\/aga_(hvs|hdmi|audio|mix|pwm|fx|rgbout|v3d|crop|sync|sharp)/, [`${DOCS}guides/picture-sound-controllers.md`]],
+	[/^machine\/arm\/aga_(glue|hvs|hdmi|audio|mix|pwm|fx|rgbout|v3d|crop|sync|sharp)/, [`${DOCS}guides/picture-sound-controllers.md`]],
 	[/^machine\/arm\/(aga_hvs|bm_cfg)\.c$/, ['src/data/menu.ts', `${DOCS}reference/keys-and-menus.md`]],
 	[/^image\/|\/bm_(cfg|default_cfg)\./, [`${DOCS}reference/card-and-config.md`]],
 ];

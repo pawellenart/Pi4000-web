@@ -13,8 +13,8 @@ This keeps your files and settings.
    directly, and on Windows 10 you can use [7-Zip](https://www.7-zip.org/).
 3. Copy everything from its folder `PI4000-BOOT` onto the drive **PI4000-BOOT**, and replace the files there. This is the
    small drive of about 256 MB, not the drive PI4000.
-4. If the package also has a folder `PI4000`, copy the folder `amiga` from it onto the drive **PI4000**. It holds new tools
-   for the Amiga.
+4. Copy the folder `amiga` from its folder `PI4000` onto the drive **PI4000**, and replace the files there. It only holds the
+   tools for the Amiga, such as `CPUSpeed` and `WaitNet`. Before v1.57, not every package had this folder.
 5. Put the card back and start the Pi. The F11 menu shows the new version.
 
 :::note

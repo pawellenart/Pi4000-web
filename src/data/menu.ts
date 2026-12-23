@@ -1,4 +1,4 @@
-// The F11 menu of Pi4000 v1.55, for the working copy of it on the start page.
+// The F11 menu of Pi4000 v1.57, for the working copy of it on the start page.
 // Areas, rows, choices and their order come from machine/arm/aga_hvs.c and bm_cfg.c.
 // A row without `choices` only shows something, or does something on Enter.
 
@@ -17,7 +17,7 @@ export interface Area {
 	rows: Row[];
 }
 
-export const menuVersion = 'v1.55';
+export const menuVersion = 'v1.57';
 
 export const areas: Area[] = [
 	{
@@ -61,6 +61,8 @@ export const areas: Area[] = [
 				label: 'Pi clock',
 				choices: ['100%', '90%', '80%', '70%', '60%'],
 				text: 'A lower clock makes the Amiga slower and the Pi cooler.',
+				href: '/help/troubleshooting/#the-pi-gets-too-hot',
+				link: 'The Pi gets too hot',
 			},
 			{ label: 'Clock (measured)', shows: '1500 MHz', text: 'The speed the Pi really runs at. The number here is an example.' },
 			{ label: 'Temperature', shows: '52 C', text: 'How warm the Pi is, and whether its firmware is slowing it down. The number here is an example.' },
@@ -114,12 +116,12 @@ export const areas: Area[] = [
 				href: '/guides/picture-sound-controllers/#smooth-scrolling',
 				link: 'Smooth scrolling',
 			},
-			{ label: 'Monitor', choices: ['Off', 'On'], text: 'Shows Pi4000’s own measurements on the screen. Meant for tests.' },
+			{ label: 'Monitor', choices: ['Off', 'On'], text: 'Shows the Pi’s temperature and the pictures per second in the top right corner. Yellow means too hot. Red means that the Pi slows down or gets too little power.', href: '/help/troubleshooting/#the-pi-gets-too-hot', link: 'The Pi gets too hot' },
 		],
 	},
 	{
 		name: 'Drives',
-		text: 'Floppy drives, hard disks and the CD drive.',
+		text: 'Floppy drives, hard disks, the CD drive and USB sticks.',
 		rows: [
 			{ label: 'Floppy drives', choices: ['4', '1', '2', '3'], text: 'How many floppy drives the Amiga has. You put disks in with F12.' },
 			{ label: 'Floppy turbo', choices: ['On', 'Off'], text: 'Loads from floppy faster than a real drive. Switch it off for a game that does not load.' },
@@ -135,6 +137,8 @@ export const areas: Area[] = [
 			{ label: 'DH3', choices: ['Off', '[Games]', '[tools]', 'Workbench.hdf'], text: 'A fourth hard disk.' },
 			{ label: 'CD0', choices: ['Empty', 'AmigaOS.iso'], text: 'Puts a disc image from amiga/iso into the CD drive. It changes at once. The name here is an example.', href: '/guides/cd-rom/', link: 'CD-ROM drive' },
 			{ label: 'CD0 automatic', choices: ['Off', 'On'], text: 'Since v1.48. Pi4000 then sets up the CD drive by itself at every start. Not tested on a real Pi yet.', href: '/guides/cd-rom/#the-simplest-way', link: 'The simplest way' },
+			{ label: 'USB stick', choices: ['7.4 GB: mount', 'MYSTICK: eject'], text: 'Since v1.57, on the Pi 4, 400 and 500 only. Enter puts the stick on the Workbench. Eject it here before you pull it out. Not tested on a real Pi yet. The size and name here are examples.', href: '/guides/disks-and-workbench/#usb-sticks', link: 'USB sticks' },
+			{ label: 'USB automatic', choices: ['Off', 'On'], text: 'Since v1.57, on the Pi 4, 400 and 500 only. A stick then appears on the Workbench as soon as you plug it in.', href: '/guides/disks-and-workbench/#usb-sticks', link: 'USB sticks' },
 			{ label: 'Driver', shows: '2 DRIVES OK', text: 'How many hard disks were found at the start.' },
 			{
 				label: 'New hard disk',

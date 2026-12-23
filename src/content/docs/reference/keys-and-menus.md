@@ -36,8 +36,8 @@ You can [try this menu](/#menu) on the start page. It explains every row.
 | --- | --- |
 | System | Kickstart, CPU speed, Chip RAM speed, Pi clock and temperature, AGA or ECS, PAL or NTSC, Amiga reset |
 | Memory | Chip RAM and Fast RAM, each free and total |
-| Display | Scanlines, CRT mask, size, scale, brightness, gamma, flicker fixer, HDMI output |
-| Drives | Floppy drives and turbo, hard disks DH0 to DH3, CD drive, new hard disk |
+| Display | Scanlines, CRT mask, size, scale, brightness, gamma, flicker fixer, HDMI output, temperature on the screen |
+| Drives | Floppy drives and turbo, hard disks DH0 to DH3, CD drive, USB stick (Pi 4, 400 and 500), new hard disk |
 | Controller | Amiga port, button mapping, autofire, keyboard joystick, mouse speed, menu button |
 | Bluetooth | Search for, pair and show controllers |
 | WLAN | On or off, network, status, file page address, network share |

@@ -1,6 +1,6 @@
 ---
 title: Floppies, hard disks and Workbench
-description: Use ADF and HDF files with Pi4000, install Workbench 3.1 and run games.
+description: Use ADF and HDF files and USB sticks with Pi4000, install Workbench 3.1 and run games.
 ---
 
 ## Floppies
@@ -38,6 +38,26 @@ Pi4000 takes up to four hard disks, DH0 to DH3. **DH0 starts the system.** Each 
 A system made for another Amiga may need another Kickstart. AmigaOS 3.2 needs its own 3.2 ROM, and Workbench 3.1 goes with
 Kickstart 3.1.
 
+## USB sticks
+
+Since v1.57, the Pi 4, 400 and 500 show a USB stick on the Workbench as the drive `USB0:`, under the stick's own name. The Pi 3
+and Zero 2 W cannot do this yet.
+
+:::caution[Not tested on a real Pi yet]
+The project tested this on a PC only. If you try it, please [report](/help/troubleshooting/#report-a-problem) how it went.
+:::
+
+1. Plug in the stick.
+2. Press **F11 → Drives → USB stick**. The row shows its size, for example `7.4 GB: mount`. Press **Enter**, and the drive
+   appears on the Workbench.
+3. **Before you pull the stick out**, go to the same row, which now shows its name and `eject`, and press **Enter**.
+
+To have sticks appear by themselves, set **F11 → Drives → USB automatic** to **On** and choose **Save**.
+
+- **You can only copy from the stick**, not to it. The Amiga says that the disk is write-protected.
+- **FAT32 and exFAT** work, and one stick at a time. With `no FAT32/exFAT` in the menu, format the stick again on a PC. This
+  erases it. Sticks formatted as FAT16 or on an Amiga do not work.
+
 ## Install Workbench 3.1
 
 You need Kickstart 3.1, already [chosen in the menu](/guides/kickstart/), and the Workbench 3.1 floppies as `.adf` files in
@@ -62,7 +82,8 @@ To install AmigaOS from a CD, see [CD-ROM drive](/guides/cd-rom/#install-amigaos
 - **Runs too fast:** set **F11 → System → CPU speed** to `68020` or `68000`, or
   [set it for one WHDLoad game](#cpu-speed-for-one-game).
 - **Does not load from floppy:** switch off **F11 → Drives → Floppy turbo**.
-- **AmigaVision** starts since v1.51, as a user confirmed on a Pi 400. If its music sounds wrong, set **F11 → System → Video
+- **AmigaVision** starts since v1.51, as a user confirmed on a Pi 400. Up to v1.55 its music
+  crackled. v1.56 should fix this, but nobody has confirmed it yet. If you still hear it, set **F11 → System → Video
   standard** to NTSC ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
 
 ### CPU speed for one game

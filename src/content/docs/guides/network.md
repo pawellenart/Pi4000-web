@@ -78,8 +78,9 @@ In this mode the Amiga cannot reach the Pi's own file page and share. If your ro
 The Amiga is ready after a few seconds, but WLAN needs 5 to 15 seconds to connect. A network drive in `S:User-Startup` then
 comes too early.
 
-The Shell command `WaitNet` (since v1.54) waits until WLAN is connected, for 30 seconds at most. It has been tested on a PC
-bench, but not on a real Pi yet.
+The Shell command `WaitNet` (since v1.54) waits until WLAN is connected, for 30 seconds at most. A user confirmed it on
+a Pi 4, but needed 5 more seconds before the mount command worked, so the lines below include them
+([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
 
 1. Press **F11 → Drives**, set a free drive such as DH1 to `[tools]`, then **Save**.
 2. In a Shell, type `copy tools:waitnet/WaitNet C:`
@@ -88,6 +89,7 @@ bench, but not on a real Pi yet.
 ```
 WaitNet
 If NOT WARN
+  Wait 5
   ; mount your network drive here
 EndIf
 ```

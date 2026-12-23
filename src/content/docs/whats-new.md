@@ -9,6 +9,24 @@ This page is a short version. If there is a newer one, you find it under
 
 To get a new version, see [Updating](/guides/updating/).
 
+## v1.57
+
+- **USB sticks.** On the Pi 4, 400 and 500, a FAT32 or exFAT stick shows up on the Workbench as a drive. You can copy from it,
+  but not to it yet. Tested on a PC only, not on a real Pi yet. [How to use one](/guides/disks-and-workbench/#usb-sticks)
+- **Old joysticks on the Pi's pins.** On the Pi 4 and 400, one or two Commodore or Atari joysticks work through an adapter made
+  for BMC64. Partly tested. [How to switch them on](/guides/picture-sound-controllers/#joysticks-on-the-pis-pins)
+- **Plug in USB devices at any time.** On the Pi 4, 400 and 500, also behind a hub. Before, some were only found after a
+  restart. No test on a real Pi is on record yet.
+- **Updates bring all Amiga tools.** If you skipped a version, you now still get tools such as `WaitNet`.
+  [How to update](/guides/updating/)
+- **Other example pins for LEDs**, which do not clash with joystick adapters. [LEDs in your own case](/guides/leds/)
+
+## v1.56
+
+- **NTSC screens on a PAL Amiga.** With AmigaVision, for example, the Amiga ran at only 84% of its speed and the sound over
+  HDMI crackled. This should be fixed on the Pi 4, 400 and 500. It was tested on a PC only, and the user who reported it has
+  not confirmed it yet ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
+
 ## v1.55
 
 - **Faster WLAN.** Copies to the network share run about four times as fast, and downloads from the file page about three times.
@@ -19,10 +37,10 @@ To get a new version, see [Updating](/guides/updating/).
 
 ## v1.54
 
-- **LEDs in your own case.** A power, a drive and a WLAN LED on the Pi's pins, on the Pi 3, 4 and 400. Not tested with real
-  LEDs yet. [How to set them up](/guides/leds/)
-- **WaitNet.** This Shell command waits until WLAN is connected, so that a network drive is not mounted too early. Not tested
-  on a real Pi yet. [How to use it](/guides/network/#mount-a-network-drive-at-the-start)
+- **LEDs in your own case.** A power, a drive and a WLAN LED on the Pi's pins, on the Pi 3, 4 and 400. A user
+  confirmed them on a Pi 4. [How to set them up](/guides/leds/)
+- **WaitNet.** This Shell command waits until WLAN is connected, so that a network drive is not mounted too early. A user
+  confirmed it on a Pi 4. [How to use it](/guides/network/#mount-a-network-drive-at-the-start)
 
 ## v1.53
 

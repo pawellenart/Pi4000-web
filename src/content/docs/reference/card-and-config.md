@@ -18,7 +18,7 @@ Windows, macOS and Linux.
 | `amiga/config` | The settings file `A4000.uae` |
 | `amiga/scr` | Your screenshots |
 | `amiga/splash` | Your own start picture, `start.png` or `start.jpg` |
-| `amiga/dat` | Pi4000's own files, such as menu settings, the clock and the WLAN password. The pins for [LEDs](/guides/leds/) are set here, in `bm-amiga.ini` |
+| `amiga/dat` | Pi4000's own files, such as menu settings, the clock and the WLAN password. [LEDs](/guides/leds/) and [joysticks on the Pi's pins](/guides/picture-sound-controllers/#joysticks-on-the-pis-pins) are set here, in `bm-amiga.ini` |
 | `amiga/sys` | `log.txt`, only for [finding faults](/help/troubleshooting/#make-a-log) |
 | `amiga/bt`, `amiga/wlan` | Firmware for the Pi's radio chip |
 

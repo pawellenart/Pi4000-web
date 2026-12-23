@@ -3,7 +3,7 @@ title: Picture, sound and controllers
 description: Smooth scrolling, PAL and NTSC, sound output, controllers and the RTG graphics card in Pi4000.
 ---
 
-Everything here is in the **F11** menu. Choose **Save** afterwards to keep it.
+Almost everything here is in the **F11** menu. Choose **Save** afterwards to keep it.
 
 ## Smooth scrolling
 
@@ -20,6 +20,9 @@ Set **F11 → Display → HDMI output** to **720p** or **1080p**, then **Save**.
 
 **F11 → System → Video standard** switches between PAL (50 Hz) and NTSC (60 Hz). With 720p and 1080p this takes effect at
 once, and the Amiga resets.
+
+Some programs show an NTSC screen while the setting is PAL. Up to v1.55, this slowed the Amiga down on a Pi 4, 400 or 500, and
+the sound over HDMI crackled. v1.56 should fix it, but no test on a real Pi is on record yet.
 
 ## CRT look
 
@@ -47,6 +50,33 @@ The sound card must be a USB Audio Class 1 device, as most USB sticks and small 
 - **No controller?** Switch on **F11 → Controller → Keyboard joystick** and use the arrow keys with left Ctrl.
 - **Use the menu with a controller** (since v1.50): choose **F11 → Controller → Menu button**, press Enter and then the
   button you want. The stick moves, fire chooses and button 2 goes back. No test on a real Pi is on record yet.
+
+## Joysticks on the Pi's pins
+
+Since v1.57, the Pi 4 and 400 can read one or two old Commodore or Atari joysticks with a 9-pin plug from the Pi's GPIO pins.
+Adapters made for BMC64 (its "GPIO Config 1") fit.
+
+:::note[Partly tested]
+The joysticks worked on a Pi 400, in two-player games too. The setting that switches them on was tested on a PC only, and nobody
+has reported a test on a Pi 4 yet.
+:::
+
+:::danger
+Switch the Pi off and unplug it before you connect anything. Never put 5 V on these pins, and never set an
+[LED](/guides/leds/) to a pin that a joystick uses. You can damage the Pi.
+:::
+
+1. Open `amiga/dat/bm-amiga.ini` on the drive **PI4000** with a text editor.
+2. Add the line `gpiojoy=1` for one joystick, or `gpiojoy=2` for two.
+3. Save the file and start the Pi.
+
+- **The first joystick** is in port 2, which most games use.
+- **The second one** shares port 1 with the mouse. Move the stick and it takes over. Let go of it and move the mouse, and the
+  mouse is back.
+- **Bluetooth controllers** do nothing on a port that has such a joystick. With two joysticks they are not used at all.
+
+The pins and the wiring are in the project's
+[joystick notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/GPIO_ATARI.md).
 
 ## Graphics card (RTG)
 

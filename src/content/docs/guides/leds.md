@@ -5,8 +5,9 @@ description: Light a power, a drive and a WLAN LED from the Raspberry Pi's pins,
 
 Since v1.54, Pi4000 can light three LEDs on the Pi's GPIO pins. This is for people who build a case.
 
-:::caution[Not tested with real LEDs yet]
-The project tested this on a PC only. It is for the Pi 3, 4 and 400. The Pi 500 cannot do it yet.
+:::note[Confirmed on a Pi 4]
+A user has all three LEDs working on a Pi 4 ([issue 30](https://github.com/simplemusic-repo/Pi4000/issues/30)). The Pi 3 and 400
+can do it too, but no test is on record. The Pi 500 cannot do it yet.
 :::
 
 ## What they show
@@ -26,7 +27,13 @@ Never connect an LED without a resistor, and leave the 5 V pins alone. You can d
 Switch the Pi off and unplug it first. Put a resistor of about 330 Ω to 1 kΩ in line with each LED, and connect it from a GPIO
 pin to a ground pin. A pin can only give about 8 mA.
 
-You can use GPIO 2 to 27, except 14 and 15.
+You can use GPIO 2 to 27, except 14 and 15. GPIO 10, 9 and 11 are a good choice: they are side by side, at positions 19, 21 and
+23 of the pin header, with ground at 20 and 25.
+
+:::caution[With a joystick adapter]
+Adapters for old joysticks use many of the pins, and GPIO 10, 9 and 11 are free of them. Never set an LED to a pin that a
+[joystick](/guides/picture-sound-controllers/#joysticks-on-the-pis-pins) uses.
+:::
 
 ## Switch them on
 
@@ -34,9 +41,9 @@ You can use GPIO 2 to 27, except 14 and 15.
 2. Add the GPIO numbers you used, for example:
 
    ```ini
-   led_power=23
-   led_disk=24
-   led_wlan=25
+   led_power=10
+   led_disk=9
+   led_wlan=11
    ```
 
 3. Leave out the LEDs you do not have. Save the file and start the Pi.
