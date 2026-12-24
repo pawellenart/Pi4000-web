@@ -11,4 +11,6 @@ pnpm check:links  # after a build
 pnpm check:upstream  # is there a newer Pi4000 release?
 ```
 
+`main` is live at pi4000.com. The branch `staging` is for looking at changes first, at staging.pi4000.com.
+
 Pages are in `src/content/docs`, the menu is in `astro.config.mjs`. Rules for the content: [CLAUDE.md](CLAUDE.md).

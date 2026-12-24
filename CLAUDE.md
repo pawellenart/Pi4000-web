@@ -11,6 +11,14 @@ and serves it at https://pi4000.com.
 - `pnpm check:links`: check internal links and anchors in `dist/` (build first)
 - `pnpm check:upstream`: compare the pages with the latest Pi4000 release
 
+## Staging
+
+- The branch `staging` is shown at https://staging.pi4000.com, for looking at changes before they go live. It is a Vercel preview:
+  the free plan has no custom environments.
+- Push changes to `staging` first. When they are fine, bring them to `main` with `git merge --ff-only staging` and push.
+  Start new work from `main`, so that `staging` never lacks what is live.
+- `vercel.json` keeps the staging address out of search engines, because Vercel does not do so for an address of your own.
+
 ## Source of truth
 
 - The Pi4000 checkout next to this folder (`../Pi4000`): README, `docs/`, `KNOWN_ISSUES.md`, `releases/`.
