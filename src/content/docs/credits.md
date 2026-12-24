@@ -33,7 +33,7 @@ Handling and folders follow [BMCA](https://github.com/simplemusic-repo/bmca). Pl
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The floppy disk
 on the start page was drawn for this site. The SysInfo picture comes from Pi4000's repository. The menu pictures were drawn on
-a PC with the menu code of v1.54 and example values. The menu's letters are Daniel Hepper's font8x8,
+a PC with the menu code of v1.54, the Drives page with that of v1.60, and example values. The menu's letters are Daniel Hepper's font8x8,
 which is in the public domain. The other fonts are
 [Archivo](https://github.com/Omnibus-Type/Archivo) and [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), both under the
 SIL Open Font License.

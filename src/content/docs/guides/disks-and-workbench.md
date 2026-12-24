@@ -27,7 +27,7 @@ Pi4000 takes up to four hard disks, DH0 to DH3. **DH0 starts the system.** Each 
 | Image | `amiga/hdf/Work.hdf` | `Work.hdf` | Complete systems, existing WinUAE images |
 | Folder | `amiga/hdd/Work/` | `[Work]` | Swapping files with the PC |
 
-![The Drives page, with an image as DH0 and the tools folder as DH1](../../../assets/menu-drives.png)
+![The Drives page, with an image as DH0, the tools folder as DH1 and a USB stick to mount](../../../assets/menu-drives.png)
 
 ### Use one you already have
 
