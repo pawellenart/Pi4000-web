@@ -22,8 +22,8 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 - Up to v1.59, writing to a hard disk image could stop the drive with "Software Failure, DH0". Update to v1.60. The fix was tested on a
   Pi 500, but not on a Pi 3 or 4 yet.
-- Copying files into a hard disk image can be slow. A user reported it on a Pi 4, and the project is looking for the cause
-  ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
+- Copying files into a hard disk image can be slow. v1.62 should make it faster on the Pi 4, 400 and 500, but this was tested on a PC
+  only ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
 - Hard disk files of 1 GiB or more that were formatted with v1.48 or older are only partly used by Kickstart 3.1. For the
   full size, make a new disk and copy the files over.
 - Folder drives do not keep Amiga protection bits, comments and dates. AmigaOS cannot open files over 4 GB in them.
@@ -31,7 +31,10 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 - Up to v1.52, many Amiga resets used up Pi4000's memory, until floppies could no longer be inserted. Update to v1.53.
 - [USB sticks](/guides/disks-and-workbench/#usb-sticks) can only be read, must be FAT32 or exFAT, and do not work on the Pi 3 and
   Zero 2 W. On a Pi 4, it can take a while until one appears.
-- If you pull the power right after saving, the last changes are lost.
+- If you pull the power right after saving, the last changes are lost. With a hard disk image on a Pi 4, 400 or 500, this can be up to
+  64 KB since v1.62. Use **F11 → Power off**.
+- A user with AmigaOS 3.2.3 on a Pi 3B does not see any CD image on the Workbench. The cause is not known yet
+  ([issue 43](https://github.com/simplemusic-repo/Pi4000/issues/43)).
 
 ## Picture and sound
 
@@ -48,9 +51,14 @@ Pi4000 is still in development. These are the limits you are most likely to meet
   ([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
 - WLAN sometimes did not connect after several restarts. v1.59 should fix this, but the user who reported it has not confirmed it yet
   ([issue 29](https://github.com/simplemusic-repo/Pi4000/issues/29)).
-- Copies over WLAN can be slow on a Pi 4. A user gets about 1 MB/s
-  ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
+- Copies from the Amiga to a network drive can be slow: a user got about 1 MB/s on a Pi 4. v1.62 should make them faster, but this was
+  tested on a PC only ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
 - If an upload breaks off, it leaves an incomplete file.
+
+## Controllers
+
+- On the Pi 4 and 400, only [some USB controllers](/guides/picture-sound-controllers/#usb-controllers) work, and the Pi 500 cannot use any yet.
+- A USB and a Bluetooth controller go to the same port, so use one at a time.
 
 ## Clock
 

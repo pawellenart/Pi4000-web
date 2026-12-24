@@ -29,6 +29,9 @@ Pi4000 takes up to four hard disks, DH0 to DH3. **DH0 starts the system.** Each 
 
 ![The Drives page, with an image as DH0, the tools folder as DH1 and a USB stick to mount](../../../assets/menu-drives.png)
 
+**Switch off with F11 → Power off.** Since v1.62, the Pi 4, 400 and 500 collect small writes to an image for a moment, to copy
+faster. If you pull the power while the Amiga is writing, up to 64 KB can be lost.
+
 ### Use one you already have
 
 1. Copy it onto the card as in the table.

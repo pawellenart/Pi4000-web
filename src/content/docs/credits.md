@@ -26,7 +26,7 @@ Handling and folders follow [BMCA](https://github.com/simplemusic-repo/bmca). Pl
 - **Paweł Lenart** (hrwath on the [English Amiga Board](https://eab.abime.net/)) for the Raspberry Pi 500, the start of the
   A4000's own Kickstart 3.1, and fixes to Kickstart names, large hard disk files and short `.cue` files
 - **nobody** from the English Amiga Board for the faster chipset core and sprites, and for the Pi Zero 2 W work
-- **mcgurk** for the joysticks on the Pi's GPIO pins
+- **mcgurk** for the joysticks on the Pi's GPIO pins and the USB controllers on the Pi 4 and 400
 - **Gennaro gtv3000** for kernel and joypad tests during the EMU68AGA development
 
 ## This website

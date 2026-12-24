@@ -14,7 +14,7 @@ export const features = [
 	'LEDs in your own case',
 ];
 
-/** yes = works, part = beta or not tested, no = missing */
+/** yes = works, part = only partly, beta or not tested, no = missing */
 export type State = ['yes' | 'part' | 'no', string];
 
 export interface Model {
@@ -54,14 +54,14 @@ export const models: Model[] = [
 		name: 'Pi 4, Pi 400',
 		state: 'Supported',
 		text: 'Only one of the two HDMI sockets is used. If there is no picture, try the other one.',
-		works: [yes, ['no', 'No sound there'], yes, yes, readOnly, untested, yes, ['part', 'Partly tested'], yes, yes, ['yes', '8, 16 and 32 bit'], yes],
+		works: [yes, ['no', 'No sound there'], yes, yes, readOnly, ['part', 'Some types'], yes, ['part', 'Partly tested'], yes, yes, ['yes', '8, 16 and 32 bit'], yes],
 	},
 	{
 		id: 'pi500',
 		name: 'Pi 500',
 		state: 'Supported',
 		text: 'The Amiga’s own network over WLAN is not tested yet. Only one of the two HDMI sockets is used.',
-		works: [yes, ['no', 'No jack'], untested, yes, readOnly, untested, notYet, notYet, yes, notYet, ['yes', '16 and 32 bit'], notYet],
+		works: [yes, ['no', 'No jack'], untested, yes, readOnly, notYet, notYet, notYet, yes, notYet, ['yes', '16 and 32 bit'], notYet],
 		href: '/hardware/pi-500/',
 		link: 'More about the Pi 500',
 	},

@@ -47,10 +47,30 @@ The sound card must be a USB Audio Class 1 device, as most USB sticks and small 
 
 - **Bluetooth:** **F11 → Bluetooth → Search controllers**. Paired ones connect by themselves at the next start. Not
   available on the Pi 500 yet.
-- **USB controllers** work on the Pi 3. They have not been tested on the Pi 4 and 400.
+- **USB:** plug it in. This works on the Pi 3, and since v1.61 with [some controllers](#usb-controllers) on the Pi 4 and 400. Not
+  available on the Pi 500 yet.
 - **No controller?** Switch on **F11 → Controller → Keyboard joystick** and use the arrow keys with left Ctrl.
 - **Use the menu with a controller** (since v1.50): choose **F11 → Controller → Menu button**, press Enter and then the
   button you want. The stick moves, fire chooses and button 2 goes back. No test on a real Pi is on record yet.
+
+### USB controllers
+
+The Pi 4 and 400 know these three kinds since v1.61. You can plug them in at any time.
+
+| Controller | Good to know |
+| --- | --- |
+| Wireless Xbox 360 controller | Needs Microsoft's own USB receiver. Only the first controller paired with it is used |
+| Wired Xbox 360 type | Also adapters that act like one |
+| Simple USB joysticks and gamepads | Many should work, but not all |
+
+:::note[Tested on a Pi 400]
+Three devices worked, one at a time: a wireless Xbox 360 controller with Microsoft's receiver, and two Arduino joystick adapters, one
+of each other kind. A real wired Xbox 360 controller, two controllers at once, a hub and a Pi 4 are not tested yet.
+:::
+
+- **The first controller** is in port 2, which most games use. Change the port and the buttons in **F11 → Controller**.
+- **Use either a USB or a Bluetooth controller**, not both at once: they go to the same port.
+- **Nothing happens?** Send [a log](/help/troubleshooting/#make-a-log), so that the project can see what kind it is.
 
 ## Joysticks on the Pi's pins
 
@@ -74,7 +94,7 @@ Switch the Pi off and unplug it before you connect anything. Never put 5 V on th
 - **The first joystick** is in port 2, which most games use.
 - **The second one** shares port 1 with the mouse. Move the stick and it takes over. Let go of it and move the mouse, and the
   mouse is back.
-- **Bluetooth controllers** do nothing on a port that has such a joystick. With two joysticks they are not used at all.
+- **USB and Bluetooth controllers** do nothing on a port that has such a joystick. With two joysticks they are not used at all.
 
 The pins and the wiring are in the project's
 [joystick notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/GPIO_ATARI.md).

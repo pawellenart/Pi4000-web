@@ -49,6 +49,7 @@ If it is red although the Pi is cool, try the official power supply.
 | AmigaVision stops with "No disk present in device DH0" | [Update](/guides/updating/) to v1.51 or newer |
 | "Software Failure" with DH0 while files are copied | Reset the Amiga, and [update](/guides/updating/) to v1.60 or newer |
 | A USB stick does not appear | Mount it in **F11 → Drives → USB stick**, and give it time. It needs v1.57, a Pi 4, 400 or 500, and [FAT32 or exFAT](/guides/disks-and-workbench/#usb-sticks) |
+| A USB controller does nothing | On a Pi 4 or 400, [update](/guides/updating/) to v1.61 or newer. Only [some kinds](/guides/picture-sound-controllers/#usb-controllers) work there, and none on a Pi 500 yet |
 | A floppy is missing or does not load | Shorten its name to 63 characters. If a game does not load, switch the floppy turbo off |
 
 For network problems, see [WLAN and network](/guides/network/#if-it-does-not-work).
@@ -60,7 +61,7 @@ For network problems, see [WLAN and network](/guides/network/#if-it-does-not-wor
 3. [Switch off properly](/guides/getting-started/#switch-off-properly). The file now holds what happened.
 4. Delete the file afterwards, because logging slows the Amiga down a little.
 
-If copying is slow, make a log with v1.59 or newer while you copy. It then shows for every second how fast the drives, the SD card and
+If copying is slow, [update](/guides/updating/) to v1.62 or newer first. If it still is, make a log while you copy. It shows for every second how fast the drives, the SD card and
 WLAN were.
 
 ## Report a problem

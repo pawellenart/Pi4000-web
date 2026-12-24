@@ -1,4 +1,4 @@
-// The F11 menu of Pi4000 v1.60, for the working copy of it on the start page.
+// The F11 menu of Pi4000 v1.62, for the working copy of it on the start page.
 // Areas, rows, choices and their order come from machine/arm/aga_hvs.c and bm_cfg.c.
 // A row without `choices` only shows something, or does something on Enter.
 
@@ -17,7 +17,7 @@ export interface Area {
 	rows: Row[];
 }
 
-export const menuVersion = 'v1.60';
+export const menuVersion = 'v1.62';
 
 export const areas: Area[] = [
 	{

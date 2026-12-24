@@ -9,6 +9,23 @@ This page is a short version. If there is a newer one, you find it under
 
 To get a new version, see [Updating](/guides/updating/).
 
+## v1.62
+
+- **Faster copying to hard disk images** on the Pi 4, 400 and 500. Some copy programs write in very small pieces, and Pi4000 now
+  collects these. Switch off with **F11 → Power off**: if you pull the power while the Amiga is writing, up to 64 KB can be lost
+  ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
+- **A quicker network on the Amiga**, on all models. The Amiga now hears at once when data comes in, which should make copies to a
+  network drive faster ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
+
+Both were tested on a PC only. How much faster they are on a real Pi is not known yet.
+
+## v1.61
+
+- **USB controllers on the Pi 4 and 400.** The receiver for wireless Xbox 360 controllers and some simple USB joysticks and gamepads now
+  work. Three devices passed the test on a Pi 400. [Which ones work](/guides/picture-sound-controllers/#usb-controllers)
+- **Simple joystick adapters on the Pi 3 and Zero 2 W.** Adapters with purely digital directions, such as those made with an Arduino,
+  should now work there too. Not tested on these models yet.
+
 ## v1.60
 
 - **Safer writing to hard disk images.** Copying files to an `.hdf` could stop the drive with "Software Failure, DH0", mostly with a
@@ -53,8 +70,7 @@ To get a new version, see [Updating](/guides/updating/).
 ## v1.55
 
 - **Faster WLAN.** Copies to the network share run about four times as fast, and downloads from the file page about three times.
-  Measured on a Pi 500. A Pi 4 is slower: a user gets about 1 MB/s
-  ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
+  Measured on a Pi 500.
 - **Changing WLAN networks** works again without switching WLAN off and on.
 - **No false "Wrong password?"** right after the start: Pi4000 tries again by itself.
 - **Raspberry Pi 500.** WLAN is no longer a beta. [What was tested](/hardware/pi-500/#wlan)

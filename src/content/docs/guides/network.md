@@ -112,8 +112,9 @@ two. This should also help when WLAN does not connect after several restarts, bu
 
 A password you have just typed in is not tried again when it looks wrong. Check it and enter it once more.
 
-**Slow copies on a Pi 4?** A user gets only about 1 MB/s there, while a Pi 500 reached 2.6 to 3.4 MB/s. The project is looking for
-the cause ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
+**Slow copies from the Amiga to a network drive?** A user got only about 1 MB/s on a Pi 4. [Update](/guides/updating/) to v1.62: the
+Amiga no longer waits so long for each answer from the network. This was tested on a PC only, and no speed on a real Pi is on record yet
+([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
 
 More details are in the
 [technical notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/NETWORK.md).
