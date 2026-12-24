@@ -43,8 +43,9 @@ Kickstart 3.1.
 Since v1.57, the Pi 4, 400 and 500 show a USB stick on the Workbench as the drive `USB0:`, under the stick's own name. The Pi 3
 and Zero 2 W cannot do this yet.
 
-:::caution[Not tested on a real Pi yet]
-The project tested this on a PC only. If you try it, please [report](/help/troubleshooting/#report-a-problem) how it went.
+:::note[Tested on a Pi 4 and a Pi 500]
+On a Pi 500, a 468 MB file copied from an exFAT stick was identical. A user has a stick working on a Pi 4. No test on a Pi 400, or
+with a FAT32 stick, is on record yet.
 :::
 
 1. Plug in the stick.
@@ -55,7 +56,10 @@ The project tested this on a PC only. If you try it, please [report](/help/troub
 To have sticks appear by themselves, set **F11 → Drives → USB automatic** to **On** and choose **Save**.
 
 - **You can only copy from the stick**, not to it. The Amiga says that the disk is write-protected.
-- **FAT32 and exFAT** work, and one stick at a time. With `no FAT32/exFAT` in the menu, format the stick again on a PC. This
+- **It can take a while.** On a Pi 4, a user found that putting a stick on the Workbench is slow, and so is starting the Pi with
+  **USB automatic** on ([issue 34](https://github.com/simplemusic-repo/Pi4000/issues/34)). Plug the stick in after the start
+  instead. Many small files also copy slowly.
+- **FAT32 and exFAT** are supported, and one stick at a time. With `no FAT32/exFAT` in the menu, format the stick again on a PC. This
   erases it. Sticks formatted as FAT16 or on an Amiga do not work.
 
 ## Install Workbench 3.1
@@ -82,9 +86,8 @@ To install AmigaOS from a CD, see [CD-ROM drive](/guides/cd-rom/#install-amigaos
 - **Runs too fast:** set **F11 → System → CPU speed** to `68020` or `68000`, or
   [set it for one WHDLoad game](#cpu-speed-for-one-game).
 - **Does not load from floppy:** switch off **F11 → Drives → Floppy turbo**.
-- **AmigaVision** starts since v1.51, as a user confirmed on a Pi 400. Up to v1.55 its music
-  crackled. v1.56 should fix this, but nobody has confirmed it yet. If you still hear it, set **F11 → System → Video
-  standard** to NTSC ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
+- **AmigaVision** starts since v1.51, and its music no longer crackles since v1.59. A user confirmed both on a Pi 400
+  ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
 
 ### CPU speed for one game
 

@@ -13,6 +13,7 @@ const RULES = [
 	[/^README\.md$/, [`${DOCS}credits.md`, `${DOCS}index.mdx`, 'src/data/models.ts']],
 	[/^(THIRD_PARTY_NOTICES|LICENSE-FRF|USB-LICENSING)\.md$/, [`${DOCS}credits.md`]],
 	[/^KNOWN_ISSUES\.md$/, [`${DOCS}help/known-issues.md`, `${DOCS}help/troubleshooting.md`]],
+	[/\/bm_log\./, [`${DOCS}help/troubleshooting.md`]],
 	[/^docs\/SETUP\.md$/, [`${DOCS}guides/getting-started.md`, `${DOCS}guides/kickstart.md`, `${DOCS}guides/disks-and-workbench.md`]],
 	[/^docs\/PI500|\/pi500[._]/, [`${DOCS}hardware/pi-500.md`, 'src/data/models.ts']],
 	[/^docs\/ZERO2W/, ['src/data/models.ts', `${DOCS}hardware/models.mdx`]],

@@ -21,8 +21,9 @@ Set **F11 → Display → HDMI output** to **720p** or **1080p**, then **Save**.
 **F11 → System → Video standard** switches between PAL (50 Hz) and NTSC (60 Hz). With 720p and 1080p this takes effect at
 once, and the Amiga resets.
 
-Some programs show an NTSC screen while the setting is PAL. Up to v1.55, this slowed the Amiga down on a Pi 4, 400 or 500, and
-the sound over HDMI crackled. v1.56 should fix it, but no test on a real Pi is on record yet.
+Some programs, such as AmigaVision, show an NTSC screen while the setting is PAL. The HDMI picture then stays at 50 Hz and leaves
+some pictures out, but the Amiga runs at full speed. Before v1.59 it could slow down on a Pi 4, 400 or 500, and the sound over HDMI
+crackled. A user confirmed the fix on a Pi 400 ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
 
 ## CRT look
 

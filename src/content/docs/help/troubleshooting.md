@@ -29,7 +29,8 @@ Pi4000 then uses the monitor's own default.
 Pi4000 keeps the Pi busy all the time. A Pi 4 needs a heatsink with a fan, or a case that cools it well.
 
 1. Set **F11 → Display → Monitor** to **On**. The temperature now stays in the top right corner. Green is fine, yellow means
-   the limit is reached, and red means that the Pi slows itself down or gets too little power.
+   the limit is reached, and red means that the Pi slows itself down or gets too little power. Since v1.59, **Save** keeps this
+   setting.
 2. Set **F11 → System → Pi clock** to 90% or 80%, then **Save**. The Pi stays cooler and the Amiga gets a little slower.
 
 If it is red although the Pi is cool, try the official power supply.
@@ -46,7 +47,8 @@ If it is red although the Pi is cool, try the official power supply.
 | DH0 is shown but cannot be read | It is empty. [Format it](/guides/disks-and-workbench/#install-workbench-31) |
 | After many Amiga resets, no floppy can be inserted | Restart the Pi, and [update](/guides/updating/) to v1.53 or newer |
 | AmigaVision stops with "No disk present in device DH0" | [Update](/guides/updating/) to v1.51 or newer |
-| A USB stick does not appear | Mount it in **F11 → Drives → USB stick**. It needs v1.57, a Pi 4, 400 or 500, and [FAT32 or exFAT](/guides/disks-and-workbench/#usb-sticks) |
+| "Software Failure" with DH0 while files are copied | Reset the Amiga, and [update](/guides/updating/) to v1.60 or newer |
+| A USB stick does not appear | Mount it in **F11 → Drives → USB stick**, and give it time. It needs v1.57, a Pi 4, 400 or 500, and [FAT32 or exFAT](/guides/disks-and-workbench/#usb-sticks) |
 | A floppy is missing or does not load | Shorten its name to 63 characters. If a game does not load, switch the floppy turbo off |
 
 For network problems, see [WLAN and network](/guides/network/#if-it-does-not-work).
@@ -57,6 +59,9 @@ For network problems, see [WLAN and network](/guides/network/#if-it-does-not-wor
 2. Start the Pi and repeat the problem.
 3. [Switch off properly](/guides/getting-started/#switch-off-properly). The file now holds what happened.
 4. Delete the file afterwards, because logging slows the Amiga down a little.
+
+If copying is slow, make a log with v1.59 or newer while you copy. It then shows for every second how fast the drives, the SD card and
+WLAN were.
 
 ## Report a problem
 

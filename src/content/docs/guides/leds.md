@@ -1,13 +1,14 @@
 ---
 title: LEDs in your own case
-description: Light a power, a drive and a WLAN LED from the Raspberry Pi's pins, like the front of a real A4000.
+description: Light a power, a drive and a WLAN LED from the Raspberry Pi's pins, and use the Pi 400's own light.
 ---
 
-Since v1.54, Pi4000 can light three LEDs on the Pi's GPIO pins. This is for people who build a case.
+Since v1.54, Pi4000 can light three LEDs on the Pi's GPIO pins. This is for people who build a case. On a Pi 400, the
+[built-in light](#the-pi-400s-own-light) works without any wiring.
 
 :::note[Confirmed on a Pi 4]
 A user has all three LEDs working on a Pi 4 ([issue 30](https://github.com/simplemusic-repo/Pi4000/issues/30)). The Pi 3 and 400
-can do it too, but no test is on record. The Pi 500 cannot do it yet.
+can do it too, but no test with LEDs on their pins is on record. The Pi 500 cannot do it yet.
 :::
 
 ## What they show
@@ -17,6 +18,19 @@ can do it too, but no test is on record. The Pi 500 cannot do it yet.
 | Power | While the Amiga runs. It dims when a program switches the audio filter off, as on a real Amiga. It goes off once you can switch off safely |
 | Drives | Whenever the Amiga uses a hard disk or the CD drive |
 | WLAN | While the Pi is connected. It goes out for a moment when data moves |
+
+## The Pi 400's own light
+
+Since v1.58, the green light of the Pi 400 is the Amiga's power light. You do not have to set anything. Its developer tested it on a
+Pi 400, but not whether it goes off when you can switch off safely.
+
+To change it, add one of these lines to `amiga/dat/bm-amiga.ini` on the drive **PI4000**, then restart the Pi:
+
+| Line | What the built-in light does |
+| --- | --- |
+| `led_disk=42` | Shows when the Amiga uses a hard disk or the CD drive |
+| `led_power=off` | Pi4000 leaves it alone, so it may stay on |
+| `led_power=10` | The same, and an LED of your own on GPIO 10 is the power light |
 
 ## Wire them
 

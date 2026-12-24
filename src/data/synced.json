@@ -1,7 +1,7 @@
 {
-	"release": "v1.57",
-	"commit": "f5f51d6cd994f11bce96309cae7a73f9b3b6f533",
-	"uploaded": "2026-12-23T10:32:02Z",
+	"release": "v1.60",
+	"commit": "d0fca5251d74745b5aa08527692d17e9acc52ba8",
+	"uploaded": "2026-12-23T18:58:31Z",
 	"knownIssues": "bf50e08ba03169bf90db92b4de81975f5fff5422",
-	"checkedOn": "2026-12-23"
+	"checkedOn": "2026-12-24"
 }

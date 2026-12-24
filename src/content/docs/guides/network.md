@@ -105,12 +105,15 @@ version, put `Wait 15` before the mount command instead.
 
 Steps 2 and 3 with these addresses are for **Behind the Pi**.
 
-**"Wrong password?" although it is correct?** Since v1.55, Pi4000 tries again by itself when the first try fails right after the
-start. This was tried on a Pi 500, but not on a Pi 3 or 4 yet.
+**"Wrong password?" although it is correct?** After a quick restart, your router may still hold on to the Pi's last connection.
+Since v1.59, Pi4000 keeps trying the saved network by itself: after 5, 10 and 20 seconds, then every 30 seconds. So wait a minute or
+two. This should also help when WLAN does not connect after several restarts, but the user who reported that has not confirmed it yet
+([issue 29](https://github.com/simplemusic-repo/Pi4000/issues/29)).
 
-Before v1.55, a user reported that WLAN sometimes does not connect after several restarts
-([issue 29](https://github.com/simplemusic-repo/Pi4000/issues/29)). Waiting a few minutes helped there. It is not known yet
-whether v1.55 fixes this.
+A password you have just typed in is not tried again when it looks wrong. Check it and enter it once more.
+
+**Slow copies on a Pi 4?** A user gets only about 1 MB/s there, while a Pi 500 reached 2.6 to 3.4 MB/s. The project is looking for
+the cause ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
 
 More details are in the
 [technical notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/NETWORK.md).

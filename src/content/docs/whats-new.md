@@ -9,14 +9,37 @@ This page is a short version. If there is a newer one, you find it under
 
 To get a new version, see [Updating](/guides/updating/).
 
+## v1.60
+
+- **Safer writing to hard disk images.** Copying files to an `.hdf` could stop the drive with "Software Failure, DH0", mostly with a
+  very big file on the disk. This could happen on all models. If you use hard disk images, update. The fix was tested on a Pi 500
+  with Kickstart 3.1, but not on a Pi 3 or 4 yet.
+
+## v1.59
+
+- **Clean music in AmigaVision.** An NTSC screen on a PAL Amiga now runs at full speed on the Pi 4, 400 and 500. A user
+  confirmed it on a Pi 400 ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
+- **WLAN after a quick restart.** Pi4000 keeps trying the saved network by itself, even if the password seemed wrong. The user who
+  reported the problem has not confirmed it yet. [What to do](/guides/network/#if-it-does-not-work)
+- **The temperature stays on the screen.** **Save** now keeps **F11 → Display → Monitor**, and an Amiga reset no longer switches
+  it off.
+- **More in the log.** It shows how fast the drives and WLAN are, to find out why some copies are slow.
+  [Make a log](/help/troubleshooting/#make-a-log)
+
+## v1.58
+
+- **The Pi 400's own light** is now the Amiga's power light, or its drive light if you prefer. Tested on a Pi 400.
+  [How to change it](/guides/leds/#the-pi-400s-own-light)
+- **Lionheart** looks better: bands of the picture flash less. They are not gone completely.
+
 ## v1.57
 
 - **USB sticks.** On the Pi 4, 400 and 500, a FAT32 or exFAT stick shows up on the Workbench as a drive. You can copy from it,
-  but not to it yet. Tested on a PC only, not on a real Pi yet. [How to use one](/guides/disks-and-workbench/#usb-sticks)
+  but not to it yet. It worked on a Pi 4 and a Pi 500. [How to use one](/guides/disks-and-workbench/#usb-sticks)
 - **Old joysticks on the Pi's pins.** On the Pi 4 and 400, one or two Commodore or Atari joysticks work through an adapter made
   for BMC64. Partly tested. [How to switch them on](/guides/picture-sound-controllers/#joysticks-on-the-pis-pins)
 - **Plug in USB devices at any time.** On the Pi 4, 400 and 500, also behind a hub. Before, some were only found after a
-  restart. No test on a real Pi is on record yet.
+  restart. A mouse passed the test on a Pi 500. No test with a hub is on record yet.
 - **Updates bring all Amiga tools.** If you skipped a version, you now still get tools such as `WaitNet`.
   [How to update](/guides/updating/)
 - **Other example pins for LEDs**, which do not clash with joystick adapters. [LEDs in your own case](/guides/leds/)
@@ -24,13 +47,14 @@ To get a new version, see [Updating](/guides/updating/).
 ## v1.56
 
 - **NTSC screens on a PAL Amiga.** With AmigaVision, for example, the Amiga ran at only 84% of its speed and the sound over
-  HDMI crackled. This should be fixed on the Pi 4, 400 and 500. It was tested on a PC only, and the user who reported it has
-  not confirmed it yet ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
+  HDMI crackled. This was the first part of the fix. AmigaVision's menu needed v1.59 as well
+  ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
 
 ## v1.55
 
 - **Faster WLAN.** Copies to the network share run about four times as fast, and downloads from the file page about three times.
-  Measured on a Pi 500, not on a Pi 3 or 4 yet.
+  Measured on a Pi 500. A Pi 4 is slower: a user gets about 1 MB/s
+  ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
 - **Changing WLAN networks** works again without switching WLAN off and on.
 - **No false "Wrong password?"** right after the start: Pi4000 tries again by itself.
 - **Raspberry Pi 500.** WLAN is no longer a beta. [What was tested](/hardware/pi-500/#wlan)

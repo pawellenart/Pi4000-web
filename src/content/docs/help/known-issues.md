@@ -10,9 +10,9 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 - The CPU is always a 68040. **CPU speed** slows it down roughly to that of older models, but it is not cycle exact.
 - WHDLoad games and RTG programs differ from title to title.
-- Up to v1.55, sound crackled when a program showed an NTSC screen with the video standard set to PAL, as AmigaVision does.
-  v1.56 should fix this, but nobody has confirmed it yet
-  ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
+- Up to v1.58, sound could crackle when a program showed an NTSC screen with the video standard set to PAL, as AmigaVision does.
+  Update to v1.59 ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
+- In Lionheart, bands of the picture can still flash. v1.58 made this better, but did not cure it.
 - Some programs that work a lot in Chip RAM are slow, as on a real A4000. In the one report so far, **Chip RAM speed** set to
   Fast did not help ([issue 24](https://github.com/simplemusic-repo/Pi4000/issues/24)).
 - Kickstart 1.3 has hardly been tested.
@@ -20,13 +20,17 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 ## Disks
 
+- Up to v1.59, writing to a hard disk image could stop the drive with "Software Failure, DH0". Update to v1.60. The fix was tested on a
+  Pi 500, but not on a Pi 3 or 4 yet.
+- Copying files into a hard disk image can be slow. A user reported it on a Pi 4, and the project is looking for the cause
+  ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
 - Hard disk files of 1 GiB or more that were formatted with v1.48 or older are only partly used by Kickstart 3.1. For the
   full size, make a new disk and copy the files over.
 - Folder drives do not keep Amiga protection bits, comments and dates. AmigaOS cannot open files over 4 GB in them.
 - File names of disk images can have at most 63 characters.
 - Up to v1.52, many Amiga resets used up Pi4000's memory, until floppies could no longer be inserted. Update to v1.53.
 - [USB sticks](/guides/disks-and-workbench/#usb-sticks) can only be read, must be FAT32 or exFAT, and do not work on the Pi 3 and
-  Zero 2 W. They have not been tested on a real Pi yet.
+  Zero 2 W. On a Pi 4, it can take a while until one appears.
 - If you pull the power right after saving, the last changes are lost.
 
 ## Picture and sound
@@ -42,8 +46,10 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 - The network share does not encrypt the transfer. Use it only at home.
 - With **Own address**, other devices may still not reach the Amiga
   ([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
-- WLAN sometimes does not connect after several restarts
+- WLAN sometimes did not connect after several restarts. v1.59 should fix this, but the user who reported it has not confirmed it yet
   ([issue 29](https://github.com/simplemusic-repo/Pi4000/issues/29)).
+- Copies over WLAN can be slow on a Pi 4. A user gets about 1 MB/s
+  ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
 - If an upload breaks off, it leaves an incomplete file.
 
 ## Clock
