@@ -17,7 +17,7 @@ importers:
       '@fontsource-variable/archivo':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/pixelify-sans':
+      '@fontsource/jersey-15':
         specifier: ^5.3.1
         version: 5.3.1
       '@vercel/analytics':
@@ -331,8 +331,8 @@ packages:
   '@fontsource-variable/archivo@5.3.1':
     resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
 
-  '@fontsource/pixelify-sans@5.3.1':
-    resolution: {integrity: sha512-K0LXKpITSpGAGUhmIDyfyKG0ooPwqeunFn871emxD98YwWGIPWBMmfPwjObnbShxSQeq56BNvYP/ZGgUXPWtKA==}
+  '@fontsource/jersey-15@5.3.1':
+    resolution: {integrity: sha512-uzPNz0PiLJb1YoyfC6rszDonu+WqzZtQoKCuwa4O9ELb4zfP65EhbmtZjQN81mHkIxbOc0T0qYJKPn0Oy6Sqow==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2124,7 +2124,7 @@ snapshots:
 
   '@fontsource-variable/archivo@5.3.1': {}
 
-  '@fontsource/pixelify-sans@5.3.1': {}
+  '@fontsource/jersey-15@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

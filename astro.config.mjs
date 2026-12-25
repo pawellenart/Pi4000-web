@@ -20,7 +20,7 @@ export default defineConfig({
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/simplemusic-repo/Pi4000' }],
 			customCss: [
 				'@fontsource-variable/archivo/wght.css',
-				'@fontsource/pixelify-sans/latin-600.css',
+				'@fontsource/jersey-15/latin-400.css',
 				'./src/styles/custom.css',
 			],
 			components: {

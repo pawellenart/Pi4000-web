@@ -52,7 +52,8 @@ and serves it at https://pi4000.com.
 ## Look
 
 Colours come from the Pi4000 menu (blue, white, orange) on night blue. They are set in `src/styles/custom.css`.
-Pixelify Sans is only for the landing page's headings. Archivo is for text.
+Jersey 15 is only for the landing page's headings, in the sizes of `--heading` and `--heading-big`: others are not sharp.
+Archivo is for text.
 `Pi4000 Menu` is the menu's own 8x8 font, for keys, menu paths and small labels; it is sharp at 16 and 32 px only.
 
 - `src/assets/logo.svg` is the Pi4000 logo, for the header and the label of the disk on the start page. Any size is fine, but

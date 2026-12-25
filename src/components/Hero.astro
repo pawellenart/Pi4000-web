@@ -380,11 +380,7 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 	#disk-toggle svg { display: block; width: 1.5rem; height: 1.5rem; }
 	#disk-toggle:not(.paused) .play, #disk-toggle.paused .pause { display: none; }
 	h1 {
-		font-family: var(--pixel);
-		font-weight: 600;
-		font-size: clamp(2.625rem, 1.6rem + 3.4vw, 4.25rem);
-		line-height: 1;
-		letter-spacing: -0.01em;
+		font: var(--heading-big);
 		text-wrap: balance;
 	}
 	.lead { max-width: 34rem; margin-top: 1.25rem; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.5; text-wrap: pretty; }

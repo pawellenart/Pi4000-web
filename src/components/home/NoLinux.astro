@@ -79,7 +79,7 @@ const rows = [
 	.why :is(h2, h3, strong), .why a:not(.button), .why a:not(.button):hover { color: #fff; }
 	.why a:hover { text-decoration-thickness: 3px; }
 	.top { display: grid; gap: 2.5rem; }
-	.top h2 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem); line-height: 1; }
+	.top h2 { font: var(--heading-big); }
 	.top p { max-width: 34rem; margin-top: 1.25rem; font-size: 1.1875rem; }
 
 	.stacks { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.75rem, 3vw, 2rem); align-items: end; }
@@ -113,7 +113,7 @@ const rows = [
 	td.ours { background: #003a78; }
 
 	.download { display: grid; gap: 1.5rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
-	.download h3 { font: 600 clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)/1.1 var(--pixel); text-wrap: balance; }
+	.download h3 { font: var(--heading); text-wrap: balance; }
 	.download p { max-width: 34rem; margin-top: 0.875rem; }
 	.squares { display: flex; flex-wrap: wrap; gap: 4px; align-content: start; }
 	.squares i { width: 14px; height: 14px; background: #7fb0e6; }
