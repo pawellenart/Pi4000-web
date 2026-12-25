@@ -3,7 +3,12 @@
 // The processor row comes from start.c and bm_*.c (core 0: 68040, 1: USB, 2: drives and network, 3: chipset).
 // Sizes of the compressed downloads, looked up in December 2026: Pi4000 v1.67 has 6.9 MB, and the Raspberry Pi Imager's list
 // gives 1187 MB for Raspberry Pi OS (64-bit) and 556 MB for the Lite version. Look again when the image grows.
-const SQUARES = Math.round(1187 / 6.9);
+const AXIS = 1200; // MB, the end of the axis
+const sizes = [
+	{ name: 'Pi4000', size: '7 MB', what: 'The Amiga, ready to start', mb: 6.9, kind: 'ours' },
+	{ name: 'Traditional setup', size: '1.2 GB', what: 'Raspberry Pi OS with its desktop, still without an emulator', mb: 1187, kind: '' },
+];
+const ticks = [0, 200, 400, 600, 800, 1000, 1200].map((mb) => ({ mb, label: mb === 0 ? '0' : mb < 1000 ? `${mb} MB` : `${mb / 1000} GB` }));
 
 const stacks = [
 	{ name: 'The usual way', layers: [['amiga', 'Amiga'], ['', 'Emulator'], ['', 'Desktop'], ['', 'Linux'], ['pi', 'Raspberry Pi']] },
@@ -51,9 +56,23 @@ const rows = [
 	<div class="download">
 		<div class="words">
 			<h3>A download of 7 MB, not 1.2 GB</h3>
-			<p>The orange square is all of Pi4000. The others are Raspberry Pi OS with its desktop, before you add an emulator. Its Lite version, without a desktop, is about 560 MB.</p>
+			<p>Both bars have the same scale. All of Pi4000 is the thin orange one. The traditional setup is about {Math.round(1187 / 6.9 / 10) * 10} times as big, before you add an emulator. Raspberry Pi OS Lite, without a desktop, is about 560 MB.</p>
 		</div>
-		<div class="squares" aria-hidden="true"><i class="ours" />{Array.from({ length: SQUARES }, () => <i />)}<b class="tip" hidden /></div>
+		<div class="chart">
+			<dl>
+				{sizes.map(({ name, size, what, mb, kind }) => (
+					<div>
+						<dt>{name}</dt>
+						<dd><strong>{size}</strong> {what}</dd>
+						<dd class:list={['bar', kind]} style={`width:${(mb / AXIS) * 100}%`} aria-hidden="true" />
+					</div>
+				))}
+			</dl>
+			<div class="ticks" aria-hidden="true">
+				{ticks.map(({ mb, label }) => <span style={`left:${(mb / AXIS) * 100}%`}><b>{label}</b></span>)}
+			</div>
+			<p class="unit">Size of the download</p>
+		</div>
 	</div>
 
 	<p class="fair"><strong>When is Linux the better choice?</strong> If you have a Pi 5, want to play CD32 games, need cycle-exact emulation, or also use the Pi for other things. Then try an emulator such as <a href="https://github.com/BlitterStudio/amiberry">Amiberry</a>.</p>
@@ -71,22 +90,6 @@ const rows = [
 		}, { threshold: 0.35 });
 		seen.observe(stacks);
 	}
-
-	// One label for all squares: it sits above the one under the mouse, and never sticks out at the sides.
-	const squares = document.querySelector<HTMLElement>('.why .squares')!;
-	const tip = squares.querySelector<HTMLElement>('.tip')!;
-	squares.addEventListener('mouseover', ({ target }) => {
-		const square = (target as Element).closest<HTMLElement>('i');
-		tip.hidden = !square;
-		if (!square) return;
-		const ours = square.classList.contains('ours');
-		tip.textContent = ours ? 'Pi4000' : 'Traditional setup';
-		tip.classList.toggle('pi4000', ours);
-		const middle = square.offsetLeft + (square.offsetWidth - tip.offsetWidth) / 2;
-		tip.style.left = `${Math.round(Math.max(0, Math.min(middle, squares.clientWidth - tip.offsetWidth)))}px`;
-		tip.style.top = `${square.offsetTop - tip.offsetHeight - 6}px`;
-	});
-	squares.addEventListener('mouseleave', () => { tip.hidden = true; });
 </script>
 
 <style>
@@ -131,27 +134,22 @@ const rows = [
 	.download { display: grid; gap: 1.5rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
 	.download h3 { font: var(--heading); text-wrap: balance; }
 	.download p { max-width: 34rem; margin-top: 0.875rem; }
-	.squares { position: relative; display: flex; flex-wrap: wrap; gap: 4px; align-content: start; }
-	.squares i { position: relative; width: 14px; height: 14px; background: #7fb0e6; }
-	/* reaches over the gaps, so that the label does not flicker between two squares */
-	.squares i::before { content: ''; position: absolute; inset: -2px; }
-	.squares i:not(.ours):hover { background: #fff; }
-	.squares .ours { background: var(--menu-orange); outline: 2px solid #fff; }
-	/* a raised gadget, like the layers above */
-	.tip {
-		position: absolute;
-		z-index: 1;
-		padding: 0.375rem 0.625rem 0.25rem;
-		border: 3px solid;
-		border-color: #f4f6fa #4d566b #4d566b #f4f6fa;
-		outline: 1px solid #000;
-		background: #aab2c4;
-		color: #000;
-		font: 16px/1.25 var(--menu-font);
-		white-space: nowrap;
-		pointer-events: none;
-	}
-	.tip.pi4000 { border-color: #ffd08a #8a3f00 #8a3f00 #ffd08a; background: var(--menu-orange); }
+	/* two bars on one axis, true to scale */
+	.chart { position: relative; }
+	.chart dl { position: relative; z-index: 1; display: grid; gap: 2rem; margin: 0; padding-block: 1rem 1.75rem; }
+	/* the names stand clear of the line at 0, and hide the other lines behind them */
+	.chart :is(dt, dd:not(.bar)) { width: fit-content; margin-inline-start: 1px; padding-inline: 0.75rem; background: var(--menu-blue); }
+	.chart dt { font: 16px/1.5 var(--menu-font); }
+	.chart dd { margin-block: 0; line-height: 1.4; }
+	.chart dd strong { margin-inline-end: 0.375rem; font-size: 1.375rem; }
+	.chart .bar { height: 2rem; margin: 0.75rem 0 0; background: #7fb0e6; forced-color-adjust: none; }
+	.chart .bar.ours { background: var(--menu-orange); }
+	.ticks { height: 2.25rem; border-top: 2px solid #fff; }
+	.ticks span { position: absolute; top: 0; bottom: 3.5rem; width: 1px; margin-inline-start: -0.5px; background: #ffffff47; }
+	.ticks b { position: absolute; top: calc(100% + 0.25rem); left: 50%; translate: -50%; font: 16px/1.25 var(--menu-font); white-space: nowrap; }
+	.ticks span:first-child b { left: 0; translate: none; }
+	.ticks span:last-child b { right: 0; left: auto; translate: none; }
+	.download .unit { max-width: none; margin: 0; font-size: 0.9375rem; line-height: 1.5rem; text-align: center; }
 
 	.fair { max-width: 48rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 	.fair strong { display: block; }
@@ -166,6 +164,7 @@ const rows = [
 		tbody td:not(.ours) { padding-inline: 0; }
 		tbody td::before { content: attr(data-way); display: block; font: 16px/1.5 var(--menu-font); }
 		td.ours::before { color: #ffb866; }
+		.ticks span:nth-child(even) b { display: none; }
 	}
 	@media (min-width: 48rem) {
 		thead td { width: 9rem; }
@@ -173,7 +172,8 @@ const rows = [
 	}
 	@media (min-width: 60rem) {
 		.top { grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
-		.download { grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
-		.squares i { width: 18px; height: 18px; }
+		.download { gap: 2.5rem; }
+		.download .words { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
+		.download .words p { margin-top: 0; }
 	}
 </style>
