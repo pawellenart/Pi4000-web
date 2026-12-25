@@ -56,7 +56,7 @@ Pixelify Sans is only for the landing page's headings. Archivo is for text.
 `Pi4000 Menu` is the menu's own 8x8 font, for keys, menu paths and small labels; it is sharp at 16 and 32 px only.
 
 - `src/assets/logo.svg` is the Pi4000 logo, for the header and the label of the disk on the start page. Any size is fine, but
-  never change its shapes, colours or proportions (8 to 3).
+  never change its shapes, colours or proportions (8 to 3). On the disk it is drawn in the same big pixels as the disk.
 - Never show the red and white checkered ball ("boing ball"): it is a registered trademark. The site's own sign is a blue
   floppy disk, on the start page (`src/components/Hero.astro`) and as the tab icon (`public/favicon.svg`).
 - `public/social-preview.png` is the picture for shared links (1200x630). It holds the headline, the address, the Pi

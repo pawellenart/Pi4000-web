@@ -1,6 +1,5 @@
 ---
 // Start page: a floppy disk turning among copper bars and stars, drawn pixel by pixel on a canvas.
-// Only the logo on its label is drawn as finely as the screen allows, so that it keeps its look.
 const { hero } = Astro.locals.starlightRoute.entry.data;
 ---
 
@@ -44,7 +43,7 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 	const TW = 128, TH = 134, TALL = TH / TW, THICK = 0.055, CUT = 0.13, EYE = 7;
 	const TURN = Math.PI * 2;
 	// where the logo is on the disk's picture; it is 8 wide to 3 high
-	const LOGO = { x: 20, y: 7, w: 88, h: 33 };
+	const LOGO = { x: 18, y: 6, w: 92, h: 34.5 };
 	// the flat sides of the disk: which way each one points, and how far out it is
 	const SIDES = [
 		[0, 0, 1, THICK], [0, 0, -1, THICK],
@@ -61,14 +60,12 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 	const STARS = Array.from({ length: 110 }, (_, i) => ({ x: Math.random(), y: Math.random(), near: i % 3 }));
 	const STAR_COLOURS = ['#26254f', '#3d3b76', '#6967a8'];
 
-	let px = 3; // CSS pixels per picture pixel
-	let fine = 3; // canvas pixels per picture pixel
+	let px = 3; // screen pixels per picture pixel
 	let W = 0, H = 0, r = 0, size = 0, midX = 0, midY = 0, swing = 0, bob = 0, barY = 0, barSwing = 0;
 	let stacked = false; // the disk is below the words, not beside them
 	let sprite: HTMLCanvasElement, spriteCtx: CanvasRenderingContext2D, image: ImageData;
 	let front: Uint8ClampedArray, rear: Uint8ClampedArray;
 	const logo = new Image();
-	let logoSprite: HTMLCanvasElement, logoCtx: CanvasRenderingContext2D, logoImage: ImageData;
 	let logoDots: Uint8ClampedArray | undefined, logoW = 0, logoH = 0;
 
 	/** Paints one side of the disk, shutter down, as you see it when you look at that side. */
@@ -112,11 +109,11 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 		return b.getImageData(0, 0, TW, TH).data;
 	}
 
-	/** Gets the logo's dots ready, twice as many as the screen shows of them. */
+	/** Gets the logo's dots ready: 4 x 4 of them for each pixel of the picture. */
 	function paintLogo() {
 		if (!logo.naturalWidth || r <= 0) return;
 		const c = document.createElement('canvas');
-		logoW = c.width = Math.ceil((LOGO.w / TW) * 2 * r * fine * 2);
+		logoW = c.width = Math.ceil((LOGO.w / TW) * 2 * r * 4);
 		logoH = c.height = Math.ceil((logoW * LOGO.h) / LOGO.w);
 		const b = c.getContext('2d', { willReadFrequently: true })!;
 		b.drawImage(logo, 0, 0, logoW, logoH);
@@ -127,14 +124,8 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 		const s = scene.getBoundingClientRect(), g = stage.getBoundingClientRect(), t = copy.lastElementChild!.getBoundingClientRect();
 		stacked = g.top >= t.bottom;
 		px = stacked ? 2 : 3;
-		const sharp = Math.min(2, Math.ceil(devicePixelRatio));
-		fine = px * sharp;
-		W = Math.ceil(s.width / px);
-		H = Math.ceil(s.height / px);
-		canvas.width = Math.round(s.width * sharp);
-		canvas.height = Math.round(s.height * sharp);
-		ctx.setTransform(fine, 0, 0, fine, 0, 0);
-		ctx.imageSmoothingEnabled = false;
+		W = canvas.width = Math.ceil(s.width / px);
+		H = canvas.height = Math.ceil(s.height / px);
 		const at = (v: number) => (v - s.top) / px;
 		const wide = g.width / px, tall = g.height / px, corner = button.offsetWidth / px;
 		// the lanes at the bottom of the stage, and what they leave for the disk
@@ -146,10 +137,6 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 		sprite.width = sprite.height = size;
 		spriteCtx = sprite.getContext('2d')!;
 		image = spriteCtx.createImageData(size, size);
-		logoSprite = document.createElement('canvas');
-		logoSprite.width = logoSprite.height = size * fine;
-		logoCtx = logoSprite.getContext('2d')!;
-		logoImage = logoCtx.createImageData(size * fine, size * fine);
 		paintLogo();
 		// the disk stays clear of the button in the corner
 		swing = Math.max(0, Math.min(wide / 2 - r * (stacked ? 1.2 : 1) - corner - 4, r * 0.5));
@@ -169,7 +156,7 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 	let time = 0, turn = TURN - 0.7, kick = 0;
 
 	/** Looks from the eye through every pixel and paints what it meets of the turned disk. */
-	function drawDisk(left: number, top: number, yaw: number, pitch: number, roll: number) {
+	function drawDisk(yaw: number, pitch: number, roll: number) {
 		const data = image.data;
 		data.fill(0);
 		const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
@@ -221,51 +208,45 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 				data[o + 2] = blue / hits;
 				data[o + 3] = 255;
 			}
+		if (turned[0].start < 0) drawLogo(X, Y, Z, turned[0], shine);
 		spriteCtx.putImageData(image, 0, 0);
-		ctx.drawImage(sprite, left, top);
-		if (turned[0].start < 0) drawLogo(left, top, X, Y, Z, turned[0], shine);
 	}
 
-	/** Lays the logo on the label, in the screen's own pixels. */
-	function drawLogo(left: number, top: number, X: number[], Y: number[], Z: number[], { start, light }: { start: number; light: number }, shine: number) {
+	/** Lays the logo on the label, in the same big pixels. It looks at 16 points in each, or the thin lines would get lost. */
+	function drawLogo(X: number[], Y: number[], Z: number[], { start, light }: { start: number; light: number }, shine: number) {
 		if (!logoDots) return;
-		const all = size * fine, scale = r * fine, data = logoImage.data;
+		const data = image.data;
 		// the logo's sides, in the disk's own units
 		const x0 = (LOGO.x / TW) * 2 - 1, y0 = TALL - (LOGO.y / TW) * 2, w = (LOGO.w / TW) * 2, h = (LOGO.h / TW) * 2;
-		let i0 = all, i1 = 0, j0 = all, j1 = 0;
+		// the part of the picture it can be in
+		let i0 = size, i1 = 0, j0 = size, j1 = 0;
 		for (const x of [x0, x0 + w]) for (const y of [y0, y0 - h]) {
 			const [a, b, c] = [0, 1, 2].map((k) => x * X[k] + y * Y[k] + THICK * Z[k]);
-			const i = all / 2 + (a / (1 - c / EYE)) * scale, j = all / 2 - (b / (1 - c / EYE)) * scale;
+			const i = size / 2 + (a / (1 - c / EYE)) * r, j = size / 2 - (b / (1 - c / EYE)) * r;
 			i0 = Math.min(i0, i); i1 = Math.max(i1, i); j0 = Math.min(j0, j); j1 = Math.max(j1, j);
 		}
-		i0 = Math.max(0, Math.floor(i0)); i1 = Math.min(all, Math.ceil(i1));
-		j0 = Math.max(0, Math.floor(j0)); j1 = Math.min(all, Math.ceil(j1));
-		if (i1 <= i0 || j1 <= j0) return;
-		for (let j = j0; j < j1; j++)
-			for (let i = i0; i < i1; i++) {
+		for (let j = Math.max(0, Math.floor(j0)); j < Math.min(size, j1); j++)
+			for (let i = Math.max(0, Math.floor(i0)); i < Math.min(size, i1); i++) {
 				let red = 0, green = 0, blue = 0, cover = 0;
-				for (let part = 0; part < 4; part++) {
-					const vx = (i + 0.25 + (part & 1) * 0.5 - all / 2) / scale, vy = (all / 2 - j - 0.25 - (part >> 1) * 0.5) / scale;
+				for (let part = 0; part < 16; part++) {
+					const vx = (i + ((part & 3) + 0.5) / 4 - size / 2) / r, vy = (size / 2 - j - ((part >> 2) + 0.5) / 4) / r;
 					const near = start / (vx * Z[0] + vy * Z[1] - EYE * Z[2]);
 					const x = EYE * X[2] + near * (vx * X[0] + vy * X[1] - EYE * X[2]);
 					const y = EYE * Y[2] + near * (vx * Y[0] + vy * Y[1] - EYE * Y[2]);
 					const u = Math.floor(((x - x0) / w) * logoW), v = Math.floor(((y0 - y) / h) * logoH);
 					if (u < 0 || v < 0 || u >= logoW || v >= logoH) continue;
-					const o = (v * logoW + u) * 4, a = logoDots[o + 3];
+					const o = (v * logoW + u) * 4, a = logoDots[o + 3] / 255 / 16;
 					const l = (Math.abs(x + y * 0.5 - shine) < 0.22 ? light + 0.22 : light) * a;
 					red += logoDots[o] * l;
 					green += logoDots[o + 1] * l;
 					blue += logoDots[o + 2] * l;
 					cover += a;
 				}
-				const o = (j * all + i) * 4;
-				data[o] = red / (cover || 1);
-				data[o + 1] = green / (cover || 1);
-				data[o + 2] = blue / (cover || 1);
-				data[o + 3] = cover / 4;
+				const o = (j * size + i) * 4;
+				data[o] = data[o] * (1 - cover) + red;
+				data[o + 1] = data[o + 1] * (1 - cover) + green;
+				data[o + 2] = data[o + 2] * (1 - cover) + blue;
 			}
-		logoCtx.putImageData(logoImage, 0, 0, i0, j0, i1 - i0, j1 - j0);
-		ctx.drawImage(logoSprite, i0, j0, i1 - i0, j1 - j0, left + i0 / fine, top + j0 / fine, (i1 - i0) / fine, (j1 - j0) / fine);
 	}
 
 	/** Where the disk is now. */
@@ -305,8 +286,9 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 		if (stacked) drawLanes();
 		else drawBars(false);
 		// it lingers when a side faces you, longest with the label
-		const { x, y } = place(), yaw = turn - 0.3 * Math.sin(turn) - 0.22 * Math.sin(2 * turn);
-		drawDisk(Math.round(x - size / 2), Math.round(y - size / 2), yaw, 0.16 * Math.sin(time * 0.9), -0.1 + 0.07 * Math.sin(time * 0.7));
+		drawDisk(turn - 0.3 * Math.sin(turn) - 0.22 * Math.sin(2 * turn), 0.16 * Math.sin(time * 0.9), -0.1 + 0.07 * Math.sin(time * 0.7));
+		const { x, y } = place();
+		ctx.drawImage(sprite, Math.round(x - size / 2), Math.round(y - size / 2));
 		if (!stacked) drawBars(true);
 	}
 
@@ -368,7 +350,7 @@ const { hero } = Astro.locals.starlightRoute.entry.data;
 		background: linear-gradient(#050512, #100c22 73%, #0d0a1e);
 		color: #fff;
 	}
-	canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+	canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; image-rendering: pixelated; }
 	.inner {
 		display: grid;
 		gap: 1rem;
