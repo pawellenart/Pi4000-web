@@ -52,13 +52,15 @@ and serves it at https://pi4000.com.
 ## Look
 
 Colours come from the Pi4000 menu (blue, white, orange) on night blue. They are set in `src/styles/custom.css`.
-Pixelify Sans is only for the site title and the landing page's headings. Archivo is for text.
+Pixelify Sans is only for the landing page's headings. Archivo is for text.
 `Pi4000 Menu` is the menu's own 8x8 font, for keys, menu paths and small labels; it is sharp at 16 and 32 px only.
 
+- `src/assets/logo.svg` is the Pi4000 logo, for the header and the label of the disk on the start page. Any size is fine, but
+  never change its shapes, colours or proportions (8 to 3).
 - Never show the red and white checkered ball ("boing ball"): it is a registered trademark. The site's own sign is a blue
   floppy disk, on the start page (`src/components/Hero.astro`) and as the tab icon (`public/favicon.svg`).
-- `public/social-preview.png` is the picture for shared links (1200x630). It holds the headline, the address and the Pi
-  models as pixels: redraw it when one of them changes.
+- `public/social-preview.png` is the picture for shared links (1200x630). It holds the headline, the address, the Pi
+  models and the logo as pixels: redraw it when one of them changes.
 - `src/data/menu.ts`: every row of the F11 menu, for "Try the menu" on the start page. Compare it with the menu code of
   each new release and set `menuVersion`.
 - `src/data/models.ts`: what works on which Pi, for the start page and "Supported models".

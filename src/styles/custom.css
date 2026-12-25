@@ -66,7 +66,6 @@
 
 /* ---- Header: the menu's title line ---- */
 header.header { background: var(--menu-blue); border-bottom: 3px solid var(--menu-orange); }
-.site-title, .site-title:hover { color: #fff; font-family: var(--pixel); font-weight: 600; font-size: 1.75rem; }
 header.header .social-icons a, header.header a[rel~='me'] { color: #fff; }
 header.header starlight-theme-select { --sl-color-gray-1: #fff; --sl-color-gray-2: #fff; }
 header.header starlight-theme-select option { color: #0d1330; background: #fff; }
