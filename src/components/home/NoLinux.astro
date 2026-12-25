@@ -53,7 +53,7 @@ const rows = [
 			<h3>A download of 7 MB, not 1.2 GB</h3>
 			<p>The orange square is all of Pi4000. The others are Raspberry Pi OS with its desktop, before you add an emulator. Its Lite version, without a desktop, is about 560 MB.</p>
 		</div>
-		<div class="squares" aria-hidden="true"><i class="ours" />{Array.from({ length: SQUARES }, () => <i />)}</div>
+		<div class="squares" aria-hidden="true"><i class="ours" />{Array.from({ length: SQUARES }, () => <i />)}<b class="tip" hidden /></div>
 	</div>
 
 	<p class="fair"><strong>When is Linux the better choice?</strong> If you have a Pi 5, want to play CD32 games, need cycle-exact emulation, or also use the Pi for other things. Then try an emulator such as <a href="https://github.com/BlitterStudio/amiberry">Amiberry</a>.</p>
@@ -71,6 +71,22 @@ const rows = [
 		}, { threshold: 0.35 });
 		seen.observe(stacks);
 	}
+
+	// One label for all squares: it sits above the one under the mouse, and never sticks out at the sides.
+	const squares = document.querySelector<HTMLElement>('.why .squares')!;
+	const tip = squares.querySelector<HTMLElement>('.tip')!;
+	squares.addEventListener('mouseover', ({ target }) => {
+		const square = (target as Element).closest<HTMLElement>('i');
+		tip.hidden = !square;
+		if (!square) return;
+		const ours = square.classList.contains('ours');
+		tip.textContent = ours ? 'Pi4000' : 'Traditional setup';
+		tip.classList.toggle('pi4000', ours);
+		const middle = square.offsetLeft + (square.offsetWidth - tip.offsetWidth) / 2;
+		tip.style.left = `${Math.round(Math.max(0, Math.min(middle, squares.clientWidth - tip.offsetWidth)))}px`;
+		tip.style.top = `${square.offsetTop - tip.offsetHeight - 6}px`;
+	});
+	squares.addEventListener('mouseleave', () => { tip.hidden = true; });
 </script>
 
 <style>
@@ -115,9 +131,27 @@ const rows = [
 	.download { display: grid; gap: 1.5rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
 	.download h3 { font: var(--heading); text-wrap: balance; }
 	.download p { max-width: 34rem; margin-top: 0.875rem; }
-	.squares { display: flex; flex-wrap: wrap; gap: 4px; align-content: start; }
-	.squares i { width: 14px; height: 14px; background: #7fb0e6; }
+	.squares { position: relative; display: flex; flex-wrap: wrap; gap: 4px; align-content: start; }
+	.squares i { position: relative; width: 14px; height: 14px; background: #7fb0e6; }
+	/* reaches over the gaps, so that the label does not flicker between two squares */
+	.squares i::before { content: ''; position: absolute; inset: -2px; }
+	.squares i:not(.ours):hover { background: #fff; }
 	.squares .ours { background: var(--menu-orange); outline: 2px solid #fff; }
+	/* a raised gadget, like the layers above */
+	.tip {
+		position: absolute;
+		z-index: 1;
+		padding: 0.375rem 0.625rem 0.25rem;
+		border: 3px solid;
+		border-color: #f4f6fa #4d566b #4d566b #f4f6fa;
+		outline: 1px solid #000;
+		background: #aab2c4;
+		color: #000;
+		font: 16px/1.25 var(--menu-font);
+		white-space: nowrap;
+		pointer-events: none;
+	}
+	.tip.pi4000 { border-color: #ffd08a #8a3f00 #8a3f00 #ffd08a; background: var(--menu-orange); }
 
 	.fair { max-width: 48rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 	.fair strong { display: block; }
