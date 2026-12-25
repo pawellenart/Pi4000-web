@@ -1,0 +1,145 @@
+---
+// Pi4000 next to the usual way: an emulator on top of Raspberry Pi OS.
+// The processor row comes from start.c and bm_*.c (core 0: 68040, 1: USB, 2: drives and network, 3: chipset).
+// Sizes of the compressed downloads, looked up in December 2026: Pi4000 v1.63 has 6.9 MB, and the Raspberry Pi Imager's list
+// gives 1187 MB for Raspberry Pi OS (64-bit) and 556 MB for the Lite version. Look again when the image grows.
+const SQUARES = Math.round(1187 / 6.9);
+
+const stacks = [
+	{ name: 'The usual way', layers: [['amiga', 'Amiga'], ['', 'Emulator'], ['', 'Desktop'], ['', 'Linux'], ['pi', 'Raspberry Pi']] },
+	{ name: 'With Pi4000', layers: [['amiga', 'Amiga'], ['ours', 'Pi4000'], ['pi', 'Raspberry Pi']] },
+];
+
+const rows = [
+	['Set up', 'Write Raspberry Pi OS to a card, start it, and install the emulator there.', 'Write one image to a card. An Amiga is already on it, with the free AROS.'],
+	['Switch on', 'Linux starts first. Then you open the emulator, or set it up to open by itself.', 'The Amiga is there after a few seconds. No desktop, no login.'],
+	['Processor', 'The Pi’s four cores also run Linux and its background programs.', 'All four cores work for the Amiga: one is its processor, one its chipset, one looks after USB, and one after drives and WLAN.'],
+	['Settings', 'Some are in the emulator, others in Linux, such as WLAN and Bluetooth.', 'All in one menu. Press <kbd>F11</kbd>, even in the middle of a game.'],
+	['Update', 'Linux and the emulator, each in its own way.', 'Copy a few files to the card on your PC. Your own files stay.'],
+];
+---
+
+<section class="band why not-content">
+	<div class="top">
+		<div class="words">
+			<h2 id="no-linux">No Linux in between</h2>
+			<p>The usual way to an Amiga on a Raspberry Pi is an emulator on top of Linux. Pi4000 emulates the Amiga too, but it runs on the bare Pi. There is no other system to install, wait for or look after.</p>
+		</div>
+		<div class="stacks">
+			{stacks.map(({ name, layers }) => (
+				<div class="stack">
+					<h3>{name}</h3>
+					<ol reversed>
+						{layers.map(([kind, label], i) => <li class={kind} style={`--n:${layers.length - 1 - i}`}>{label}</li>)}
+					</ol>
+				</div>
+			))}
+		</div>
+	</div>
+
+	<table>
+		<thead>
+			<tr><td></td><th scope="col">Linux and an emulator</th><th scope="col">Pi4000</th></tr>
+		</thead>
+		<tbody>
+			{rows.map(([what, usual, ours]) => (
+				<tr><th scope="row">{what}</th><td data-way="Linux and an emulator">{usual}</td><td class="ours" data-way="Pi4000" set:html={ours} /></tr>
+			))}
+		</tbody>
+	</table>
+
+	<div class="download">
+		<div class="words">
+			<h3>A download of 7 MB, not 1.2 GB</h3>
+			<p>The orange square is all of Pi4000. The others are Raspberry Pi OS with its desktop, before you add an emulator. Its Lite version, without a desktop, is about 560 MB.</p>
+		</div>
+		<div class="squares" aria-hidden="true"><i class="ours" />{Array.from({ length: SQUARES }, () => <i />)}</div>
+	</div>
+
+	<p class="fair"><strong>When is Linux the better choice?</strong> If you have a Pi 5, want to play CD32 games, need cycle-exact emulation, or also use the Pi for other things. Then try an emulator such as <a href="https://github.com/BlitterStudio/amiberry">Amiberry</a>.</p>
+</section>
+
+<script>
+	// The layers drop into place once, when you scroll to them.
+	const stacks = document.querySelector('.why .stacks')!;
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches && stacks.getBoundingClientRect().top > innerHeight * 0.8) {
+		stacks.classList.add('waiting');
+		const seen = new IntersectionObserver(([e]) => {
+			if (!e.isIntersecting) return;
+			stacks.classList.replace('waiting', 'drop');
+			seen.disconnect();
+		}, { threshold: 0.35 });
+		seen.observe(stacks);
+	}
+</script>
+
+<style>
+	/* menu blue in both themes, like the header; it closes up to the hero */
+	.why { margin-top: -1.5rem; background: var(--menu-blue); color: #fff; }
+	.why :is(h2, h3, strong), .why a:not(.button), .why a:not(.button):hover { color: #fff; }
+	.why a:hover { text-decoration-thickness: 3px; }
+	.top { display: grid; gap: 2.5rem; }
+	.top h2 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem); line-height: 1; }
+	.top p { max-width: 34rem; margin-top: 1.25rem; font-size: 1.1875rem; }
+
+	.stacks { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.75rem, 3vw, 2rem); align-items: end; }
+	.stack h3 { margin-bottom: 0.75rem; font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+	.stack ol { margin: 0; padding: 0; list-style: none; }
+	/* raised Workbench gadgets */
+	.stack li {
+		padding: 1.0625rem 0.5rem 0.9375rem;
+		border: 3px solid;
+		border-color: #f4f6fa #4d566b #4d566b #f4f6fa;
+		outline: 1px solid #000;
+		background: #aab2c4;
+		color: #000;
+		font: 16px/1.25 var(--menu-font);
+		text-align: center;
+	}
+	.stack li + li { margin-top: 1px; }
+	.stack .amiga { border-color: #fff #8f98ad #8f98ad #fff; background: #fff; color: var(--menu-blue); }
+	.stack .pi { border-color: #5b5d95 #000 #000 #5b5d95; background: #16153c; color: #fff; }
+	.stack .ours { border-color: #ffd08a #8a3f00 #8a3f00 #ffd08a; background: var(--menu-orange); }
+	.waiting li { opacity: 0; }
+	.drop li { animation: drop 0.32s calc(var(--n) * 0.16s) cubic-bezier(0.5, 0, 0.9, 0.6) backwards; }
+	@keyframes drop { from { opacity: 0; translate: 0 -7rem; } 30% { opacity: 1; } }
+
+	table { width: 100%; margin-top: clamp(3rem, 6vw, 4.5rem); border-collapse: collapse; line-height: 1.5; }
+	:is(th, td) { padding: 1rem 1.25rem; text-align: start; vertical-align: top; }
+	tbody tr { border-top: 1px solid #ffffff59; }
+	thead th { padding-block: 0.75rem; font: 400 16px/1.5 var(--menu-font); }
+	thead th:last-child { background: var(--menu-orange); color: #000; }
+	tbody th { padding-inline-start: 0; font-weight: 700; white-space: nowrap; }
+	td.ours { background: #003a78; }
+
+	.download { display: grid; gap: 1.5rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
+	.download h3 { font: 600 clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)/1.1 var(--pixel); text-wrap: balance; }
+	.download p { max-width: 34rem; margin-top: 0.875rem; }
+	.squares { display: flex; flex-wrap: wrap; gap: 4px; align-content: start; }
+	.squares i { width: 14px; height: 14px; background: #7fb0e6; }
+	.squares .ours { background: var(--menu-orange); outline: 2px solid #fff; }
+
+	.fair { max-width: 48rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+	.fair strong { display: block; }
+
+	@media (max-width: 47.99rem) {
+		/* one row under the other, each cell with the name of its column */
+		table, tbody, tr, tbody :is(th, td) { display: block; }
+		thead { display: none; }
+		tbody tr { padding-block: 1.25rem; }
+		tbody th { padding: 0 0 0.5rem; font-size: 1.25rem; }
+		tbody td { padding: 0.625rem 0.875rem; }
+		tbody td:not(.ours) { padding-inline: 0; }
+		tbody td::before { content: attr(data-way); display: block; font: 16px/1.5 var(--menu-font); }
+		td.ours::before { color: #ffb866; }
+	}
+	@media (min-width: 48rem) {
+		thead td { width: 9rem; }
+		thead th { width: 50%; }
+	}
+	@media (min-width: 60rem) {
+		.top { grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
+		.download { grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
+		.squares i { width: 18px; height: 18px; }
+	}
+</style>
