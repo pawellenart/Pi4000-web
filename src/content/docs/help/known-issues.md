@@ -22,8 +22,8 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 - Up to v1.59, writing to a hard disk image could stop the drive with "Software Failure, DH0". Update to v1.60. The fix was tested on a
   Pi 500, but not on a Pi 3 or 4 yet.
-- Copying files into a hard disk image can be slow. v1.62 should make it faster on the Pi 4, 400 and 500, but this was tested on a PC
-  only ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
+- Copying files into a hard disk image can be slow. On the Pi 4, 400 and 500, update to v1.62: a user's Pi 4 then copied at about 1.3
+  instead of 0.4 MB/s ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
 - Hard disk files of 1 GiB or more that were formatted with v1.48 or older are only partly used by Kickstart 3.1. For the
   full size, make a new disk and copy the files over.
 - Folder drives do not keep Amiga protection bits, comments and dates. AmigaOS cannot open files over 4 GB in them.
@@ -33,11 +33,14 @@ Pi4000 is still in development. These are the limits you are most likely to meet
   Zero 2 W. On a Pi 4, it can take a while until one appears.
 - If you pull the power right after saving, the last changes are lost. With a hard disk image on a Pi 4, 400 or 500, this can be up to
   64 KB since v1.62. Use **F11 → Power off**.
-- A user with AmigaOS 3.2.3 on a Pi 3B does not see any CD image on the Workbench. The cause is not known yet
+- From v1.57 to v1.62, the CD drive could not read any image. Update to v1.63. The fix was tested on a PC, but not on a real Pi yet
   ([issue 43](https://github.com/simplemusic-repo/Pi4000/issues/43)).
 
 ## Picture and sound
 
+- Up to v1.63, the settings in **F11 → Display** and the volume were lost at every start if the Amiga starts straight into a graphics card
+  (RTG) screen. Update to v1.64, then set and save them once more. The user who reported it has not confirmed the fix yet
+  ([issue 44](https://github.com/simplemusic-repo/Pi4000/issues/44)).
 - Some PC monitors show a 50 Hz signal at 60 Hz, so scrolling stutters. Another monitor or a TV helps.
 - USB sound cards must be USB Audio Class 1.
 - If sound or picture stall now and then, add `aga.nosleep` to `cmdline.txt` on the drive **PI4000-BOOT**. This switches
@@ -47,12 +50,12 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 - There is no WPA3-only, no WPA2-Enterprise and no IPv6, and the Amiga cannot use a wired network.
 - The network share does not encrypt the transfer. Use it only at home.
-- With **Own address**, other devices may still not reach the Amiga
+- With **Own address**, other devices may still not reach the Amiga. It worked in a test on a Pi 500, but not for a user
   ([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
-- WLAN sometimes did not connect after several restarts. v1.59 should fix this, but the user who reported it has not confirmed it yet
-  ([issue 29](https://github.com/simplemusic-repo/Pi4000/issues/29)).
-- Copies from the Amiga to a network drive can be slow: a user got about 1 MB/s on a Pi 4. v1.62 should make them faster, but this was
-  tested on a PC only ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
+- Up to v1.62, WLAN often did not connect at the first try after a quick restart. Update to v1.63. The fix was tested on a Pi 500, but not
+  on other models yet.
+- Copies from the Amiga to a network drive can be slow: a user gets about 1 MB/s on a Pi 4. v1.62 helped only a little, and the cause is
+  not known yet ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
 - If an upload breaks off, it leaves an incomplete file.
 
 ## Controllers

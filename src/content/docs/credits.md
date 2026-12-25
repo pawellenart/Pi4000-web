@@ -17,6 +17,7 @@ site for it.
 | EMU68AGA Bare Metal, the bare-metal integration | Future Retro Fusion | See the notices below |
 | TinyUSB, for USB | Ha Thach and contributors | MIT |
 | ODFileSystem, the CD file system | Stefan Reinauer | BSD-2-Clause |
+| [Amiga 600 floppy drive sounds](https://opengameart.org/content/amiga-600-floppy-drive-sounds), the clicks of the floppy drives | asie | CC0 |
 | AmiTCP_NG, the TCP/IP stack | Andy Taylor (MW0MWZ), based on AmiTCP/IP by the AmiTCP/IP Group | GPL-2.0 |
 
 Handling and folders follow [BMCA](https://github.com/simplemusic-repo/bmca). Please support the original projects directly.

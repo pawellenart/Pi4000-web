@@ -10,7 +10,7 @@ description: Fixes for common Pi4000 problems, and how to make a log.
 | Black screen, or only the Pi's rainbow picture | On a Pi 4, 400 or 500, try the other HDMI socket first. If that does not help, see [below](#the-screen-stays-black) |
 | Scrolling stutters | Set the HDMI output to [720p or 1080p](/guides/picture-sound-controllers/#smooth-scrolling) |
 | The Pi gets very hot or freezes | See [below](#the-pi-gets-too-hot) |
-| Settings are gone after a restart | Choose **F11 → Save** after changing them |
+| Settings are gone after a restart | Choose **F11 → Save** after changing them. If only the display settings and the volume are lost, [update](/guides/updating/) to v1.64 or newer, then set and save them again |
 | No drive PI4000 on the PC | It appears after the first start in the Pi. Windows may also need a drive letter, which you set in Disk Management |
 
 ### The screen stays black
@@ -48,6 +48,7 @@ If it is red although the Pi is cool, try the official power supply.
 | After many Amiga resets, no floppy can be inserted | Restart the Pi, and [update](/guides/updating/) to v1.53 or newer |
 | AmigaVision stops with "No disk present in device DH0" | [Update](/guides/updating/) to v1.51 or newer |
 | "Software Failure" with DH0 while files are copied | Reset the Amiga, and [update](/guides/updating/) to v1.60 or newer |
+| `CD0:` says "no disk present" with every image | [Update](/guides/updating/) to v1.63 or newer |
 | A USB stick does not appear | Mount it in **F11 → Drives → USB stick**, and give it time. It needs v1.57, a Pi 4, 400 or 500, and [FAT32 or exFAT](/guides/disks-and-workbench/#usb-sticks) |
 | A USB controller does nothing | On a Pi 4 or 400, [update](/guides/updating/) to v1.61 or newer. Only [some kinds](/guides/picture-sound-controllers/#usb-controllers) work there, and none on a Pi 500 yet |
 | A floppy is missing or does not load | Shorten its name to 63 characters. If a game does not load, switch the floppy turbo off |
@@ -62,7 +63,7 @@ For network problems, see [WLAN and network](/guides/network/#if-it-does-not-wor
 4. Delete the file afterwards, because logging slows the Amiga down a little.
 
 If copying is slow, [update](/guides/updating/) to v1.62 or newer first. If it still is, make a log while you copy. It shows for every second how fast the drives, the SD card and
-WLAN were.
+WLAN were. Since v1.64 it also shows where a copy over the network has to wait. It records only sizes and times, not what is in your files.
 
 ## Report a problem
 

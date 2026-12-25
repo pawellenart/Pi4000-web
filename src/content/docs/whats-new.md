@@ -9,6 +9,39 @@ This page is a short version. If there is a newer one, you find it under
 
 To get a new version, see [Updating](/guides/updating/).
 
+## v1.67
+
+- **Floppy drive sounds**, on all models. You can hear the head step, the motor turn, and a disk go in or out. They are off at first:
+  set **F11 → Sound → Floppy sounds** to 10 to 100%, then **Save**. No test on a real Pi is on record yet.
+  [More about it](/guides/picture-sound-controllers/#floppy-drive-sounds)
+
+## v1.66
+
+- **Chip RAM speed from the Shell.** The command `CPUSpeed` now also switches the Chip RAM speed. With it, the demo 9 Fingers ran
+  without picture errors on a Pi 400. Copy `CPUSpeed` to `C:` again after the update.
+  [How to use it](/guides/disks-and-workbench/#cpu-speed-for-one-game)
+
+## v1.65
+
+- **`CPUSpeed` waits until the new speed applies.** Before, the next program in a script could still start at the old speed. Tested on a
+  Pi 400.
+
+## v1.64
+
+- **Display settings stay saved.** If your Amiga starts straight into a graphics card (RTG) screen, the settings in **F11 → Display** and
+  the volume went back to their defaults at every start. Set and save them once more after the update. The user who reported it has not
+  confirmed the fix yet ([issue 44](https://github.com/simplemusic-repo/Pi4000/issues/44)).
+- **USB on the Compute Module 4.** Keyboards and all other USB devices did nothing there. Not tested on a real one yet.
+  [What you need](/hardware/models/#compute-module-4)
+- **More in the log.** It shows where a copy over the network has to wait. The network itself is not faster.
+
+## v1.63
+
+- **The CD drive works again**, on all models. From v1.57 to v1.62, `CD0:` said "no disk present" with every image. If you use CD images,
+  update. The fix was tested on a PC. No test on a real Pi is on record yet ([issue 43](https://github.com/simplemusic-repo/Pi4000/issues/43)).
+- **WLAN connects at the first try after a quick restart.** Pi4000 now signs off from your router before it restarts or switches off.
+  Tested on a Pi 500 with one router.
+
 ## v1.62
 
 - **Faster copying to hard disk images** on the Pi 4, 400 and 500. Some copy programs write in very small pieces, and Pi4000 now
@@ -17,7 +50,7 @@ To get a new version, see [Updating](/guides/updating/).
 - **A quicker network on the Amiga**, on all models. The Amiga now hears at once when data comes in, which should make copies to a
   network drive faster ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
 
-Both were tested on a PC only. How much faster they are on a real Pi is not known yet.
+On a user's Pi 4, copying to a hard disk image went from about 0.4 to 1.3 MB/s. Copying to a network drive got only a little faster.
 
 ## v1.61
 

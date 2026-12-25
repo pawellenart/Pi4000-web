@@ -94,8 +94,8 @@ To install AmigaOS from a CD, see [CD-ROM drive](/guides/cd-rom/#install-amigaos
 
 ### CPU speed for one game
 
-The Shell command `CPUSpeed` (since v1.52) slows down one WHDLoad game, while the Workbench stays at full speed. It has been
-tested on a PC bench, but no test on a real Pi is on record yet.
+The Shell command `CPUSpeed` (since v1.52) slows down one WHDLoad game, while the Workbench stays at full speed. Since v1.65 it waits
+until the new speed applies, so that the game does not start too early. This was tested on a Pi 400.
 
 1. Press **F11 → Drives**, set a free drive such as DH1 to `[tools]`, then **Save**.
 2. In a Shell, type `copy tools:cpuspeed/CPUSpeed C:`
@@ -107,6 +107,21 @@ ExecuteCleanup=CPUSpeed RESTORE
 ```
 
 `CPUSpeed LIST` shows all speeds. If the folder `cpuspeed` is missing, see [Updating](/guides/updating/).
+
+Since v1.66, `CPUSpeed` also sets the [Chip RAM speed](#slow-programs-on-the-workbench):
+
+| Command | What it does |
+| --- | --- |
+| `CPUSpeed` | Shows both speeds |
+| `CPUSpeed CHIP=REAL` | Chip RAM at 7 MHz, as on a real A4000 |
+| `CPUSpeed CHIP=FAST` | Chip RAM without this limit |
+| `CPUSpeed A1200 CHIP=REAL` | Sets both at once |
+| `CPUSpeed RESTORE` | Brings both back |
+
+If you copied `CPUSpeed` to `C:` before v1.66, do step 2 again. The old command does not know `CHIP=`.
+
+**The demo 9 Fingers** by Spaceballs needs this earlier. Type `CPUSpeed A1200 CHIP=REAL` in a Shell before you start it with WHDLoad, and
+`CPUSpeed RESTORE` afterwards. It then ran without picture errors on a Pi 400. In the tooltypes it did not help.
 
 ## Slow programs on the Workbench
 

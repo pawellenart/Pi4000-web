@@ -18,6 +18,12 @@ Pi4000 has a CD-ROM drive, **CD0**. The discs are image files on the SD card, an
 
 Audio tracks are listed but not played.
 
+:::caution[Update to v1.63 or newer]
+From v1.57 to v1.62, the drive could not read any image, and `CD0:` said "no disk present". Your setup can stay as it is: just
+[update](/guides/updating/). The fix was tested on a PC, and no test on a real Pi is on record yet
+([issue 43](https://github.com/simplemusic-repo/Pi4000/issues/43)).
+:::
+
 ## Make the Amiga see the drive
 
 As on a real Amiga, the drive needs a CD file system.

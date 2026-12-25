@@ -43,6 +43,14 @@ Choose the output in **F11 → Sound → Sound output**:
 The sound card must be a USB Audio Class 1 device, as most USB sticks and small sound cards are. The menu only shows
 **USB** once a card is found.
 
+### Floppy drive sounds
+
+Since v1.67 you can hear the floppy drives: the head steps, the motor turns, and a disk goes in or out. Set **F11 → Sound → Floppy sounds**
+to 10 to 100%, then **Save**. 0% is off, as on a new card.
+
+As on a real Amiga, DF0 also clicks when it is empty. The sounds are based on a recording of a real Amiga 600. They should work on every
+output and model, but no test on a real Pi is on record yet.
+
 ## Controllers
 
 - **Bluetooth:** **F11 → Bluetooth → Search controllers**. Paired ones connect by themselves at the next start. Not

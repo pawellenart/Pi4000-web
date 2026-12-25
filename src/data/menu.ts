@@ -1,4 +1,4 @@
-// The F11 menu of Pi4000 v1.62, for the working copy of it on the start page.
+// The F11 menu of Pi4000 v1.67, for the working copy of it on the start page.
 // Areas, rows, choices and their order come from machine/arm/aga_hvs.c and bm_cfg.c.
 // A row without `choices` only shows something, or does something on Enter.
 
@@ -17,7 +17,7 @@ export interface Area {
 	rows: Row[];
 }
 
-export const menuVersion = 'v1.62';
+export const menuVersion = 'v1.67';
 
 export const areas: Area[] = [
 	{
@@ -178,7 +178,7 @@ export const areas: Area[] = [
 	},
 	{
 		name: 'WLAN',
-		text: 'Copy files without taking the card out, and take the Amiga online. On the Pi 500 the Amiga’s own network is not tested yet.',
+		text: 'Copy files without taking the card out, and take the Amiga online.',
 		rows: [
 			{ label: 'WLAN', choices: ['On', 'Off'], text: 'Switches WLAN on or off.', href: '/guides/network/', link: 'WLAN and network' },
 			{ label: 'Network', shows: 'HomeNetwork', text: 'Press Enter for the list of networks, choose yours and type the password. The name here is an example.' },
@@ -201,6 +201,13 @@ export const areas: Area[] = [
 		rows: [
 			{ label: 'Sound output', choices: ['HDMI', 'Jack'], text: 'HDMI, or the headphone jack of a Pi 3. USB appears here once a USB sound card is found.', href: '/guides/picture-sound-controllers/#sound', link: 'Sound' },
 			{ label: 'Volume', choices: ['100%', '150%', '200%', '300%', '400%', 'Mute', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%'], text: 'From mute to 400%.' },
+			{
+				label: 'Floppy sounds',
+				choices: ['0%', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%', '100%'],
+				text: 'Since v1.67. Lets you hear the head step, the motor turn, and a disk go in or out. 0% is off. No test on a real Pi is on record yet.',
+				href: '/guides/picture-sound-controllers/#floppy-drive-sounds',
+				link: 'Floppy drive sounds',
+			},
 			{ label: 'Stereo', choices: ['Amiga (100%)', '75%', '50%', '25%', 'Mono'], text: 'An Amiga plays two channels hard left and two hard right. Lower values bring them together, which is nicer with headphones.' },
 			{ label: 'Audio filter', choices: ['Off', 'A500', 'A1200/A4000 (LED)'], text: 'Makes the sound as soft as on the real machines.' },
 			{ label: 'Sound channels', choices: ['All', 'Only 0', 'Only 1', 'Only 2', 'Only 3'], text: 'Plays only some of the four channels, to find one that sounds wrong. This is not saved.' },

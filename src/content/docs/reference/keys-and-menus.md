@@ -41,7 +41,7 @@ You can [try this menu](/#menu) on the start page. It explains every row.
 | Controller | Amiga port, button mapping, autofire, keyboard joystick, mouse speed, menu button |
 | Bluetooth | Search for, pair and show controllers |
 | WLAN | On or off, network, status, file page address, network share |
-| Sound | Output, volume, stereo, audio filter, channels |
+| Sound | Output, volume, floppy drive sounds, stereo, audio filter, channels |
 | Menu | Language: English or German |
 
 Below them are the actions:

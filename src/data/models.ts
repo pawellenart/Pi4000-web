@@ -60,7 +60,7 @@ export const models: Model[] = [
 		id: 'pi500',
 		name: 'Pi 500',
 		state: 'Supported',
-		text: 'The Amiga’s own network over WLAN is not tested yet. Only one of the two HDMI sockets is used.',
+		text: 'Only one of the two HDMI sockets is used. If there is no picture, try the other one.',
 		works: [yes, ['no', 'No jack'], untested, yes, readOnly, notYet, notYet, notYet, yes, notYet, ['yes', '16 and 32 bit'], notYet],
 		href: '/hardware/pi-500/',
 		link: 'More about the Pi 500',
