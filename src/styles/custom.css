@@ -197,7 +197,7 @@ main kbd {
 .inside figure { margin: 0; }
 .inside img { display: block; width: 100%; height: auto; border: 3px solid #fff; outline: 1px solid var(--line-strong); }
 .inside figcaption { margin-top: 1rem; font-size: 0.9375rem; line-height: 1.55; }
-.inside figcaption strong { display: block; margin-bottom: 0.25rem; font-size: 1.375rem; }
+.inside figcaption strong { display: block; font-size: 1.375rem; }
 
 .start { display: grid; gap: 3rem; }
 .steps { counter-reset: step; margin: 2rem 0 0; padding: 0; list-style: none; }
