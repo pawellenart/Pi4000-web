@@ -1,4 +1,4 @@
-// The F11 menu of Pi4000 v1.67, for the working copy of it on the start page.
+// The F11 menu of Pi4000 v1.68, for the working copy of it on the start page.
 // Areas, rows, choices and their order come from machine/arm/aga_hvs.c and bm_cfg.c.
 // A row without `choices` only shows something, or does something on Enter.
 
@@ -17,7 +17,7 @@ export interface Area {
 	rows: Row[];
 }
 
-export const menuVersion = 'v1.67';
+export const menuVersion = 'v1.68';
 
 export const areas: Area[] = [
 	{
@@ -159,8 +159,15 @@ export const areas: Area[] = [
 			{ label: 'Fire 2', choices: ['Button 2', 'Button 3', 'Button 4', 'Button 1'], text: 'The button for the second fire button.' },
 			{ label: 'Jump', choices: ['none', 'Button 1', 'Button 2', 'Button 3'], text: 'A button that acts like pushing the stick up.' },
 			{ label: 'Autofire', choices: ['none', 'Button 1', 'Button 2', 'Button 3'], text: 'A button that fires again and again while you hold it.' },
-			{ label: 'Menu button', choices: ['none', 'Button 9', 'Button 10'], text: 'Since v1.50. A button that opens this menu, so that you can use it without a keyboard. No test on a real Pi is on record yet.' },
+			{ label: 'Menu button', choices: ['none', 'Button 9', 'Button 10'], text: 'Since v1.50. A button that opens this menu, so that you can use it without a keyboard. Not tested on a real Pi yet.' },
 			{ label: 'Autofire rate', choices: ['medium', 'fast', 'slow'], text: 'How fast autofire is.' },
+			{
+				label: 'CD32 pad',
+				choices: ['Off', 'On'],
+				text: 'Since v1.68. Makes your controller the seven button pad of the CD32, for games that know it. On adds a row here for each of the other five buttons. Not tested on a real Pi yet.',
+				href: '/guides/picture-sound-controllers/#cd32-pad',
+				link: 'CD32 pad',
+			},
 			{ label: 'Keyboard joystick', choices: ['Arrows+Ctrl', 'Keypad+0', 'WASD+Alt', 'Off'], text: 'Plays joystick games with the keyboard.' },
 			{ label: 'Keyboard autofire', choices: ['Off', 'On'], text: 'Autofire for the keyboard joystick.' },
 			{ label: 'Mouse speed', choices: ['100%', '125%', '150%', '200%', '250%', '50%', '75%'], text: 'How far the pointer moves.' },
@@ -199,16 +206,31 @@ export const areas: Area[] = [
 		name: 'Sound',
 		text: 'Where the sound goes, and how it is mixed.',
 		rows: [
-			{ label: 'Sound output', choices: ['HDMI', 'Jack'], text: 'HDMI, or the headphone jack of a Pi 3. USB appears here once a USB sound card is found.', href: '/guides/picture-sound-controllers/#sound', link: 'Sound' },
+			{ label: 'Sound output', choices: ['HDMI', 'Jack'], text: 'HDMI, or the headphone jack of a Pi 3. A Pi 3 is set to the jack at first, and HDMI is then silent. USB appears here once a USB sound card is found.', href: '/guides/picture-sound-controllers/#sound', link: 'Sound' },
 			{ label: 'Volume', choices: ['100%', '150%', '200%', '300%', '400%', 'Mute', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%'], text: 'From mute to 400%.' },
+			{
+				label: 'CD music',
+				choices: ['100%', '0%', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%'],
+				text: 'Since v1.68. How loud the audio tracks of a CD are. Not tested on a real Pi yet.',
+				href: '/guides/cd-rom/#music-from-cds',
+				link: 'Music from CDs',
+			},
 			{
 				label: 'Floppy sounds',
 				choices: ['0%', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%', '100%'],
-				text: 'Since v1.67. Lets you hear the head step, the motor turn, and a disk go in or out. 0% is off. No test on a real Pi is on record yet.',
+				text: 'Since v1.67. Lets you hear the head step, the motor turn, and a disk go in or out. 0% is off. Not tested on a real Pi yet.',
 				href: '/guides/picture-sound-controllers/#floppy-drive-sounds',
 				link: 'Floppy drive sounds',
 			},
 			{ label: 'Stereo', choices: ['Amiga (100%)', '75%', '50%', '25%', 'Mono'], text: 'An Amiga plays two channels hard left and two hard right. Lower values bring them together, which is nicer with headphones.' },
+			{
+				label: 'Pseudo stereo',
+				choices: ['Off', '10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%', '100%'],
+				text: 'Since v1.68. Each side also gets some of the other one, a moment later. This sounds less hard with headphones. Not tested on a real Pi yet.',
+				href: '/guides/picture-sound-controllers/#pseudo-stereo',
+				link: 'Pseudo stereo',
+			},
+			{ label: 'Stereo delay', choices: ['12 ms', '18 ms', '23 ms', '1 ms', '3 ms', '6 ms'], text: 'How much later the other side is heard with pseudo stereo.' },
 			{ label: 'Audio filter', choices: ['Off', 'A500', 'A1200/A4000 (LED)'], text: 'Makes the sound as soft as on the real machines.' },
 			{ label: 'Sound channels', choices: ['All', 'Only 0', 'Only 1', 'Only 2', 'Only 3'], text: 'Plays only some of the four channels, to find one that sounds wrong. This is not saved.' },
 		],

@@ -14,6 +14,11 @@ import { features, models } from '../data/models';
 <style>
 	.scroll { overflow-x: auto; }
 	table { font-size: var(--sl-text-sm); }
+	@media (min-width: 40.01rem) {
+		.scroll { container-type: inline-size; }
+		:is(th, td):nth-child(n) { padding-inline: 0.5rem; }
+		@container (max-width: 38rem) { td:is(.yes, .part, .no) { white-space: normal; } }
+	}
 	@media (max-width: 40rem) {
 		/* The features stay in view, and a cut-off column shows that there is more */
 		.scroll table { display: table; overflow: visible; }

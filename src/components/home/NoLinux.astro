@@ -1,12 +1,12 @@
 ---
 // Pi4000 next to the usual way: an emulator on top of Raspberry Pi OS.
 // The processor row comes from start.c and bm_*.c (core 0: 68040, 1: USB, 2: drives and network, 3: chipset).
-// Sizes of the compressed downloads, looked up in December 2026: Pi4000 v1.67 has 6.9 MB, and the Raspberry Pi Imager's list
+// Sizes of the compressed downloads, looked up in December 2026: Pi4000 v1.68 has 6.9 MB, and the Raspberry Pi Imager's list
 // gives 1187 MB for Raspberry Pi OS (64-bit) and 556 MB for the Lite version. Look again when the image grows.
 const AXIS = 1200; // MB, the end of the axis
 const sizes = [
 	{ name: 'Pi4000', size: '7 MB', what: 'The Amiga, ready to start', mb: 6.9, kind: 'ours' },
-	{ name: 'Traditional setup', size: '1.2 GB', what: 'Raspberry Pi OS with its desktop, still without an emulator', mb: 1187, kind: '' },
+	{ name: 'Raspberry Pi OS', size: '1.2 GB', what: 'Linux with its desktop, still without an emulator', mb: 1187, kind: '' },
 ];
 const ticks = [0, 200, 400, 600, 800, 1000, 1200].map((mb) => ({ mb, label: mb === 0 ? '0' : mb < 1000 ? `${mb} MB` : `${mb / 1000} GB` }));
 
@@ -56,7 +56,7 @@ const rows = [
 	<div class="download">
 		<div class="words">
 			<h3>A download of 7 MB, not 1.2 GB</h3>
-			<p>Both bars have the same scale. All of Pi4000 is the thin orange one. The traditional setup is about {Math.round(1187 / 6.9 / 10) * 10} times as big, before you add an emulator. Raspberry Pi OS Lite, without a desktop, is about 560 MB.</p>
+			<p>Both bars have the same scale. All of Pi4000 is the thin orange one. Raspberry Pi OS is about {Math.round(1187 / 6.9 / 10) * 10} times as big, before you add an emulator. Its Lite version, without a desktop, is about 560 MB.</p>
 		</div>
 		<div class="chart">
 			<dl>

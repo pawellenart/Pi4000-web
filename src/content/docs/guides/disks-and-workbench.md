@@ -47,8 +47,7 @@ Since v1.57, the Pi 4, 400 and 500 show a USB stick on the Workbench as the driv
 and Zero 2 W cannot do this yet.
 
 :::note[Tested on a Pi 4 and a Pi 500]
-On a Pi 500, a 468 MB file copied from an exFAT stick was identical. A user has a stick working on a Pi 4. No test on a Pi 400, or
-with a FAT32 stick, is on record yet.
+An exFAT stick worked on a Pi 500, and a stick worked on a Pi 4. FAT32 sticks and the Pi 400 have not been tested yet.
 :::
 
 1. Plug in the stick.
@@ -59,9 +58,8 @@ with a FAT32 stick, is on record yet.
 To have sticks appear by themselves, set **F11 → Drives → USB automatic** to **On** and choose **Save**.
 
 - **You can only copy from the stick**, not to it. The Amiga says that the disk is write-protected.
-- **It can take a while.** On a Pi 4, a user found that putting a stick on the Workbench is slow, and so is starting the Pi with
-  **USB automatic** on ([issue 34](https://github.com/simplemusic-repo/Pi4000/issues/34)). Plug the stick in after the start
-  instead. Many small files also copy slowly.
+- **It can take a while** until a stick appears. With **USB automatic** on, the Pi may also start more slowly. Plug the stick in after
+  the start instead. Many small files also copy slowly.
 - **FAT32 and exFAT** are supported, and one stick at a time. With `no FAT32/exFAT` in the menu, format the stick again on a PC. This
   erases it. Sticks formatted as FAT16 or on an Amiga do not work.
 
@@ -89,8 +87,7 @@ To install AmigaOS from a CD, see [CD-ROM drive](/guides/cd-rom/#install-amigaos
 - **Runs too fast:** set **F11 → System → CPU speed** to `68020` or `68000`, or
   [set it for one WHDLoad game](#cpu-speed-for-one-game).
 - **Does not load from floppy:** switch off **F11 → Drives → Floppy turbo**.
-- **AmigaVision** starts since v1.51, and its music no longer crackles since v1.59. A user confirmed both on a Pi 400
-  ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
+- **AmigaVision** needs v1.59 or newer. Before, its music crackled, or it did not start. Tested on a Pi 400.
 
 ### CPU speed for one game
 
@@ -128,5 +125,5 @@ If you copied `CPUSpeed` to `C:` before v1.66, do step 2 again. The old command 
 As on a real A4000, the CPU reaches Chip RAM only at 7 MHz. This makes some programs slow, for example when unpacking files.
 Since v1.53 you can set **F11 → System → Chip RAM speed** to **Fast**. Some games and demos may then run differently.
 
-Do not expect too much from it yet: the one user who reported back tried it with the program Amelinium and saw no difference
+Do not expect too much from it: in the one report so far, it made no difference
 ([issue 24](https://github.com/simplemusic-repo/Pi4000/issues/24)).

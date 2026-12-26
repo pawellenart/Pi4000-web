@@ -3,13 +3,14 @@ title: Troubleshooting
 description: Fixes for common Pi4000 problems, and how to make a log.
 ---
 
-## Starting and picture
+## Starting, picture and sound
 
 | What you see | What to do |
 | --- | --- |
-| Black screen, or only the Pi's rainbow picture | On a Pi 4, 400 or 500, try the other HDMI socket first. If that does not help, see [below](#the-screen-stays-black) |
+| Black screen, or only the Pi's rainbow picture | On a Pi 4, 400 or 500, try the other HDMI socket first. On a Pi 500, the right one is next to the power socket. If that does not help, see [The screen stays black](#the-screen-stays-black) |
+| No sound | A Pi 3A+, 3B or 3B+ uses the headphone jack at first. For sound over HDMI, set **F11 → Sound → Sound output** to **HDMI**, then **Save**. Also check **Volume** there, and that your monitor has speakers |
 | Scrolling stutters | Set the HDMI output to [720p or 1080p](/guides/picture-sound-controllers/#smooth-scrolling) |
-| The Pi gets very hot or freezes | See [below](#the-pi-gets-too-hot) |
+| The Pi gets very hot or freezes | See [The Pi gets too hot](#the-pi-gets-too-hot) |
 | Settings are gone after a restart | Choose **F11 → Save** after changing them. If only the display settings and the volume are lost, [update](/guides/updating/) to v1.64 or newer, then set and save them again |
 | No drive PI4000 on the PC | It appears after the first start in the Pi. Windows may also need a drive letter, which you set in Disk Management |
 
@@ -26,7 +27,7 @@ Pi4000 then uses the monitor's own default.
 
 ### The Pi gets too hot
 
-Pi4000 keeps the Pi busy all the time. A Pi 4 needs a heatsink with a fan, or a case that cools it well.
+Emulating a fast Amiga is hard work for the Pi, and it can get hot. A Pi 4 needs a heatsink with a fan, or a case that cools it well.
 
 1. Set **F11 → Display → Monitor** to **On**. The temperature now stays in the top right corner. Green is fine, yellow means
    the limit is reached, and red means that the Pi slows itself down or gets too little power. Since v1.59, **Save** keeps this
@@ -62,8 +63,9 @@ For network problems, see [WLAN and network](/guides/network/#if-it-does-not-wor
 3. [Switch off properly](/guides/getting-started/#switch-off-properly). The file now holds what happened.
 4. Delete the file afterwards, because logging slows the Amiga down a little.
 
-If copying is slow, [update](/guides/updating/) to v1.62 or newer first. If it still is, make a log while you copy. It shows for every second how fast the drives, the SD card and
-WLAN were. Since v1.64 it also shows where a copy over the network has to wait. It records only sizes and times, not what is in your files.
+If copying is slow, [update](/guides/updating/) to v1.62 or newer first. If it still is, make a log while you copy. It shows for every
+second how fast the drives, the SD card and WLAN were. Since v1.64 it also shows where a copy over the network has to wait. For copies,
+it records only sizes and times, not what is in your files.
 
 ## Report a problem
 

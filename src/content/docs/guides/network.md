@@ -5,6 +5,8 @@ description: Copy files to Pi4000 over WLAN and take the Amiga online.
 
 WLAN does two things: it lets you copy files to the SD card from another device, and it connects the Amiga itself.
 
+Pi4000 only uses WLAN. A network cable does not work, even if your Pi has a socket for one.
+
 ## Connect to WLAN
 
 1. Press **F11 → WLAN** and switch it on.
@@ -62,8 +64,8 @@ games, or an FTP server on the Amiga, give it its own address (since v1.47):
 2. Restart the Amiga. Your router gives it an address, which the menu shows.
 
 :::caution[Only partly proven]
-On a Pi 500, a PC could reach the Amiga this way with `ping`. But with v1.50, a user's Amiga could not be reached by other devices
-([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)). It may depend on your router.
+It worked in a test on a Pi 500, but not for one user ([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)). It may
+depend on your router.
 :::
 
 In this mode the Amiga cannot reach the Pi's own file page and share. If your router gives it no address, go back to
@@ -74,9 +76,8 @@ In this mode the Amiga cannot reach the Pi's own file page and share. If your ro
 The Amiga is ready after a few seconds, but WLAN needs 5 to 15 seconds to connect. A network drive in `S:User-Startup` then
 comes too early.
 
-The Shell command `WaitNet` (since v1.54) waits until WLAN is connected, for 30 seconds at most. A user confirmed it on
-a Pi 4, but needed 5 more seconds before the mount command worked, so the lines below include them
-([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
+The Shell command `WaitNet` (since v1.54) waits until WLAN is connected, for 30 seconds at most. It was tested on a Pi 4. The
+lines below wait 5 seconds longer, because the network drive could not be mounted right away.
 
 1. Press **F11 → Drives**, set a free drive such as DH1 to `[tools]`, then **Save**.
 2. In a Shell, type `copy tools:waitnet/WaitNet C:`
@@ -102,16 +103,16 @@ version, put `Wait 15` before the mount command instead.
 Steps 2 and 3 with these addresses are for **Behind the Pi**.
 
 **"Wrong password?" although it is correct?** After a quick restart, your router may still hold on to the Pi's last connection.
-[Update](/guides/updating/) to v1.63 or newer: Pi4000 then signs off from the router before it restarts or switches off. On a Pi 500, it
-connected at the first try in 8 of 8 quick starts, and in none of 9 before. Other models are not tested yet.
+[Update](/guides/updating/) to v1.63 or newer: Pi4000 then signs off from the router before it restarts or switches off. This was tested
+on a Pi 500, but not on other models yet.
 
 If you pulled the power instead, wait a minute or two. Pi4000 keeps trying the saved network by itself.
 
 A password you have just typed in is not tried again when it looks wrong. Check it and enter it once more.
 
-**Slow copies from the Amiga to a network drive?** A user gets only about 1 MB/s on a Pi 4. v1.62 made this only
-a little faster, and the cause is not known yet ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)). Since v1.64,
-[a log](/help/troubleshooting/#make-a-log) shows where a copy has to wait.
+**Slow copies from the Amiga to a network drive?** First copy the same files from a PC to that drive. If this is slow too, the drive is
+the reason, as it can be with storage plugged into a router. If not, [make a log](/help/troubleshooting/#make-a-log) during the copy. Since v1.64
+it shows where a copy has to wait.
 
 More details are in the
 [technical notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/NETWORK.md).

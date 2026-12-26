@@ -9,10 +9,21 @@ This page is a short version. If there is a newer one, you find it under
 
 To get a new version, see [Updating](/guides/updating/).
 
+## v1.68
+
+- **Music from CDs**, on all models. The audio tracks of a `.cue` with `.bin` are now played, by CD players on the Workbench and by games
+  that start them with SCSI commands. Set the volume in **F11 → Sound → CD music**. [More about it](/guides/cd-rom/#music-from-cds)
+- **CD32 pad.** A USB or Bluetooth controller can be the seven button pad of the CD32.
+  [How to switch it on](/guides/picture-sound-controllers/#cd32-pad)
+- **Pseudo stereo**, on all models. It makes the sound less hard left and right, which is nicer with headphones.
+  [How to use it](/guides/picture-sound-controllers/#pseudo-stereo)
+
+None of the three has been tested on a real Pi yet, and no CD32 game has been tried.
+
 ## v1.67
 
 - **Floppy drive sounds**, on all models. You can hear the head step, the motor turn, and a disk go in or out. They are off at first:
-  set **F11 → Sound → Floppy sounds** to 10 to 100%, then **Save**. No test on a real Pi is on record yet.
+  set **F11 → Sound → Floppy sounds** to 10 to 100%, then **Save**. Not tested on a real Pi yet.
   [More about it](/guides/picture-sound-controllers/#floppy-drive-sounds)
 
 ## v1.66
@@ -29,16 +40,16 @@ To get a new version, see [Updating](/guides/updating/).
 ## v1.64
 
 - **Display settings stay saved.** If your Amiga starts straight into a graphics card (RTG) screen, the settings in **F11 → Display** and
-  the volume went back to their defaults at every start. Set and save them once more after the update. The user who reported it has not
-  confirmed the fix yet ([issue 44](https://github.com/simplemusic-repo/Pi4000/issues/44)).
-- **USB on the Compute Module 4.** Keyboards and all other USB devices did nothing there. Not tested on a real one yet.
+  the volume went back to their defaults at every start. Set and save them once more after the update. The user who reported it
+  confirmed the fix ([issue 44](https://github.com/simplemusic-repo/Pi4000/issues/44)).
+- **USB on the Compute Module 4.** Keyboards and all other USB devices did nothing there. A user confirmed that a keyboard now works.
   [What you need](/hardware/models/#compute-module-4)
 - **More in the log.** It shows where a copy over the network has to wait. The network itself is not faster.
 
 ## v1.63
 
 - **The CD drive works again**, on all models. From v1.57 to v1.62, `CD0:` said "no disk present" with every image. If you use CD images,
-  update. The fix was tested on a PC. No test on a real Pi is on record yet ([issue 43](https://github.com/simplemusic-repo/Pi4000/issues/43)).
+  update. The fix was tested on a PC, but not on a real Pi yet ([issue 43](https://github.com/simplemusic-repo/Pi4000/issues/43)).
 - **WLAN connects at the first try after a quick restart.** Pi4000 now signs off from your router before it restarts or switches off.
   Tested on a Pi 500 with one router.
 
@@ -89,7 +100,7 @@ On a user's Pi 4, copying to a hard disk image went from about 0.4 to 1.3 MB/s. 
 - **Old joysticks on the Pi's pins.** On the Pi 4 and 400, one or two Commodore or Atari joysticks work through an adapter made
   for BMC64. Partly tested. [How to switch them on](/guides/picture-sound-controllers/#joysticks-on-the-pis-pins)
 - **Plug in USB devices at any time.** On the Pi 4, 400 and 500, also behind a hub. Before, some were only found after a
-  restart. A mouse passed the test on a Pi 500. No test with a hub is on record yet.
+  restart. A mouse passed the test on a Pi 500. Not tested with a hub yet.
 - **Updates bring all Amiga tools.** If you skipped a version, you now still get tools such as `WaitNet`.
   [How to update](/guides/updating/)
 - **Other example pins for LEDs**, which do not clash with joystick adapters. [LEDs in your own case](/guides/leds/)
@@ -124,8 +135,8 @@ On a user's Pi 4, copying to a hard disk image went from about 0.4 to 1.3 MB/s. 
 
 ## v1.52
 
-- **CPUSpeed.** This Shell command slows down a single WHDLoad game, while the Workbench stays at full speed. Not tested on a
-  real Pi yet. [How to use it](/guides/disks-and-workbench/#cpu-speed-for-one-game)
+- **CPUSpeed.** This Shell command slows down a single WHDLoad game, while the Workbench stays at full speed. Tested on a
+  Pi 400 since. [How to use it](/guides/disks-and-workbench/#cpu-speed-for-one-game)
 
 ## v1.51
 

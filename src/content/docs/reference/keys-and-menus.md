@@ -38,10 +38,10 @@ You can [try this menu](/#menu) on the start page. It explains every row.
 | Memory | Chip RAM and Fast RAM, each free and total |
 | Display | Scanlines, CRT mask, size, scale, brightness, gamma, flicker fixer, HDMI output, temperature on the screen |
 | Drives | Floppy drives and turbo, hard disks DH0 to DH3, CD drive, USB stick (Pi 4, 400 and 500), new hard disk |
-| Controller | Amiga port, button mapping, autofire, keyboard joystick, mouse speed, menu button |
+| Controller | Amiga port, buttons, autofire, menu button, CD32 pad, keyboard joystick, mouse speed |
 | Bluetooth | Search for, pair and show controllers |
 | WLAN | On or off, network, status, file page address, network share |
-| Sound | Output, volume, floppy drive sounds, stereo, audio filter, channels |
+| Sound | Output, volume, CD music, floppy drive sounds, stereo, pseudo stereo, audio filter, channels |
 | Menu | Language: English or German |
 
 Below them are the actions:

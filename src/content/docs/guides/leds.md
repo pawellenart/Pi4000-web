@@ -7,8 +7,8 @@ Since v1.54, Pi4000 can light three LEDs on the Pi's GPIO pins. This is for peop
 [built-in light](#the-pi-400s-own-light) works without any wiring.
 
 :::note[Confirmed on a Pi 4]
-A user has all three LEDs working on a Pi 4 ([issue 30](https://github.com/simplemusic-repo/Pi4000/issues/30)). The Pi 3 and 400
-can do it too, but no test with LEDs on their pins is on record. The Pi 500 cannot do it yet.
+All three LEDs work on a Pi 4. They should also work on the pins of a Pi 3 and 400, but this has not been tested yet. The Pi 500 cannot
+do it yet.
 :::
 
 ## What they show
@@ -21,8 +21,8 @@ can do it too, but no test with LEDs on their pins is on record. The Pi 500 cann
 
 ## The Pi 400's own light
 
-Since v1.58, the green light of the Pi 400 is the Amiga's power light. You do not have to set anything. Its developer tested it on a
-Pi 400, but not whether it goes off when you can switch off safely.
+Since v1.58, the green light of the Pi 400 is the Amiga's power light. You do not have to set anything. This was tested on a
+Pi 400, but not whether the light goes off when you can switch off safely.
 
 To change it, add one of these lines to `amiga/dat/bm-amiga.ini` on the drive **PI4000**, then restart the Pi:
 

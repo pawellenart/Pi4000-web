@@ -10,7 +10,7 @@ const DOCS = 'src/content/docs/';
 // Changed in Pi4000 -> check on the site. A file can match more than one line.
 const RULES = [
 	[/^releases\//, [`${DOCS}whats-new.md`, `${DOCS}index.mdx`, `${DOCS}guides/updating.md`, `${DOCS}download.md`]],
-	[/^README\.md$/, [`${DOCS}credits.md`, `${DOCS}index.mdx`, 'src/data/models.ts']],
+	[/^README\.md$/, [`${DOCS}credits.md`, `${DOCS}help/faq.md`, `${DOCS}index.mdx`, 'src/data/models.ts']],
 	[/^(THIRD_PARTY_NOTICES|LICENSE-FRF|USB-LICENSING)\.md$/, [`${DOCS}credits.md`]],
 	[/^(KNOWN_ISSUES|ROADMAP)\.md$/, [`${DOCS}help/known-issues.md`, `${DOCS}help/troubleshooting.md`]],
 	[/\/bm_(log|tcpstat)\./, [`${DOCS}help/troubleshooting.md`]],
@@ -18,9 +18,9 @@ const RULES = [
 	[/^docs\/PI500|\/pi500[._]/, [`${DOCS}hardware/pi-500.md`, 'src/data/models.ts']],
 	[/^docs\/ZERO2W/, ['src/data/models.ts', `${DOCS}hardware/models.mdx`]],
 	[/^docs\/NETWORK\.md$|\/bm_(wlan|net|netsvc|anet)\.|^tools\/waitnet\//, [`${DOCS}guides/network.md`]],
-	[/^docs\/CDROM\.md$|\/bm_cd\./, [`${DOCS}guides/cd-rom.md`]],
+	[/^docs\/CDROM\.md$|\/bm_cd(da)?\./, [`${DOCS}guides/cd-rom.md`]],
 	[/^docs\/LEDS\.md$|\/bm_led\./, [`${DOCS}guides/leds.md`]],
-	[/^docs\/GPIO_ATARI\.md$|\/bm_(bt|gpio_joy|port1|usb|usb_pad|xhci)\./, [`${DOCS}guides/picture-sound-controllers.md`, 'src/data/models.ts']],
+	[/^docs\/GPIO_ATARI\.md$|\/bm_(bt|gpio_joy|port1|usb|usb_pad|xhci)\.|\/frf_cd32pad\./, [`${DOCS}guides/picture-sound-controllers.md`, 'src/data/models.ts']],
 	[/^docs\/USB-STICK\.md$|\/bm_(fat|fat_usb|hd|msc|sd|sd_cache)\.|\/(bm_chip|frf_cpu)_speed\.|^tools\/(bmhd|cpuspeed)\//, [`${DOCS}guides/disks-and-workbench.md`]],
 	[/^machine\/arm\/(aga_(glue|hvs|hdmi|audio|mix|pwm|fx|rgbout|v3d|crop|sync|sharp)|bm_floppysnd)/, [`${DOCS}guides/picture-sound-controllers.md`]],
 	[/^machine\/arm\/(aga_hvs|bm_cfg)\.c$/, ['src/data/menu.ts', `${DOCS}reference/keys-and-menus.md`]],

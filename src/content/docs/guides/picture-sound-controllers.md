@@ -22,8 +22,7 @@ Set **F11 → Display → HDMI output** to **720p** or **1080p**, then **Save**.
 once, and the Amiga resets.
 
 Some programs, such as AmigaVision, show an NTSC screen while the setting is PAL. The HDMI picture then stays at 50 Hz and leaves
-some pictures out, but the Amiga runs at full speed. Before v1.59 it could slow down on a Pi 4, 400 or 500, and the sound over HDMI
-crackled. A user confirmed the fix on a Pi 400 ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
+some pictures out, but the Amiga runs at full speed. This needs v1.59 or newer.
 
 ## CRT look
 
@@ -37,8 +36,13 @@ Choose the output in **F11 → Sound → Sound output**:
 | Output | Works on |
 | --- | --- |
 | HDMI | All models |
-| Headphone jack | Pi 3 models that have one |
-| USB sound card | Pi 4, Pi 400 and Zero 2 W. The Pi 3 uses the same kernel as the Zero 2 W, but no test is on record. Not tested on the Pi 500 |
+| Headphone jack | Pi 3A+, 3B and 3B+ |
+| USB sound card | Pi 4, Pi 400 and Zero 2 W. Not tested on the Pi 3 and Pi 500 yet |
+
+:::note[No sound over HDMI on a Pi 3?]
+A Pi 3A+, 3B or 3B+ is set to the headphone jack at first, and HDMI is then silent. Set **Sound output** to **HDMI**, then
+choose **Save**.
+:::
 
 The sound card must be a USB Audio Class 1 device, as most USB sticks and small sound cards are. The menu only shows
 **USB** once a card is found.
@@ -49,7 +53,15 @@ Since v1.67 you can hear the floppy drives: the head steps, the motor turns, and
 to 10 to 100%, then **Save**. 0% is off, as on a new card.
 
 As on a real Amiga, DF0 also clicks when it is empty. The sounds are based on a recording of a real Amiga 600. They should work on every
-output and model, but no test on a real Pi is on record yet.
+output and model, but have not been tested on a real Pi yet.
+
+### Pseudo stereo
+
+An Amiga plays two channels only on the left and two only on the right. With headphones this can be tiring. Since v1.68, each side can also
+get some of the other one, a moment later.
+
+Set **F11 → Sound → Pseudo stereo** to 10 to 100%, then **Save**. **Stereo delay** sets how much later, from 1 to 23 ms. It works best
+with **Stereo** at **Amiga (100%)**. It is off on a new card, and has not been tested on a real Pi yet.
 
 ## Controllers
 
@@ -59,7 +71,7 @@ output and model, but no test on a real Pi is on record yet.
   available on the Pi 500 yet.
 - **No controller?** Switch on **F11 → Controller → Keyboard joystick** and use the arrow keys with left Ctrl.
 - **Use the menu with a controller** (since v1.50): choose **F11 → Controller → Menu button**, press Enter and then the
-  button you want. The stick moves, fire chooses and button 2 goes back. No test on a real Pi is on record yet.
+  button you want. The stick moves, fire chooses and button 2 goes back. Not tested on a real Pi yet.
 
 ### USB controllers
 
@@ -80,14 +92,25 @@ of each other kind. A real wired Xbox 360 controller, two controllers at once, a
 - **Use either a USB or a Bluetooth controller**, not both at once: they go to the same port.
 - **Nothing happens?** Send [a log](/help/troubleshooting/#make-a-log), so that the project can see what kind it is.
 
+### CD32 pad
+
+Since v1.68, your controller can be the seven button pad of the CD32. Games that know this pad then get all its buttons. Other games see
+a normal joystick with two buttons.
+
+Set **F11 → Controller → CD32 pad** to **On**, then **Save**. Red is **Fire** and blue is **Fire 2**. The other five buttons get rows of
+their own below it. If a row says **in use**, that button already does something else.
+
+It works with USB and Bluetooth controllers, so not on a Pi 500 yet. It has not been tested on a real Pi or with a CD32 game yet. Such games
+also need [extra software on the Amiga](/guides/cd-rom/#cd32-games).
+
 ## Joysticks on the Pi's pins
 
 Since v1.57, the Pi 4 and 400 can read one or two old Commodore or Atari joysticks with a 9-pin plug from the Pi's GPIO pins.
 Adapters made for BMC64 (its "GPIO Config 1") fit.
 
 :::note[Partly tested]
-The joysticks worked on a Pi 400, in two-player games too. The setting that switches them on was tested on a PC only, and nobody
-has reported a test on a Pi 4 yet.
+The joysticks worked on a Pi 400, in two-player games too. The setting that switches them on was tested on a PC only. Not tested on a
+Pi 4 yet.
 :::
 
 :::danger

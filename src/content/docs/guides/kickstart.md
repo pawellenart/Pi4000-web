@@ -5,8 +5,8 @@ description: Add your own Kickstart ROM to Pi4000 and choose it in the menu.
 
 Without a Kickstart ROM, Pi4000 starts with the free AROS. Many Amiga programs need the original.
 
-Kickstart ROMs are copyrighted, so bring your own. Legal sources are a dump from your own Amiga, Amiga Forever by Cloanto,
-and AmigaOS 3.2 by Hyperion.
+Kickstart ROMs are copyrighted, so bring your own. Legal sources are a dump from your own Amiga,
+[Amiga Forever](https://www.amigaforever.com/) by Cloanto, and AmigaOS 3.2 by [Hyperion](https://www.hyperion-entertainment.com/).
 
 ## Add a ROM
 

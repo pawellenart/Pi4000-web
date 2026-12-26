@@ -13,19 +13,22 @@ One image fits all supported models and picks the right kernel by itself.
 
 ## Good to know
 
-- **Pi 4, 400 and 500:** only one of the two HDMI sockets is used. If there is no picture, try the other one.
+- **Pi 4, 400 and 500:** only one of the two HDMI sockets is used, HDMI0. If there is no picture, try the other one. On a
+  Pi 500, it is the one next to the power socket.
 - **Pi 4, 400 and 500:** since v1.57 you can plug in USB devices at any time. A mouse on a Pi 500 and a
-  controller's receiver on a Pi 400 were found again. No test with a hub, or on a Pi 4, is on record yet. If a device is not found, restart the Pi.
+  controller's receiver on a Pi 400 were found again. Not tested with a hub or on a Pi 4 yet. If a device is not found, restart
+  the Pi.
 - **Pi 4 and 400:** not every USB controller works. See [which ones do](/guides/picture-sound-controllers/#usb-controllers).
+- **Pi 3A+, 3B and 3B+:** at first, the sound comes from the headphone jack, not from HDMI. See [Sound](/guides/picture-sound-controllers/#sound).
 - **Pi 3B:** WLAN uses the 2.4 GHz band only.
-- **Pi 500:** See [what works on it](/hardware/pi-500/).
+- **Pi 500:** see [what works on it](/hardware/pi-500/).
 - **Zero 2 W:** it can also drive an old TV over composite. See the
   [notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/ZERO2W-COMPOSITE-USB-AUDIO.md).
 
 ## Compute Module 4
 
-Pi4000 starts on a Compute Module 4 with the kernel of the Pi 4, but up to v1.63 no USB device worked there, so there was no keyboard. v1.64
-should change this. Nobody has reported a test yet ([issue 45](https://github.com/simplemusic-repo/Pi4000/issues/45)).
+Pi4000 also starts on a Compute Module 4. Up to v1.63, no USB device worked there. A user confirmed that a keyboard works with v1.68
+([issue 45](https://github.com/simplemusic-repo/Pi4000/issues/45)). A mouse, a USB hub and controllers are not tested yet.
 
 Write the full image. If you use the update file instead, add these two lines at the end of `config.txt` on the drive **PI4000-BOOT**:
 
@@ -36,4 +39,4 @@ otg_mode=1
 
 ## Raspberry Pi 5
 
-The Pi 5 is not yet supported. The current image does not start on it.
+The Pi 5 is not supported yet. The current image does not start on it.

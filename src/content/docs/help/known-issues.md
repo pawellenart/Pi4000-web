@@ -10,37 +10,30 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 - The CPU is always a 68040. **CPU speed** slows it down roughly to that of older models, but it is not cycle exact.
 - WHDLoad games and RTG programs differ from title to title.
-- Up to v1.58, sound could crackle when a program showed an NTSC screen with the video standard set to PAL, as AmigaVision does.
-  Update to v1.59 ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)).
 - In Lionheart, bands of the picture can still flash. v1.58 made this better, but did not cure it.
 - Some programs that work a lot in Chip RAM are slow, as on a real A4000. In the one report so far, **Chip RAM speed** set to
   Fast did not help ([issue 24](https://github.com/simplemusic-repo/Pi4000/issues/24)).
 - Kickstart 1.3 has hardly been tested.
-- Audio tracks on CDs are not played, and there is no CD32 or CDTV support.
+- Pi4000 does not emulate a CD32 or CDTV. [CD32 games](/guides/cd-rom/#cd32-games) need extra software on the Amiga, and none has been
+  tested.
 
 ## Disks
 
-- Up to v1.59, writing to a hard disk image could stop the drive with "Software Failure, DH0". Update to v1.60. The fix was tested on a
-  Pi 500, but not on a Pi 3 or 4 yet.
-- Copying files into a hard disk image can be slow. On the Pi 4, 400 and 500, update to v1.62: a user's Pi 4 then copied at about 1.3
-  instead of 0.4 MB/s ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
+- Copying files into a hard disk image can be slow. On a Pi 4, a user measured about 1.3 MB/s
+  ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
 - Hard disk files of 1 GiB or more that were formatted with v1.48 or older are only partly used by Kickstart 3.1. For the
   full size, make a new disk and copy the files over.
 - Folder drives do not keep Amiga protection bits, comments and dates. AmigaOS cannot open files over 4 GB in them.
 - File names of disk images can have at most 63 characters.
-- Up to v1.52, many Amiga resets used up Pi4000's memory, until floppies could no longer be inserted. Update to v1.53.
 - [USB sticks](/guides/disks-and-workbench/#usb-sticks) can only be read, must be FAT32 or exFAT, and do not work on the Pi 3 and
   Zero 2 W. On a Pi 4, it can take a while until one appears.
 - If you pull the power right after saving, the last changes are lost. With a hard disk image on a Pi 4, 400 or 500, this can be up to
   64 KB since v1.62. Use **F11 → Power off**.
-- From v1.57 to v1.62, the CD drive could not read any image. Update to v1.63. The fix was tested on a PC, but not on a real Pi yet
-  ([issue 43](https://github.com/simplemusic-repo/Pi4000/issues/43)).
+- Music from CDs, new in v1.68, has not been tested on a real Pi yet.
 
 ## Picture and sound
 
-- Up to v1.63, the settings in **F11 → Display** and the volume were lost at every start if the Amiga starts straight into a graphics card
-  (RTG) screen. Update to v1.64, then set and save them once more. The user who reported it has not confirmed the fix yet
-  ([issue 44](https://github.com/simplemusic-repo/Pi4000/issues/44)).
+- On a Pi 3A+, 3B or 3B+, HDMI is silent until you set **F11 → Sound → Sound output** to **HDMI**.
 - Some PC monitors show a 50 Hz signal at 60 Hz, so scrolling stutters. Another monitor or a TV helps.
 - USB sound cards must be USB Audio Class 1.
 - If sound or picture stall now and then, add `aga.nosleep` to `cmdline.txt` on the drive **PI4000-BOOT**. This switches
@@ -52,10 +45,8 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 - The network share does not encrypt the transfer. Use it only at home.
 - With **Own address**, other devices may still not reach the Amiga. It worked in a test on a Pi 500, but not for a user
   ([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
-- Up to v1.62, WLAN often did not connect at the first try after a quick restart. Update to v1.63. The fix was tested on a Pi 500, but not
-  on other models yet.
-- Copies from the Amiga to a network drive can be slow: a user gets about 1 MB/s on a Pi 4. v1.62 helped only a little, and the cause is
-  not known yet ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
+- Copies from the Amiga to a network drive can be slow. A user got about 1 MB/s on a Pi 4. The reason was most likely the storage on
+  their router ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
 - If an upload breaks off, it leaves an incomplete file.
 
 ## Controllers
@@ -71,3 +62,17 @@ in Prefs/Time.
 ## By model
 
 See [Supported models](/hardware/models/) and [Raspberry Pi 500](/hardware/pi-500/).
+
+## Fixed in newer versions
+
+If you see one of these, [update](/guides/updating/).
+
+| Problem | Fixed in |
+| --- | --- |
+| Display settings and volume are lost at every start, if the Amiga starts straight into a graphics card (RTG) screen. Set and save them once more after the update ([issue 44](https://github.com/simplemusic-repo/Pi4000/issues/44)) | v1.64 |
+| No USB device works on a Compute Module 4 ([issue 45](https://github.com/simplemusic-repo/Pi4000/issues/45)) | v1.64 |
+| The CD drive reads no image. This began with v1.57. The fix is not tested on a real Pi yet ([issue 43](https://github.com/simplemusic-repo/Pi4000/issues/43)) | v1.63 |
+| WLAN does not connect at the first try after a quick restart. The fix was tested on a Pi 500 only | v1.63 |
+| "Software Failure, DH0" while writing to a hard disk image. The fix is not tested on a Pi 3 or 4 yet | v1.60 |
+| Sound crackles when a program shows an NTSC screen on a PAL Amiga, as AmigaVision does ([issue 27](https://github.com/simplemusic-repo/Pi4000/issues/27)) | v1.59 |
+| After many Amiga resets, no floppy can be inserted | v1.53 |

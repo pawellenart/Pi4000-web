@@ -1,0 +1,90 @@
+---
+title: Questions and answers
+description: Short answers to what people ask first about Pi4000, and what the Amiga words mean.
+---
+
+## About Pi4000
+
+### Is it an emulator?
+
+Yes. Pi4000 copies the processor and the chips of an Amiga 4000 in software. Unlike most emulators, it needs no Linux or Windows below it:
+it runs directly on the Raspberry Pi.
+
+### Do I need a real Amiga or a PiStorm?
+
+No. You need a [supported Raspberry Pi](/hardware/models/), an SD card, a monitor, a keyboard and a mouse. See
+[what you need](/guides/getting-started/#what-you-need).
+
+### What does it cost?
+
+Nothing. You can download it from [GitHub](https://github.com/simplemusic-repo/Pi4000/releases/latest). Its parts have
+[different licences](/credits/).
+
+### Are Kickstart, Workbench or games included?
+
+No, they are copyrighted. Pi4000 starts with AROS, a free replacement. For most Amiga software you need
+[your own Kickstart ROM](/guides/kickstart/), and there are legal ways to buy one.
+
+### Does it change my Raspberry Pi?
+
+No. Pi4000 is only on the SD card. Put your old card back in, and the Pi starts as before.
+
+### Is this the official site?
+
+It is a community site. Pi4000 itself is developed on [GitHub](https://github.com/simplemusic-repo/Pi4000).
+
+## Which Raspberry Pi
+
+### Which one is best?
+
+- **Pi 4 and 400** can do the most: Bluetooth, some USB controllers, USB sticks and joysticks on the pins.
+- **Pi 500** has the fastest processor, but cannot use controllers or CRT effects yet.
+- **Pi 3A+, 3B, 3B+ and Zero 2 W** are slower and cannot use USB sticks. The Pi 3 models are the only ones with sound on the headphone jack.
+
+The [full list](/hardware/models/) shows what works on each model.
+
+### Does it run on a Pi 5?
+
+Not yet. The current image does not start on it.
+
+## Disks, games and network
+
+### Can I use my hard disk images from WinUAE?
+
+Yes. Copy the `.hdf` file into `amiga/hdf` and [choose it as DH0](/guides/disks-and-workbench/#use-one-you-already-have). It may need the
+same Kickstart as before.
+
+### Can I use real floppy disks or CDs?
+
+No, only image files of them: `.adf` for floppies, and `.iso` or `.cue` with `.bin` for CDs.
+
+### Will my games run?
+
+Many do, but not all. Some old games run too fast, because Pi4000 is not cycle exact. [What helps](/guides/disks-and-workbench/#games)
+
+### Can I play CD32 games?
+
+Pi4000 does not emulate a CD32. There may be a way with [extra software on the Amiga](/guides/cd-rom/#cd32-games), but nobody has tested
+it yet.
+
+### Can I use a network cable?
+
+No, Pi4000 only uses [WLAN](/guides/network/). You do not need a network to use it.
+
+## What the words mean
+
+| Word | Meaning |
+| --- | --- |
+| ADF | A file with the contents of a floppy disk |
+| AGA | The graphics chips of the Amiga 1200 and 4000. ECS is the older generation |
+| AROS | A free system that is similar to AmigaOS. Pi4000 starts with it |
+| Chip RAM | Memory that the graphics and sound chips can use. The rest is Fast RAM |
+| DF0, DH0 | The Amiga's names for its first floppy drive and its first hard disk |
+| HDF | A file with the contents of a hard disk |
+| Kickstart | The part of AmigaOS that is in a ROM chip in the Amiga. Without it, no Amiga starts |
+| PAL, NTSC | The European and the American TV standard, with 50 and 60 pictures a second |
+| RTG | A graphics card for the Amiga, for higher resolutions and more colours. Picasso96 is the software for it |
+| Shell | The window where you type commands |
+| WHDLoad | A program that starts floppy games from the hard disk and makes them run on faster Amigas |
+| WLAN | Wi-Fi |
+| Workbench | The Amiga's desktop, with its windows and icons. It comes on floppies or a CD |

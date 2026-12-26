@@ -7,15 +7,28 @@ description: From the SD card image to a running Amiga on the Raspberry Pi.
 
 - A [supported Raspberry Pi](/hardware/models/): 3A+, 3B, 3B+, Zero 2 W, 4, 400 or 500
 - A microSD card of 8 GB or more. Everything on it will be erased
+- A PC or Mac with a card reader, to write the card
+- A power supply that fits your Pi, best the official one
 - An HDMI monitor or TV, a USB keyboard and a USB mouse
+- The right cables:
+
+  | Pi | Picture | Keyboard and mouse |
+  | --- | --- | --- |
+  | 3A+ | HDMI cable | A USB hub, as there is only one USB socket |
+  | 3B, 3B+ | HDMI cable | Plug them in directly |
+  | Zero 2 W | Mini HDMI cable or adapter | A micro USB adapter (OTG) and a USB hub |
+  | 4 | Micro HDMI cable or adapter | Plug them in directly |
+  | 400, 500 | Micro HDMI cable or adapter | The keyboard is built in |
+
 - For most Amiga software, [your own Kickstart ROM](/guides/kickstart/) and Workbench disks
 
 ## 1. Write the card
 
 1. [Download](/download/) the image, `Pi4000v….img.xz`. You do not need to unpack it.
-2. Write it to the card with the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) (Operating System → Use
-   custom) or [balenaEtcher](https://etcher.balena.io/).
-3. If the Imager offers to apply OS settings, answer **No**. Pi4000 is not Linux and does not read them.
+2. Write it to the card with the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) or
+   [balenaEtcher](https://etcher.balena.io/). In the Imager, choose **Use custom** at the end of the list of operating systems.
+3. If the Imager asks whether to apply OS settings, answer **No**. Pi4000 is not Linux and does not read them. Newer versions of
+   the Imager may not ask.
 4. If Windows then offers to format the card, choose **Cancel**.
 
 ## 2. Start it for the first time
@@ -34,7 +47,13 @@ Do not switch off until the welcome window appears.
 Press Enter on **Continue**. The Amiga is running, with the free AROS.
 
 :::tip[No picture?]
-A Pi 4, 400 or 500 has two HDMI sockets, and Pi4000 uses only one of them. Try the other one.
+A Pi 4, 400 or 500 has two HDMI sockets, and Pi4000 uses only the first one, HDMI0. On a Pi 500, it is the one next to the power
+socket. On a Pi 4 or 400, try the other one.
+:::
+
+:::tip[No sound on a Pi 3?]
+At first, a Pi 3A+, 3B or 3B+ sends the sound to its headphone jack, and HDMI is silent. For sound over HDMI, set
+**F11 → Sound → Sound output** to **HDMI**, then choose **Save**.
 :::
 
 ## 3. Add your own files
