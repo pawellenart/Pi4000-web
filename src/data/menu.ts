@@ -1,4 +1,4 @@
-// The F11 menu of Pi4000 v1.90, for the working copy of it on the start page.
+// The F11 menu of Pi4000 v1.91, for the working copy of it on the start page.
 // Areas, rows, choices and their order come from machine/arm/aga_hvs.c and bm_cfg.c.
 // A row without `choices` only shows something, or does something on Enter.
 
@@ -17,7 +17,7 @@ export interface Area {
 	rows: Row[];
 }
 
-export const menuVersion = 'v1.90';
+export const menuVersion = 'v1.91';
 
 export const areas: Area[] = [
 	{
@@ -96,7 +96,14 @@ export const areas: Area[] = [
 		text: 'How much memory the Amiga has, and how much is free.',
 		rows: [
 			{ label: 'Chip RAM', choices: ['2 MB', '512 KB', '1 MB'], text: 'The memory the chipset can use for picture and sound.' },
-			{ label: 'Fast RAM', shows: '126 free / 128 MB', text: 'The memory of a Zorro III card. The free amount here is an example.' },
+			{
+				label: 'Fast RAM',
+				choices: ['Max', '8 MB (Zorro II)'],
+				text: 'Since v1.91. Max is right for nearly everything. 8 MB is for old programs that cannot handle more, and is then the only Fast RAM. The Pi restarts after Save. Not tested on a real Pi yet.',
+				href: '/guides/disks-and-workbench/#old-programs-and-fast-ram',
+				link: 'Old programs and Fast RAM',
+			},
+			{ label: 'Zorro III RAM', shows: '126 free / 128 MB', text: 'The memory of a Zorro III card, with Fast RAM at Max. The free amount here is an example.' },
 			{ label: 'Emu68 RAM', shows: '874 free / 880 MB', text: 'RAM of the Pi that the Amiga gets on top. How much depends on your Pi, so the numbers here are an example.' },
 		],
 	},

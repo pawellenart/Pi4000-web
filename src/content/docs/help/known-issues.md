@@ -81,6 +81,8 @@ If you see one of these, [update](/guides/updating/).
 
 | Problem | Fixed in |
 | --- | --- |
+| The buttons of a Bluetooth controller go dead during a game. The fix is tested on a Pi 500 only, with a test version | v1.91 |
+| A paired Bluetooth controller connects, but then only blinks. The fix is tested on a Pi 500 only, with a test version | v1.91 |
 | A PlayStation 4 controller could press a button that nobody pressed, after about 17 minutes over Bluetooth. The fix is tested on a Pi 500 only, with a test version | v1.90 |
 | "Please replace volume" while software is installed to a folder drive. The fix is not tested on a real Pi yet ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)) | v1.88 |
 | An Xbox controller is connected over Bluetooth, but its light blinks and no button works. [Pair it again](/guides/picture-sound-controllers/#bluetooth-controllers) after the update ([issue 60](https://github.com/simplemusic-repo/Pi4000/issues/60)) | v1.87 |

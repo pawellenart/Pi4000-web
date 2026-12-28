@@ -34,9 +34,12 @@ Pi4000 reads these entries and leaves all other lines as they are:
 | `ntsc` | `false` for PAL, `true` for NTSC |
 | `chipmem_size` | `1` = 512 KB, `2` = 1 MB, `4` = 2 MB |
 | `bogomem_size` | Slow RAM, added to the Chip RAM |
-| `z3mem_size` | Zorro III Fast RAM in MB: `0`, `16`, `32`, `64` or `128` |
+| `z3mem_size`, `fastmem_size` | `128` and `0`: all the Fast RAM there is, as on a new card. `0` and `8`: only 8 MB (since v1.91) |
 | `floppy0`, `floppy1` | Floppies inserted at the start |
 | `cdimage0` | The disc in the CD drive |
 | `bm_*` | Display settings, written when you save |
+
+If you use a file from WinUAE that has `fastmem_size` but no `z3mem_size`, the Amiga gets only 8 MB of Fast RAM since v1.91. Set
+**F11 → Memory → Fast RAM** to **Max** to get all of it.
 
 The CPU is always a 68040, so `cpu_*` entries are ignored.

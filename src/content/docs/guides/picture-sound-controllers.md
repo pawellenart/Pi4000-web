@@ -105,7 +105,7 @@ This works on the Pi 3, Zero 2 W, 4 and 400.
 
 | Controller | State |
 | --- | --- |
-| PlayStation 4 | Works. Use v1.90 or newer if you play for long, see below |
+| PlayStation 4 | Works. Use v1.91 or newer, see below |
 | Switch Pro | Works |
 | 8BitDo SN30 Pro | Works in all its modes since v1.80, confirmed on a Pi 400. You may have to pair it once for each mode |
 | Xbox Series X and S, newer Xbox One, others with Bluetooth LE | Since v1.87. One user's Xbox controller works on a Pi 4. Others are not tested yet |
@@ -114,6 +114,8 @@ This works on the Pi 3, Zero 2 W, 4 and 400.
 
 - **The Xbox button keeps blinking, or no button works?** This happens if you paired the controller with v1.85 or v1.86. Update, choose
   **F11 → Bluetooth → Paired** to forget all controllers, and pair it again.
+- **The buttons go dead during a game, or a paired controller connects but only blinks?** [Update](/guides/updating/) to v1.91 or newer. The
+  fixes worked with one PlayStation 4 type controller in a test version on a Pi 500. They are not tested on other models yet.
 - **PlayStation 4, before v1.90:** after about 17 minutes, a damaged signal could press a button that nobody pressed. The fix ran for 44
   minutes in a test version on a Pi 500. It is not tested on other models yet.
 - **Forgotten controllers** stay away since v1.83, until you search for them again.

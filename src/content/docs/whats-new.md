@@ -9,6 +9,15 @@ This page is a short version. If there is a newer one, you find it under
 
 To get a new version, see [Updating](/guides/updating/).
 
+## v1.91
+
+- **Bluetooth controllers: buttons no longer go dead** in the middle of a game. Pi4000 threw signals away when they came in pieces.
+- **Bluetooth controllers that connected but then only blinked** now work. Some PlayStation 4 type controllers wait for Pi4000 to begin. Both
+  fixes worked with one such controller in a test version on a Pi 500. They are not tested on a Pi 3, Zero 2 W, 4 or 400 yet, and the
+  release has no Bluetooth on the Pi 500 yet.
+- **Fast RAM: Max or 8 MB**, for old programs that cannot handle more. [When to use it](/guides/disks-and-workbench/#old-programs-and-fast-ram).
+  Tested in an emulator only, not on a real Pi yet.
+
 ## v1.90
 
 - **PlayStation 4 controllers over Bluetooth:** Pi4000 drops damaged signals however long you play. Before, one could slip through about every

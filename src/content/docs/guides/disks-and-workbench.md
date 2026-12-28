@@ -128,6 +128,16 @@ If you copied `CPUSpeed` to `C:` before v1.66, do step 2 again. The old command 
 **The demo 9 Fingers** by Spaceballs needs this earlier. Type `CPUSpeed A1200 CHIP=REAL` in a Shell before you start it with WHDLoad, and
 `CPUSpeed RESTORE` afterwards. It then ran without picture errors on a Pi 400. In the tooltypes it did not help.
 
+## Old programs and Fast RAM
+
+Some old programs only know 24-bit addresses, which end at 16 MB. Memory above that confuses them. Since v1.91 you can give the Amiga less:
+
+1. Set **F11 → Memory → Fast RAM** to **8 MB (Zorro II)**.
+2. Choose **Save**. The Pi restarts.
+
+The Amiga then has these 8 MB and no other Fast RAM. For everything else, **Max** is right, as on a new card. This was tested in an emulator only,
+not on a real Pi yet.
+
 ## Slow programs on the Workbench
 
 As on a real A4000, the CPU reaches Chip RAM only at 7 MHz. This makes some programs slow, for example when unpacking files.
