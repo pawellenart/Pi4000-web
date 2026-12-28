@@ -34,11 +34,12 @@ You can [try this menu](/#menu) on the start page. It explains every row.
 
 | Area | What is in it |
 | --- | --- |
-| System | Kickstart, CPU speed, Chip RAM speed, Pi clock and temperature, AGA or ECS, PAL or NTSC, Amiga reset |
+| System | Kickstart, CPU speed, Chip RAM speed, Pi clock and temperature, AGA or ECS, PAL or NTSC, quick start, Amiga reset |
 | Memory | Chip RAM and Fast RAM, each free and total |
-| Display | Scanlines, CRT mask, size, scale, brightness, gamma, flicker fixer, HDMI output, temperature on the screen |
+| Display | Scanlines, CRT mask, size, scale, brightness, gamma, flicker fixer, HDMI output, smooth scrolling, temperature on the screen |
 | Drives | Floppy drives and turbo, hard disks DH0 to DH3, CD drive, USB stick (Pi 4, 400 and 500), new hard disk |
-| Controller | Amiga port, buttons, autofire, menu button, CD32 pad, keyboard joystick, mouse speed |
+| Controller | Your saved setups, Amiga port, fire, fire 2, jump, autofire, keyboard joystick, mouse speed |
+| CD32 pad | CD32 pad on or off, which button of your controller is which, menu button |
 | Bluetooth | Search for, pair and show controllers |
 | WLAN | On or off, network, status, file page address, network share |
 | Sound | Output, volume, CD music, floppy drive sounds, stereo, pseudo stereo, audio filter, channels |

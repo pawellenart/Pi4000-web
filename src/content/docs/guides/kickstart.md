@@ -28,6 +28,11 @@ For an A4000, take **Kickstart 3.1** (version 40) and name it `kick31.rom`.
   other ROMs.
 - **Byte-swapped dumps** are recognised and corrected.
 
+:::caution[Kickstart 3.1 is not always the same]
+There is one for each kind of Amiga. With the one for the A500, A600 and A2000 (40.63), AmigaVision stayed grey for a user. With the one for the
+A1200 (40.68) it started ([issue 52](https://github.com/simplemusic-repo/Pi4000/issues/52)).
+:::
+
 If a ROM has no readable version, its name decides:
 
 | Name | Version |

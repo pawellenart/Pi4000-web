@@ -82,6 +82,11 @@ const labelWidth = (rows: { label: string }[]) => Math.max(...rows.map((r) => r.
 		more.hidden = !item.dataset.href;
 		if (item.dataset.href) { a.href = item.dataset.href; a.textContent = item.dataset.link!; }
 		$('.foot').textContent = row < 0 ? 'Up/Down choose  Enter/Right open  Esc close' : '<> value  Up/Down line  Enter  Esc back';
+		if (row >= 0) { // a long page scrolls inside its box, without moving the site
+			const p = panels[at], box = p.getBoundingClientRect(), r = item.getBoundingClientRect();
+			if (r.top < box.top) p.scrollTop -= box.top - r.top;
+			else if (r.bottom > box.bottom) p.scrollTop += r.bottom - box.bottom;
+		}
 		if (focus) item.focus({ preventScroll: true });
 	}
 	function change(step: number) {
@@ -163,7 +168,7 @@ const labelWidth = (rows: { label: string }[]) => Math.max(...rows.map((r) => r.
 	.left .gap { display: none; }
 	.left .act { color: var(--dim); }
 	.right { padding-top: 0.5em; border-top: 1px solid var(--dim); }
-	.rows { min-height: 21em; }
+	.rows { height: 21em; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
 	.rows button { display: flex; width: 100%; color: var(--dim); }
 	.rows button > span:first-child { flex: 0 0 calc(var(--label) * 0.5em); }
 	.value { color: #fff; }
@@ -182,7 +187,7 @@ const labelWidth = (rows: { label: string }[]) => Math.max(...rows.map((r) => r.
 	.note { max-width: 30rem; margin-top: 1rem; color: var(--soft); font-size: var(--sl-text-sm); line-height: 1.5; }
 	@media (max-width: 40rem) {
 		.osd button { line-height: 2; }
-		.rows { min-height: 28em; }
+		.rows { height: 30em; }
 		.foot { display: none; }
 	}
 	@media (max-width: 25rem) { .osd { font-size: 14px; } }

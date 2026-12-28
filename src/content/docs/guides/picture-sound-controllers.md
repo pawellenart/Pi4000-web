@@ -16,6 +16,26 @@ Set **F11 → Display → HDMI output** to **720p** or **1080p**, then **Save**.
 - Some PC monitors accept 50 Hz but show it at 60 Hz. Only another monitor or a TV helps then.
 - On the Pi 500 this setting has no effect, because its firmware chooses the resolution.
 
+### The small hitch every 12 seconds
+
+A PAL Amiga makes 49.92 pictures a second, but HDMI shows 50. So about every 12 seconds, one picture is shown twice and scrolling hitches for
+a moment. Since v1.75 you can remove this with **F11 → Display → Smooth scrolling**. Choose **Save** to keep it.
+
+| Setting | What happens |
+| --- | --- |
+| **Off** | The hitch stays. This is how a new card is set |
+| **On** | The Amiga follows your display and runs a tiny bit faster: 0.16% with PAL, 0.3% with NTSC. The best choice for most |
+| **HDMI lockstep** | Since v1.81, not on the Pi 500. The Amiga keeps its exact speed, and the display follows it. Some monitors go black for a moment now and then. If yours does, choose **On** |
+
+It needs PAL at 50 Hz or NTSC at 60 Hz, and may take up to a minute to settle.
+
+:::note[Tested on a Pi 3B+ and a Pi 400]
+**On** worked on both ([issue 51](https://github.com/simplemusic-repo/Pi4000/issues/51)). **HDMI lockstep** has not been tested on a real Pi yet.
+:::
+
+**No picture with HDMI lockstep?** Put the card into your PC, open `amiga/dat/bm-amiga.ini` on the drive **PI4000**, and set
+`smoothscroll=off`.
+
 ## PAL and NTSC
 
 **F11 → System → Video standard** switches between PAL (50 Hz) and NTSC (60 Hz). With 720p and 1080p this takes effect at
@@ -65,40 +85,108 @@ with **Stereo** at **Amiga (100%)**. It is off on a new card, and has not been t
 
 ## Controllers
 
-- **Bluetooth:** **F11 → Bluetooth → Search controllers**. Paired ones connect by themselves at the next start. Not
-  available on the Pi 500 yet.
-- **USB:** plug it in. This works on the Pi 3, and since v1.61 with [some controllers](#usb-controllers) on the Pi 4 and 400. Not
-  available on the Pi 500 yet.
-- **No controller?** Switch on **F11 → Controller → Keyboard joystick** and use the arrow keys with left Ctrl.
-- **Use the menu with a controller** (since v1.50): choose **F11 → Controller → Menu button**, press Enter and then the
-  button you want. The stick moves, fire chooses and button 2 goes back. Not tested on a real Pi yet.
+- **Bluetooth:** [pair it](#bluetooth-controllers) once. Not available on the Pi 500 yet.
+- **USB:** plug it in. On the Pi 4 and 400, [many types](#usb-controllers) should work. Not available on the Pi 500 yet.
+- **No controller?** Switch on **F11 → Controller → Keyboard joystick** and use the arrow keys
+  with Ctrl. With **Arrows+Ctrl+Alt** (since v1.79), Alt is the second fire button, for games that jump with it.
+- **Use the menu with a controller** (since v1.50): choose **F11 → CD32 pad → Menu button**, press Enter and then the
+  button you want. Before v1.76 it was in **F11 → Controller**. The stick moves, fire chooses and button 2 goes back. Not tested on a real Pi yet.
+
+### Bluetooth controllers
+
+This works on the Pi 3, Zero 2 W, 4 and 400.
+
+1. Put the controller into pairing mode:
+   - **Xbox:** hold the small button at the top until the Xbox button blinks fast.
+   - **PlayStation 4:** hold Share and PS.
+   - **Switch Pro:** hold the small button at the top.
+2. Press **F11 → Bluetooth → Search controllers** and wait about 15 seconds.
+3. Choose your controller and press **Enter**. From now on it connects by itself when you switch it on.
+
+| Controller | State |
+| --- | --- |
+| PlayStation 4 | Works. Use v1.90 or newer if you play for long, see below |
+| Switch Pro | Works |
+| 8BitDo SN30 Pro | Works in all its modes since v1.80, confirmed on a Pi 400. You may have to pair it once for each mode |
+| Xbox Series X and S, newer Xbox One, others with Bluetooth LE | Since v1.87. One user's Xbox controller works on a Pi 4. Others are not tested yet |
+| Older Xbox One with Bluetooth, and many others | Should work since v1.80. Not tested yet |
+| The first Xbox One, before 2016 | Has no Bluetooth. Use a cable |
+
+- **The Xbox button keeps blinking, or no button works?** This happens if you paired the controller with v1.85 or v1.86. Update, choose
+  **F11 → Bluetooth → Paired** to forget all controllers, and pair it again.
+- **PlayStation 4, before v1.90:** after about 17 minutes, a damaged signal could press a button that nobody pressed. The fix ran for 44
+  minutes in a test version on a Pi 500. It is not tested on other models yet.
+- **Forgotten controllers** stay away since v1.83, until you search for them again.
 
 ### USB controllers
 
-The Pi 4 and 400 know these three kinds since v1.61. You can plug them in at any time.
+The Pi 4 and 400 know many types since v1.72. You can plug them in at any time.
 
-| Controller | Good to know |
+| Controller | State |
 | --- | --- |
-| Wireless Xbox 360 controller | Needs Microsoft's own USB receiver. Only the first controller paired with it is used |
-| Wired Xbox 360 type | Also adapters that act like one |
-| Simple USB joysticks and gamepads | Many should work, but not all |
+| Wireless Xbox 360 controller | Works with Microsoft's own USB receiver, confirmed on a Pi 400. Only the first controller paired with it is used |
+| Logitech F310 | Works on a Pi 4 with the switch on its back at **D**. **X** is not tested yet |
+| Simple USB joysticks, gamepads and adapters, also with two sockets | An Arduino adapter worked on a Pi 400. Most others are not tested yet |
+| Wired Xbox 360 controllers and similar ones, such as 8BitDo, GameSir and Logitech | An Arduino adapter that acts like one worked on a Pi 400. Real ones are not tested yet |
+| Xbox One and Series, the first Xbox, PlayStation 3, 4 and 5, Switch Pro, all with a cable | Not tested yet |
 
-:::note[Tested on a Pi 400]
-Three devices worked, one at a time: a wireless Xbox 360 controller with Microsoft's receiver, and two Arduino joystick adapters, one
-of each other kind. A real wired Xbox 360 controller, two controllers at once, a hub and a Pi 4 are not tested yet.
-:::
+On a Pi 3, simple USB controllers work. Xbox controllers with a cable give only directions and fire there.
 
 - **The first controller** is in port 2, which most games use. Change the port and the buttons in **F11 → Controller**.
 - **Use either a USB or a Bluetooth controller**, not both at once: they go to the same port.
-- **Nothing happens?** Send [a log](/help/troubleshooting/#make-a-log), so that the project can see what kind it is.
+- **Nothing happens?** If the controller has several modes, try the others. If **F11 → Controller** then still says **not supported**, please
+  [report](/help/troubleshooting/#report-a-problem) the number shown there, with a log. Reports about controllers that work help too.
+
+### Set up the buttons of your controller
+
+Every controller numbers its buttons in its own way. Since v1.70 you can tell Pi4000 which one is which. Then all of them reach the Amiga, not
+only fire and fire 2.
+
+1. Press **F11 → CD32 pad**. Leave the row **CD32 pad** at **Off**.
+2. Press any button on the controller.
+3. Choose **Assign all**, press **Enter**, and press each button that the menu asks for. If your controller does not have it, press **Enter** on the
+   keyboard.
+4. Choose **Save**.
+
+What the buttons do for the Amiga:
+
+| Button | The Amiga gets |
+| --- | --- |
+| Square, Triangle, L1, R1, Start | The other five buttons of a CD32 pad, for programs that know one |
+| L2, R2, Select, Home | The keys (, ), / and * of the number pad |
+
+You choose fire, fire 2, jump and autofire in **F11 → Controller**. **Remove setup** goes back. Pi4000 keeps up to four types of controllers. This has
+not been tested on a real Pi yet.
+
+### A setup for each kind of game
+
+Since v1.76 you can save your settings under a name, for example one with autofire for shooters and one without for racing games.
+
+1. Set the buttons in **F11 → Controller**.
+2. Choose **Save setup as**, type a name and press **Enter**. There is room for eight.
+3. Change between them with Left and Right in the row **My setup**.
+
+To change a setup, save it again under the same name. **Delete my setup** removes the one shown in **My setup**.
+
+Choose **Save** if the next start should use the same one. **Set to default** goes back to the buttons of a new card. This has not been tested on a
+real Pi yet.
 
 ### CD32 pad
 
 Since v1.68, your controller can be the seven button pad of the CD32. Games that know this pad then get all its buttons. Other games see
 a normal joystick with two buttons.
 
-Set **F11 → Controller → CD32 pad** to **On**, then **Save**. Red is **Fire** and blue is **Fire 2**. The other five buttons get rows of
-their own below it. If a row says **in use**, that button already does something else.
+Set **F11 → CD32 pad → CD32 pad** to **On**, then **Save**. Before v1.72 it was in **F11 → Controller**. The buttons then lie as on the real pad, and
+your own settings for them rest until you switch it off:
+
+| Your controller | CD32 pad |
+| --- | --- |
+| Cross or A | Red (fire) |
+| Circle or B | Blue |
+| Square or X | Green |
+| Triangle or Y | Yellow |
+| L1, R1 | The two shoulder buttons |
+| Start | Play/Pause |
 
 It works with USB and Bluetooth controllers, so not on a Pi 500 yet. It has not been tested on a real Pi or with a CD32 game yet. Such games
 also need [extra software on the Amiga](/guides/cd-rom/#cd32-games).
@@ -139,3 +227,10 @@ For high resolutions on the Workbench, up to 1920x1080:
 
 This needs a real Kickstart 3.x, not AROS. Remove CyberGraphX first, because Picasso96 does not start next to it. The
 Pi 500 has no 8-bit modes yet.
+
+### 3D programs
+
+Programs that use `ogles3.library` or PiStorm3D can draw with the 3D unit of the Pi 4 and 400. Since v1.73 this also works on the full screen:
+choose a mode with **32bit BGRA** for the Workbench. It was tested on a Pi 400. The two libraries are not part of Pi4000, so get them from their authors.
+
+**Are red and blue swapped in a program?** Try a **32bit BGRA** mode too. It helped with the browser Amelinium on a Pi 4.

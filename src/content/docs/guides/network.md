@@ -32,6 +32,9 @@ networks do not appear in the list. The Pi 3B only sees 2.4 GHz networks.
 For the network share, use any user name and the password `amiga`. If the name does not work, use the address shown in the
 menu. A hard disk image, floppy or CD that the Amiga is using is locked.
 
+To change the password, put the card into your PC, open `amiga/dat/wlan.txt` on the drive **PI4000** and change the line `smb_password=`. The
+file is there once you have set up WLAN.
+
 :::caution
 Use this only in your own home network. The transfer is not encrypted, and the WLAN password is stored as plain text on the
 SD card.
@@ -76,8 +79,9 @@ In this mode the Amiga cannot reach the Pi's own file page and share. If your ro
 The Amiga is ready after a few seconds, but WLAN needs 5 to 15 seconds to connect. A network drive in `S:User-Startup` then
 comes too early.
 
-The Shell command `WaitNet` (since v1.54) waits until WLAN is connected, for 30 seconds at most. It was tested on a Pi 4. The
-lines below wait 5 seconds longer, because the network drive could not be mounted right away.
+The Shell command `WaitNet` (since v1.54) waits until WLAN is connected, for 30 seconds at most. Since v1.84 it also waits until the
+Amiga has [its own address](#let-other-devices-reach-the-amiga), if you use one. A user confirmed on a Pi 4 that the drive is then there
+after the first start.
 
 1. Press **F11 → Drives**, set a free drive such as DH1 to `[tools]`, then **Save**.
 2. In a Shell, type `copy tools:waitnet/WaitNet C:`
@@ -86,13 +90,12 @@ lines below wait 5 seconds longer, because the network drive could not be mounte
 ```
 WaitNet
 If NOT WARN
-  Wait 5
   ; mount your network drive here
 EndIf
 ```
 
-`WaitNet 60` waits for up to 60 seconds. If the folder `waitnet` is missing, see [Updating](/guides/updating/). With an older
-version, put `Wait 15` before the mount command instead.
+`WaitNet 60` waits for up to 60 seconds. If the drive is still missing, put `Wait 5` before the mount command. If the folder `waitnet` is
+missing, see [Updating](/guides/updating/).
 
 ## If it does not work
 
@@ -109,6 +112,10 @@ on a Pi 500, but not on other models yet.
 If you pulled the power instead, wait a minute or two. Pi4000 keeps trying the saved network by itself.
 
 A password you have just typed in is not tried again when it looks wrong. Check it and enter it once more.
+
+**The share disappears during a long copy?** On a user's Pi 3, the WLAN stopped when a lot was copied from the share.
+[Update](/guides/updating/) to v1.89 or newer, which has a likely fix. It is not tested on a real Pi yet
+([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
 
 **Slow copies from the Amiga to a network drive?** First copy the same files from a PC to that drive. If this is slow too, the drive is
 the reason, as it can be with storage plugged into a router. If not, [make a log](/help/troubleshooting/#make-a-log) during the copy. Since v1.64

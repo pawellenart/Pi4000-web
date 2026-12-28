@@ -11,6 +11,8 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 - The CPU is always a 68040. **CPU speed** slows it down roughly to that of older models, but it is not cycle exact.
 - WHDLoad games and RTG programs differ from title to title.
 - In Lionheart, bands of the picture can still flash. v1.58 made this better, but did not cure it.
+- The demo Absolute Inebriation needs **CPU speed** set to `68000`, and may still stop in a later part
+  ([issue 58](https://github.com/simplemusic-repo/Pi4000/issues/58)).
 - Some programs that work a lot in Chip RAM are slow, as on a real A4000. In the one report so far, **Chip RAM speed** set to
   Fast did not help ([issue 24](https://github.com/simplemusic-repo/Pi4000/issues/24)).
 - Kickstart 1.3 has hardly been tested.
@@ -19,7 +21,7 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 ## Disks
 
-- Copying files into a hard disk image can be slow. On a Pi 4, a user measured about 1.3 MB/s
+- Copying many small files into a hard disk image can be slow. On a user's Pi 4, copies ran at 1.3 to 3.9 MB/s
   ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
 - Hard disk files of 1 GiB or more that were formatted with v1.48 or older are only partly used by Kickstart 3.1. For the
   full size, make a new disk and copy the files over.
@@ -35,6 +37,7 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 - On a Pi 3A+, 3B or 3B+, HDMI is silent until you set **F11 → Sound → Sound output** to **HDMI**.
 - Some PC monitors show a 50 Hz signal at 60 Hz, so scrolling stutters. Another monitor or a TV helps.
+- With **Smooth scrolling** set to **HDMI lockstep**, some monitors go black for a moment now and then. Choose **On** instead.
 - USB sound cards must be USB Audio Class 1.
 - If sound or picture stall now and then, add `aga.nosleep` to `cmdline.txt` on the drive **PI4000-BOOT**. This switches
   power saving off.
@@ -45,14 +48,23 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 - The network share does not encrypt the transfer. Use it only at home.
 - With **Own address**, other devices may still not reach the Amiga. It worked in a test on a Pi 500, but not for a user
   ([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
-- Copies from the Amiga to a network drive can be slow. A user got about 1 MB/s on a Pi 4. The reason was most likely the storage on
-  their router ([issue 39](https://github.com/simplemusic-repo/Pi4000/issues/39)).
+- Copies from the Amiga to a network drive can be slow. On a Pi 4, a user got about 0.5 MB/s to a Mac, and up to 2 MB/s to a fast USB stick on
+  their router ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
+- On a user's Pi 3, the WLAN stopped during long copies from the network share. v1.89 has a likely fix, but it is not tested on a real Pi yet
+  ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
 - If an upload breaks off, it leaves an incomplete file.
 
 ## Controllers
 
-- On the Pi 4 and 400, only [some USB controllers](/guides/picture-sound-controllers/#usb-controllers) work, and the Pi 500 cannot use any yet.
+- On the Pi 4 and 400, many [USB controllers](/guides/picture-sound-controllers/#usb-controllers) should work, but only a few have been tested.
+  The Pi 500 cannot use any yet.
+- On a Pi 3, Xbox controllers with a cable give only directions and fire.
 - A USB and a Bluetooth controller go to the same port, so use one at a time.
+
+## Start
+
+A HAT or a PoE fan that you add later is not found until you switch
+[Quick start](/guides/getting-started/#later-starts-are-quicker) off for one start.
 
 ## Clock
 
@@ -69,6 +81,14 @@ If you see one of these, [update](/guides/updating/).
 
 | Problem | Fixed in |
 | --- | --- |
+| A PlayStation 4 controller could press a button that nobody pressed, after about 17 minutes over Bluetooth. The fix is tested on a Pi 500 only, with a test version | v1.90 |
+| "Please replace volume" while software is installed to a folder drive. The fix is not tested on a real Pi yet ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)) | v1.88 |
+| An Xbox controller is connected over Bluetooth, but its light blinks and no button works. [Pair it again](/guides/picture-sound-controllers/#bluetooth-controllers) after the update ([issue 60](https://github.com/simplemusic-repo/Pi4000/issues/60)) | v1.87 |
+| A network drive is missing after the first start, although `WaitNet` is used ([issue 59](https://github.com/simplemusic-repo/Pi4000/issues/59)) | v1.84 |
+| Wrong colours in Toki while the screen moves. The fix is not tested on a real Pi yet ([issue 57](https://github.com/simplemusic-repo/Pi4000/issues/57)) | v1.82 |
+| The demo Rampage hangs in its second scene. The fix is not tested on a real Pi yet ([issue 58](https://github.com/simplemusic-repo/Pi4000/issues/58)) | v1.81 |
+| A USB mouse stops after a few seconds on a Pi 4, 400 or 500 ([issue 53](https://github.com/simplemusic-repo/Pi4000/issues/53)) | v1.78 |
+| Files on the card are damaged after they were replaced or emptied over the network share while in use. [Check the card](/whats-new/#v169) once | v1.69 |
 | Display settings and volume are lost at every start, if the Amiga starts straight into a graphics card (RTG) screen. Set and save them once more after the update ([issue 44](https://github.com/simplemusic-repo/Pi4000/issues/44)) | v1.64 |
 | No USB device works on a Compute Module 4 ([issue 45](https://github.com/simplemusic-repo/Pi4000/issues/45)) | v1.64 |
 | The CD drive reads no image. This began with v1.57. The fix is not tested on a real Pi yet ([issue 43](https://github.com/simplemusic-repo/Pi4000/issues/43)) | v1.63 |

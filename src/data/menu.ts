@@ -1,4 +1,4 @@
-// The F11 menu of Pi4000 v1.68, for the working copy of it on the start page.
+// The F11 menu of Pi4000 v1.90, for the working copy of it on the start page.
 // Areas, rows, choices and their order come from machine/arm/aga_hvs.c and bm_cfg.c.
 // A row without `choices` only shows something, or does something on Enter.
 
@@ -17,7 +17,7 @@ export interface Area {
 	rows: Row[];
 }
 
-export const menuVersion = 'v1.68';
+export const menuVersion = 'v1.90';
 
 export const areas: Area[] = [
 	{
@@ -81,6 +81,13 @@ export const areas: Area[] = [
 				href: '/reference/keys-and-menus/',
 				link: 'All keys',
 			},
+			{
+				label: 'Quick start',
+				choices: ['On', 'Off (next start)'],
+				text: 'Since v1.77. Pi4000 remembers your Pi, and from the second start on the Amiga is there sooner. Switch it off for one start after you put a HAT or a PoE fan on the Pi. Not in the menu on the Pi 500.',
+				href: '/guides/getting-started/#later-starts-are-quicker',
+				link: 'Later starts are quicker',
+			},
 			{ label: 'Amiga reset', text: 'Resets the Amiga after you press Enter twice. The Pi keeps running.' },
 		],
 	},
@@ -115,6 +122,13 @@ export const areas: Area[] = [
 				text: 'If games stutter while scrolling, choose 720p or 1080p and then Save. The Pi restarts and sends 50 Hz. It has no effect on the Pi 500.',
 				href: '/guides/picture-sound-controllers/#smooth-scrolling',
 				link: 'Smooth scrolling',
+			},
+			{
+				label: 'Smooth scrolling',
+				choices: ['Off', 'On (+0.16%)', 'HDMI lockstep'],
+				text: 'Since v1.75. On takes away the small hitch about every 12 seconds: the Amiga runs a tiny bit faster and follows your display. With HDMI lockstep the display follows the Amiga instead, but some monitors go black for a moment. HDMI lockstep is not tested on a real Pi yet, and the Pi 500 does not have it.',
+				href: '/guides/picture-sound-controllers/#the-small-hitch-every-12-seconds',
+				link: 'The small hitch every 12 seconds',
 			},
 			{ label: 'Monitor', choices: ['Off', 'On'], text: 'Shows the Pi’s temperature and the pictures per second in the top right corner. Yellow means too hot. Red means that the Pi slows down or gets too little power. Since v1.59, Save keeps it.', href: '/help/troubleshooting/#the-pi-gets-too-hot', link: 'The Pi gets too hot' },
 		],
@@ -153,25 +167,67 @@ export const areas: Area[] = [
 		name: 'Controller',
 		text: 'Joysticks, gamepads and the mouse.',
 		rows: [
-			{ label: 'Controller', shows: 'none connected', text: 'Shows how many controllers are connected.', href: '/guides/picture-sound-controllers/#controllers', link: 'Controllers' },
+			{ label: 'Set to default', shows: 'Enter', text: 'Since v1.76. Puts the buttons, autofire, the port and the CD32 pad back to how they were on a new card.' },
+			{
+				label: 'My setup',
+				choices: ['Shooter', 'Racing'],
+				text: 'Since v1.76. Changes between the setups you have saved, for example one with autofire and one without. The names here are examples.',
+				href: '/guides/picture-sound-controllers/#a-setup-for-each-kind-of-game',
+				link: 'A setup for each kind of game',
+			},
+			{ label: 'Save setup as', shows: 'Enter', text: 'Keeps the settings of this page under a name that you type. There is room for eight.' },
+			{ label: 'Delete my setup', shows: 'Enter', text: 'Deletes the setup shown in My setup, after asking.' },
+			{ label: 'Controller', shows: 'none connected', text: 'Shows how many controllers are connected. Since v1.72 it also names a USB controller that Pi4000 cannot use.', href: '/guides/picture-sound-controllers/#controllers', link: 'Controllers' },
 			{ label: 'Amiga port', choices: ['Port 2', 'Port 1'], text: 'Which of the Amiga’s two sockets the controller is in. Most games want port 2.' },
 			{ label: 'Fire', choices: ['Button 1', 'Button 2', 'Button 3', 'Button 4'], text: 'Which button is fire. Press Enter, then the button you want.' },
 			{ label: 'Fire 2', choices: ['Button 2', 'Button 3', 'Button 4', 'Button 1'], text: 'The button for the second fire button.' },
 			{ label: 'Jump', choices: ['none', 'Button 1', 'Button 2', 'Button 3'], text: 'A button that acts like pushing the stick up.' },
 			{ label: 'Autofire', choices: ['none', 'Button 1', 'Button 2', 'Button 3'], text: 'A button that fires again and again while you hold it.' },
-			{ label: 'Menu button', choices: ['none', 'Button 9', 'Button 10'], text: 'Since v1.50. A button that opens this menu, so that you can use it without a keyboard. Not tested on a real Pi yet.' },
 			{ label: 'Autofire rate', choices: ['medium', 'fast', 'slow'], text: 'How fast autofire is.' },
-			{
-				label: 'CD32 pad',
-				choices: ['Off', 'On'],
-				text: 'Since v1.68. Makes your controller the seven button pad of the CD32, for games that know it. On adds a row here for each of the other five buttons. Not tested on a real Pi yet.',
-				href: '/guides/picture-sound-controllers/#cd32-pad',
-				link: 'CD32 pad',
-			},
-			{ label: 'Keyboard joystick', choices: ['Arrows+Ctrl', 'Keypad+0', 'WASD+Alt', 'Off'], text: 'Plays joystick games with the keyboard.' },
+			{ label: 'Keyboard joystick', choices: ['Arrows+Ctrl', 'Arrows+Ctrl+Alt', 'Keypad+0', 'WASD+Alt', 'Off'], text: 'Plays joystick games with the keyboard. With Arrows+Ctrl+Alt (since v1.79), Alt is the second fire button, for games that jump with it.' },
 			{ label: 'Keyboard autofire', choices: ['Off', 'On'], text: 'Autofire for the keyboard joystick.' },
 			{ label: 'Mouse speed', choices: ['100%', '125%', '150%', '200%', '250%', '50%', '75%'], text: 'How far the pointer moves.' },
 			{ label: 'Buttons held', shows: '-', text: 'Shows the numbers of the buttons you are holding, to find out which is which.' },
+		],
+	},
+	{
+		name: 'CD32 pad',
+		text: 'Which button of your controller is which. Since v1.72.',
+		rows: [
+			{
+				label: 'CD32 pad',
+				choices: ['Off', 'On'],
+				text: 'On makes your controller the seven button pad of the CD32, for games that know it. The rows below then rest, except for the menu button. Not tested on a real Pi yet.',
+				href: '/guides/picture-sound-controllers/#cd32-pad',
+				link: 'CD32 pad',
+			},
+			{ label: 'Device', shows: 'USB 045E:028E', text: 'The controller you are setting up. Press a button on it first. The number here is an example.' },
+			{
+				label: 'Assign all',
+				shows: 'Enter = start',
+				text: 'Asks for one button after the other. Press it on the controller, or Enter if there is no such button. Afterwards every button reaches the Amiga. Not tested on a real Pi yet.',
+				href: '/guides/picture-sound-controllers/#set-up-the-buttons-of-your-controller',
+				link: 'Set up the buttons',
+			},
+			{ label: 'Up', shows: 'Direction up', text: 'The direction up. Press Enter to set this row alone.' },
+			{ label: 'Down', shows: 'Direction down', text: 'The direction down.' },
+			{ label: 'Left', shows: 'Direction left', text: 'The direction left.' },
+			{ label: 'Right', shows: 'Direction right', text: 'The direction right.' },
+			{ label: 'Cross / A', shows: 'Button 1', text: 'The lower of the four buttons. It is Fire at first, and red on a CD32 pad.' },
+			{ label: 'Circle / B', shows: 'Button 2', text: 'The right one of the four buttons. It is Fire 2 at first, and blue on a CD32 pad.' },
+			{ label: 'Square / X', shows: 'Button 3', text: 'The left one of the four buttons. It is green on a CD32 pad.' },
+			{ label: 'Triangle / Y', shows: 'Button 4', text: 'The upper one of the four buttons. It is yellow on a CD32 pad.' },
+			{ label: 'L1', shows: 'Button 5', text: 'The left shoulder button.' },
+			{ label: 'R1', shows: 'Button 6', text: 'The right shoulder button.' },
+			{ label: 'L2', shows: 'Button 12', text: 'The left trigger. The Amiga gets it as the key ( of the number pad.' },
+			{ label: 'R2', shows: 'Button 13', text: 'The right trigger. The Amiga gets it as the key ) of the number pad.' },
+			{ label: 'L3 (stick)', shows: 'Button 9', text: 'Pressing the left stick.' },
+			{ label: 'R3 (stick)', shows: 'Button 10', text: 'Pressing the right stick.' },
+			{ label: 'Select', shows: 'Button 7', text: 'The Amiga gets it as the key / of the number pad.' },
+			{ label: 'Start', shows: 'Button 8', text: 'It is Play/Pause on a CD32 pad.' },
+			{ label: 'Home / PS', shows: 'Button 11', text: 'The Amiga gets it as the key * of the number pad.' },
+			{ label: 'Remove setup', shows: 'Enter', text: 'Forgets what you have set for this controller.' },
+			{ label: 'Menu button', choices: ['none', 'Button 9', 'Button 10'], text: 'Since v1.50, and here since v1.76. A button that opens this menu, so that you can use it without a keyboard. Press Enter, then the button you want. Not tested on a real Pi yet.' },
 		],
 	},
 	{
@@ -179,8 +235,8 @@ export const areas: Area[] = [
 		text: 'Wireless controllers. Not available on the Pi 500 yet.',
 		rows: [
 			{ label: 'Bluetooth', shows: 'ready', text: 'Shows whether a controller is connected.' },
-			{ label: 'Search controllers', choices: ['Enter'], text: 'Lists the controllers nearby. Choose one to pair it. Next time it connects by itself.', href: '/guides/picture-sound-controllers/#controllers', link: 'Controllers' },
-			{ label: 'Paired', choices: ['1'], text: 'How many controllers Pi4000 knows. Enter makes it forget them all, after asking.' },
+			{ label: 'Search controllers', choices: ['Enter'], text: 'Put the controller into pairing mode first. After about 15 seconds the controllers nearby are listed. Choose one to pair it. Next time it connects by itself.', href: '/guides/picture-sound-controllers/#bluetooth-controllers', link: 'Bluetooth controllers' },
+			{ label: 'Paired', choices: ['1'], text: 'How many controllers Pi4000 knows. Enter makes it forget them all, after asking. Since v1.83 they then stay away until you search for them again.' },
 		],
 	},
 	{

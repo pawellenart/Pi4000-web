@@ -1,11 +1,11 @@
 ---
 // Pi4000 next to the usual way: an emulator on top of Raspberry Pi OS.
 // The processor row comes from start.c and bm_*.c (core 0: 68040, 1: USB, 2: drives and network, 3: chipset).
-// Sizes of the compressed downloads, looked up in December 2026: Pi4000 v1.68 has 6.9 MB, and the Raspberry Pi Imager's list
+// Sizes of the compressed downloads, looked up in December 2026: Pi4000 v1.90 has 6.8 MB, and the Raspberry Pi Imager's list
 // gives 1187 MB for Raspberry Pi OS (64-bit) and 556 MB for the Lite version. Look again when the image grows.
 const AXIS = 1200; // MB, the end of the axis
 const sizes = [
-	{ name: 'Pi4000', size: '7 MB', what: 'The Amiga, ready to start', mb: 6.9, kind: 'ours' },
+	{ name: 'Pi4000', size: '7 MB', what: 'The Amiga, ready to start', mb: 6.8, kind: 'ours' },
 	{ name: 'Raspberry Pi OS', size: '1.2 GB', what: 'Linux with its desktop, still without an emulator', mb: 1187, kind: '' },
 ];
 const ticks = [0, 200, 400, 600, 800, 1000, 1200].map((mb) => ({ mb, label: mb === 0 ? '0' : mb < 1000 ? `${mb} MB` : `${mb / 1000} GB` }));

@@ -18,8 +18,12 @@ This keeps your files and settings.
 5. Put the card back and start the Pi. The F11 menu shows the new version.
 
 :::note
-Check the release notes first. They say from which version the update file works. So far this has only been the version
-just before. If yours is older, write the full image.
+The update file works from v1.70 on. If yours is older, write the full image. Later versions may need a newer one, so look at the release notes
+first.
+:::
+
+:::caution
+Do not stay on a version before v1.69. It can [damage files on the card](/whats-new/#v169).
 :::
 
 ## With the full image

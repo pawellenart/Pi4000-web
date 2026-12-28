@@ -37,7 +37,7 @@ It is a community site. Pi4000 itself is developed on [GitHub](https://github.co
 
 ### Which one is best?
 
-- **Pi 4 and 400** can do the most: Bluetooth, some USB controllers, USB sticks and joysticks on the pins.
+- **Pi 4 and 400** can do the most: Bluetooth, many USB controllers, USB sticks and joysticks on the pins.
 - **Pi 500** has the fastest processor, but cannot use controllers or CRT effects yet.
 - **Pi 3A+, 3B, 3B+ and Zero 2 W** are slower and cannot use USB sticks. The Pi 3 models are the only ones with sound on the headphone jack.
 
@@ -66,6 +66,11 @@ Many do, but not all. Some old games run too fast, because Pi4000 is not cycle e
 
 Pi4000 does not emulate a CD32. There may be a way with [extra software on the Amiga](/guides/cd-rom/#cd32-games), but nobody has tested
 it yet.
+
+### Which controllers can I use?
+
+Many with Bluetooth or USB, among them those for Xbox, PlayStation and Switch, but not on a Pi 500 yet. See
+[which ones have been tested](/guides/picture-sound-controllers/#controllers). You can also play with the keyboard.
 
 ### Can I use a network cable?
 

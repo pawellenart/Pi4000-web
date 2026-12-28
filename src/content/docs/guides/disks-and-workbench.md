@@ -29,6 +29,8 @@ Pi4000 takes up to four hard disks, DH0 to DH3. **DH0 starts the system.** Each 
 
 ![The Drives page, with an image as DH0, the tools folder as DH1 and a USB stick to mount](../../../assets/menu-drives.png)
 
+An image may also be one folder deeper, such as `amiga/hdf/ClassicWB/System.hdf`. In `amiga/hdd`, every folder is a disk of its own.
+
 **Switch off with F11 → Power off.** Since v1.62, the Pi 4, 400 and 500 collect small writes to an image for a moment, to copy
 faster. If you pull the power while the Amiga is writing, up to 64 KB can be lost.
 
@@ -40,6 +42,12 @@ faster. If you pull the power while the Amiga is writing, up to 64 KB can be los
 
 A system made for another Amiga may need another Kickstart. AmigaOS 3.2 needs its own 3.2 ROM, and Workbench 3.1 goes with
 Kickstart 3.1.
+
+### Make an empty one
+
+Press **F11 → Drives → New hard disk**. Left and Right set the size, from 50 MB to 2 GB, or **Folder** for an empty folder drive.
+Press **Enter**. The new disk is called `Neu1.hdf`, and the new folder `Neu1`. Choose it for one of the drives, then **Save**. An image
+must then be formatted on the Workbench, as [below](#install-workbench-31).
 
 ## USB sticks
 

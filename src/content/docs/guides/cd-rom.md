@@ -7,7 +7,7 @@ Pi4000 has a CD-ROM drive, **CD0**. The discs are image files on the SD card, an
 
 ## Insert a disc
 
-1. Copy the image into `amiga/iso`.
+1. Copy the image into `amiga/iso`, or into a folder in there.
 2. Press **F11 → Drives → CD0**, then Enter, and choose the image. **Empty** takes the disc out.
 
 | File | What it is |

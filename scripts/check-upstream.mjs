@@ -20,15 +20,17 @@ const RULES = [
 	[/^docs\/NETWORK\.md$|\/bm_(wlan|net|netsvc|anet)\.|^tools\/waitnet\//, [`${DOCS}guides/network.md`]],
 	[/^docs\/CDROM\.md$|\/bm_cd(da)?\./, [`${DOCS}guides/cd-rom.md`]],
 	[/^docs\/LEDS\.md$|\/bm_led\./, [`${DOCS}guides/leds.md`]],
-	[/^docs\/GPIO_ATARI\.md$|\/bm_(bt|gpio_joy|port1|usb|usb_pad|xhci)\.|\/frf_cd32pad\./, [`${DOCS}guides/picture-sound-controllers.md`, 'src/data/models.ts']],
-	[/^docs\/USB-STICK\.md$|\/bm_(fat|fat_usb|hd|msc|sd|sd_cache)\.|\/(bm_chip|frf_cpu)_speed\.|^tools\/(bmhd|cpuspeed)\//, [`${DOCS}guides/disks-and-workbench.md`]],
-	[/^machine\/arm\/(aga_(glue|hvs|hdmi|audio|mix|pwm|fx|rgbout|v3d|crop|sync|sharp)|bm_floppysnd)/, [`${DOCS}guides/picture-sound-controllers.md`]],
+	[/^docs\/GPIO_ATARI\.md$|\/bm_(bt|btle|btpad|lecrypt|gpio_joy|padmap|padprof|pad_proto|port1|usb|usb_pad|xhci)\.|\/frf_cd32pad\./, [`${DOCS}guides/picture-sound-controllers.md`, 'src/data/models.ts']],
+	[/^docs\/USB-STICK\.md$|\/bm_(fat|fat_usb|hd|msc|sd|sd_again|sd_cache|sd_emmc2)\.|\/((bm_chip|frf_cpu)_speed|frf_jit_att)\.|^tools\/(bmhd|cpuspeed)\//, [`${DOCS}guides/disks-and-workbench.md`]],
+	[/^machine\/arm\/(aga_(glue|hvs|hdmi|audio|mix|pwm|fx|rgbout|v3d|crop|sync|sharp)|bm_(floppysnd|follow|lockstep|osd_fit))/, [`${DOCS}guides/picture-sound-controllers.md`]],
 	[/^machine\/arm\/(aga_hvs|bm_cfg)\.c$/, ['src/data/menu.ts', `${DOCS}reference/keys-and-menus.md`]],
+	[/\/bm_quick\./, [`${DOCS}guides/getting-started.md`, `${DOCS}help/troubleshooting.md`, 'src/data/menu.ts']],
 	[/^image\/|\/bm_(cfg|default_cfg)\./, [`${DOCS}reference/card-and-config.md`]],
 ];
 // Changes in these files that no rule covers are listed, so that a new feature is not missed.
 const READER_FACING = /^([^/]+\.md|docs\/|image\/|machine\/arm\/)/;
-const IGNORED = /^docs\/(CHANGELOG|AENDERUNGEN|BUILDING|RELEASE-CHECKLIST)\.md$|\/bm_version\.h$/;
+// bm_native, bm_p256sig: signed modules for programs, with nothing for readers yet (v1.90).
+const IGNORED = /^docs\/(CHANGELOG|AENDERUNGEN|BUILDING|RELEASE-CHECKLIST)\.md$|\/(bm_version|bm_native|bm_p256sig)\.[ch]$/;
 
 const token = process.env.GITHUB_TOKEN;
 

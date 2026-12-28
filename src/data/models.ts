@@ -54,7 +54,7 @@ export const models: Model[] = [
 		name: 'Pi 4, Pi 400',
 		state: 'Supported',
 		text: 'Only one of the two HDMI sockets is used, HDMI0. If there is no picture, try the other one.',
-		works: [yes, ['no', 'No sound there'], yes, yes, readOnly, ['part', 'Some types'], yes, ['part', 'Partly tested'], yes, yes, ['yes', '8, 16 and 32 bit'], yes],
+		works: [yes, ['no', 'No sound there'], yes, yes, readOnly, ['part', 'Many types'], yes, ['part', 'Partly tested'], yes, yes, ['yes', '8, 16 and 32 bit'], yes],
 	},
 	{
 		id: 'pi500',

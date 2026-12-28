@@ -9,6 +9,136 @@ This page is a short version. If there is a newer one, you find it under
 
 To get a new version, see [Updating](/guides/updating/).
 
+## v1.90
+
+- **PlayStation 4 controllers over Bluetooth:** Pi4000 drops damaged signals however long you play. Before, one could slip through about every
+  17 minutes and press a button that nobody pressed. A test version ran for 44 minutes on a Pi 500, but the release has no Bluetooth
+  there yet. Not tested on a Pi 3, Zero 2 W, 4 or 400 yet.
+- **Coming from v1.85 or v1.86** with an Xbox or other Bluetooth LE controller?
+  [Pair it once more](/guides/picture-sound-controllers/#bluetooth-controllers), if you have not done so since v1.87.
+
+## v1.89
+
+- **Steadier WLAN when you copy a lot from the network share.** Pi4000 now waits when the WLAN chip needs a break. This is the likely
+  reason why long copies stopped on a user's Pi 3 ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)). Not tested on a real Pi yet.
+- **Several access points with the same name:** Pi4000 stays with the strongest one.
+
+## v1.88
+
+- **The SD card gets a second chance**, on all models. If a write fails, Pi4000 starts the card again and repeats it. Before, installing
+  software to a folder drive could stop with "Please replace volume" on a Pi 3 ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)). Not tested on a real Pi yet.
+
+## v1.87
+
+- **Xbox controllers over Bluetooth work.** A user confirmed it on a Pi 4 ([issue 60](https://github.com/simplemusic-repo/Pi4000/issues/60)).
+  If you paired yours with v1.85 or v1.86, [pair it once more](/guides/picture-sound-controllers/#bluetooth-controllers).
+- **WLAN comes back by itself** if its chip stops during a copy. On a user's Pi 3 the copy still broke off, so v1.89 goes further.
+
+## v1.86
+
+- **Buttons of Bluetooth LE controllers.** This was the second part of the work on Xbox controllers. They needed v1.87 as well.
+- **Absolute Inebriation**, the demo by Virtual Dreams: no more bright dashes beside the turning boxes. Tested on a PC only.
+
+## v1.85
+
+- **Bluetooth LE**, which newer Xbox controllers need, on the Pi 3, Zero 2 W, 4 and 400. They only worked from v1.87 on.
+
+## v1.84
+
+- **Network drives at the start.** After a quick start, `WaitNet` could give up too early, and the network drive was missing. It now also
+  waits for the Amiga's own address. A user confirmed the fix on a Pi 4 ([issue 59](https://github.com/simplemusic-repo/Pi4000/issues/59)).
+  [How to use it](/guides/network/#mount-a-network-drive-at-the-start)
+
+## v1.83
+
+- **Removed Bluetooth controllers stay away** until you search for them again, and the menu shows a controller's name instead of a
+  question mark. Tested on a PC only.
+
+## v1.82
+
+- **Right colours in Toki.** Parts of the next picture showed up too early while the screen moved. Other games that draw at the last moment
+  may look better too ([issue 57](https://github.com/simplemusic-repo/Pi4000/issues/57)). Tested on a PC only.
+
+## v1.81
+
+- **HDMI lockstep**, a second way to smooth scrolling, on all models except the Pi 500. Not tested on a real Pi yet.
+  [What it does](/guides/picture-sound-controllers/#the-small-hitch-every-12-seconds)
+- **Two demos:** Rampage by TEK no longer hangs in its second scene, and the solid objects in Absolute Inebriation are drawn correctly
+  ([issue 58](https://github.com/simplemusic-repo/Pi4000/issues/58)). Set **F11 → System → CPU speed** to `68000` for Absolute Inebriation. It may still stop in a later
+  part. Tested on a PC only.
+
+## v1.80
+
+- **More Bluetooth controllers.** An 8BitDo SN30 Pro now works in all its modes. A user confirmed it on a Pi 400
+  ([issue 56](https://github.com/simplemusic-repo/Pi4000/issues/56)).
+
+## v1.79
+
+- **Jump with the keyboard.** Set **F11 → Controller → Keyboard joystick** to **Arrows+Ctrl+Alt**, and Alt is the second fire button. The user
+  who asked for it confirmed that it works.
+
+## v1.78
+
+- **The mouse no longer stops after a few seconds** on the Pi 4, 400 and 500. This happened with a wireless set by Rapoo, and its owner confirmed
+  the fix on a Pi 4 ([issue 53](https://github.com/simplemusic-repo/Pi4000/issues/53)). Other USB devices gain from it too.
+
+## v1.77
+
+- **Starts in seconds.** On a Pi 400, the Workbench is there about 2.5 seconds after Pi4000 starts. Before, it took about 13. The Pi's own
+  start comes on top, as ever. The gain is for the Pi 4 and 400.
+- **Quick start** remembers your Pi, so that later starts are quicker. [What to know](/guides/getting-started/#later-starts-are-quicker)
+
+## v1.76
+
+- **Setups for your controller** under your own names, such as one with autofire and one without.
+  [How to save one](/guides/picture-sound-controllers/#a-setup-for-each-kind-of-game)
+- **The F11 menu always has the same size**, whatever the Amiga shows.
+- **Menu button** has moved to **F11 → CD32 pad**.
+
+The controller setups have not been tested on a real Pi yet.
+
+## v1.75
+
+- **Smooth scrolling.** A new switch removes the small hitch about every 12 seconds. A user confirmed it on a Pi 3B+
+  ([issue 51](https://github.com/simplemusic-repo/Pi4000/issues/51)). [How to switch it on](/guides/picture-sound-controllers/#the-small-hitch-every-12-seconds)
+
+## v1.74
+
+- **A faster CPU**, on all models, mostly for 3D games. How much it brings depends on the program. The project tested it on a PC and has not
+  measured it on a real Pi yet.
+
+## v1.73
+
+- **Full-screen 3D** with the 3D unit of the Pi 4 and 400, for programs that use `ogles3.library` or PiStorm3D. Tested on a Pi 400 by the user
+  who found the fix ([issue 49](https://github.com/simplemusic-repo/Pi4000/issues/49)). [How to use it](/guides/picture-sound-controllers/#3d-programs)
+- **Right colours in the browser Amelinium** on 32-bit screens, with the same new screen modes. A user confirmed it on a Pi 4
+  ([issue 48](https://github.com/simplemusic-repo/Pi4000/issues/48)).
+
+## v1.72
+
+- **Many more USB controllers** on the Pi 4 and 400: Xbox, PlayStation, Switch Pro, and old and simple ones. Tested with simulated controllers only.
+  [Which ones](/guides/picture-sound-controllers/#usb-controllers)
+- **F11 → Controller** now names a USB controller that Pi4000 cannot use.
+
+## v1.71
+
+- **Every button of your controller reaches the Amiga**, once you have
+  [set it up](/guides/picture-sound-controllers/#set-up-the-buttons-of-your-controller). Not tested on a real Pi yet.
+- **The F11 menu fits on low pictures** again.
+
+## v1.70
+
+- **Controller setup.** Tell Pi4000 which button of your controller is which. Not tested on a real Pi yet.
+- **USB adapters with two sockets** work on the Pi 4 and 400, one socket for each Amiga port. Not tested on a real Pi yet.
+
+## v1.69
+
+- **Important: files on the card could get damaged**, on all models. This could happen when a file was replaced, emptied or deleted over the
+  network share while the Amiga or Pi4000 was still writing it. Disk images in use were not affected. If your version is older, update.
+
+If you did this with an older version, let a PC check the card once. On Windows, right-click the drive **PI4000** and choose
+**Properties**, **Tools**, **Check**. On a Mac, use First Aid in Disk Utility.
+
 ## v1.68
 
 - **Music from CDs**, on all models. The audio tracks of a `.cue` with `.bin` are now played, by CD players on the Workbench and by games
@@ -146,7 +276,8 @@ On a user's Pi 4, copying to a hard disk image went from about 0.4 to 1.3 MB/s. 
 
 ## v1.50
 
-- **The F11 menu by controller.** Choose a button that opens it, under **F11 → Controller → Menu button**.
+- **The F11 menu by controller.** Choose a button that opens it, under **F11 → Controller → Menu button**. Since v1.76
+  it is in **F11 → CD32 pad**.
 - **Network share on the Mac.** Files no longer appear and disappear in the Finder.
 - **The menu is never cut off**, also when a game uses only a small picture.
 

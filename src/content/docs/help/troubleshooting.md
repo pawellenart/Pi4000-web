@@ -9,9 +9,11 @@ description: Fixes for common Pi4000 problems, and how to make a log.
 | --- | --- |
 | Black screen, or only the Pi's rainbow picture | On a Pi 4, 400 or 500, try the other HDMI socket first. On a Pi 500, the right one is next to the power socket. If that does not help, see [The screen stays black](#the-screen-stays-black) |
 | No sound | A Pi 3A+, 3B or 3B+ uses the headphone jack at first. For sound over HDMI, set **F11 → Sound → Sound output** to **HDMI**, then **Save**. Also check **Volume** there, and that your monitor has speakers |
-| Scrolling stutters | Set the HDMI output to [720p or 1080p](/guides/picture-sound-controllers/#smooth-scrolling) |
+| Scrolling stutters | Set the HDMI output to [720p or 1080p](/guides/picture-sound-controllers/#smooth-scrolling). If it only hitches about every 12 seconds, set [Smooth scrolling](/guides/picture-sound-controllers/#the-small-hitch-every-12-seconds) to **On** |
 | The Pi gets very hot or freezes | See [The Pi gets too hot](#the-pi-gets-too-hot) |
 | Settings are gone after a restart | Choose **F11 → Save** after changing them. If only the display settings and the volume are lost, [update](/guides/updating/) to v1.64 or newer, then set and save them again |
+| A new fan or HAT does nothing | Switch [Quick start](/guides/getting-started/#later-starts-are-quicker) off for one start |
+| A keyboard, mouse or controller is missing after the start | Set **F11 → System → Quick start** to **Off**, then **Save**. If the menu does not open, see [The start does not finish](#the-start-does-not-finish) |
 | No drive PI4000 on the PC | It appears after the first start in the Pi. Windows may also need a drive letter, which you set in Disk Management |
 
 ### The screen stays black
@@ -24,6 +26,10 @@ hdmi_group=0
 ```
 
 Pi4000 then uses the monitor's own default.
+
+### The start does not finish
+
+Put the card into your PC, open `amiga/dat/bm-amiga.ini` on the drive **PI4000**, and set `quickstart=off`. Pi4000 then starts the normal, slower way.
 
 ### The Pi gets too hot
 
@@ -51,7 +57,11 @@ If it is red although the Pi is cool, try the official power supply.
 | "Software Failure" with DH0 while files are copied | Reset the Amiga, and [update](/guides/updating/) to v1.60 or newer |
 | `CD0:` says "no disk present" with every image | [Update](/guides/updating/) to v1.63 or newer |
 | A USB stick does not appear | Mount it in **F11 → Drives → USB stick**, and give it time. It needs v1.57, a Pi 4, 400 or 500, and [FAT32 or exFAT](/guides/disks-and-workbench/#usb-sticks) |
-| A USB controller does nothing | On a Pi 4 or 400, [update](/guides/updating/) to v1.61 or newer. Only [some kinds](/guides/picture-sound-controllers/#usb-controllers) work there, and none on a Pi 500 yet |
+| "Please replace volume" while software is installed to a folder drive | [Update](/guides/updating/) to v1.88 or newer |
+| AmigaVision stays grey | Try another [Kickstart 3.1](/guides/kickstart/#which-file), such as the one for the A1200 |
+| A USB mouse stops after a few seconds | [Update](/guides/updating/) to v1.78 or newer |
+| A USB controller does nothing | On a Pi 4 or 400, [update](/guides/updating/) to v1.72 or newer. See [which ones](/guides/picture-sound-controllers/#usb-controllers) should work. None do on a Pi 500 yet |
+| A Bluetooth controller is connected, but does nothing | [Update](/guides/updating/) to v1.87 or newer and [pair it again](/guides/picture-sound-controllers/#bluetooth-controllers) |
 | A floppy is missing or does not load | Shorten its name to 63 characters. If a game does not load, switch the floppy turbo off |
 
 For network problems, see [WLAN and network](/guides/network/#if-it-does-not-work).

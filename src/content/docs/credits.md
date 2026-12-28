@@ -24,7 +24,7 @@ The menus and folders follow those of BMCA, another project by the same develope
 
 ## Thanks
 
-- **Paweł Lenart** (hrwath on the [English Amiga Board](https://eab.abime.net/)) for the Raspberry Pi 500, the start of the
+- **hrwath** from the [English Amiga Board](https://eab.abime.net/) for the Raspberry Pi 500, the start of the
   A4000's own Kickstart 3.1, and fixes to Kickstart names, large hard disk files and short `.cue` files
 - **nobody** from the English Amiga Board for the faster chipset core and sprites, and for the Pi Zero 2 W work
 - **mcgurk** for the joysticks on the Pi's GPIO pins and the USB controllers on the Pi 4 and 400
@@ -34,7 +34,7 @@ The menus and folders follow those of BMCA, another project by the same develope
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The floppy disk
 on the start page was drawn for this site. The SysInfo picture comes from Pi4000's repository. The menu pictures were drawn on
-a PC with the menu code of v1.54, the Drives page with that of v1.60 and the System page with that of v1.68. Their values are examples. The menu's letters are Daniel Hepper's font8x8,
+a PC with the menu code of v1.90. Their values are examples. The menu's letters are Daniel Hepper's font8x8,
 which is in the public domain. The other fonts are
 [Archivo](https://github.com/Omnibus-Type/Archivo) and [Jersey 15](https://github.com/scfried/soft-type-jersey), both under the
 SIL Open Font License.

@@ -56,6 +56,16 @@ At first, a Pi 3A+, 3B or 3B+ sends the sound to its headphone jack, and HDMI is
 **F11 → Sound → Sound output** to **HDMI**, then choose **Save**.
 :::
 
+### Later starts are quicker
+
+The first start looks at your Pi and remembers what it finds. Since v1.77, the next ones are quicker. On a Pi 400, the Workbench was there about
+2.5 seconds after Pi4000 started. The Pi's own start comes before that. The Pi 500 does not have this yet.
+
+:::note[A new HAT or a PoE fan?]
+Pi4000 does not notice it by itself, so the fan may stand still. Set **F11 → System → Quick start** to **Off**, choose **Save**, and start
+the Pi once. Then switch it on again.
+:::
+
 ## 3. Add your own files
 
 [Switch off](#switch-off-properly), put the card into your PC and open the drive **PI4000**:
