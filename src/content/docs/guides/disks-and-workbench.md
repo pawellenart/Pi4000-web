@@ -1,6 +1,9 @@
 ---
 title: Floppies, hard disks and Workbench
 description: Use ADF and HDF files and USB sticks with Pi4000, install Workbench 3.1 and run games.
+head:
+  - tag: title
+    content: "Amiga ADF, HDF and Workbench on Raspberry Pi | Pi4000"
 ---
 
 ## Floppies

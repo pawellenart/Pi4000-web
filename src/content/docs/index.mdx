@@ -1,10 +1,14 @@
 ---
 title: Pi4000
-description: Pi4000 turns your Raspberry Pi into an Amiga 4000. No Linux, no real Amiga, no PiStorm.
+description: Pi4000 turns your Raspberry Pi into a Commodore Amiga 4000. A free bare-metal emulator with 68040 and AGA. No Linux, no real Amiga, no PiStorm.
 template: splash
 head:
   - tag: title
     content: "Pi4000: Turn your Raspberry Pi into an Amiga 4000"
+  # The site's name for Google
+  - tag: script
+    attrs: { type: application/ld+json }
+    content: '{"@context":"https://schema.org","@type":"WebSite","name":"Pi4000","alternateName":"Pi4000 Amiga","url":"https://pi4000.com/"}'
 hero:
   title: "Turn your Raspberry\u00a0Pi into an Amiga\u00a04000"
   tagline: Put in the Pi4000 card, switch on, and you have an Amiga with a fast 68040 and the AGA chipset. No Linux, no real Amiga, no PiStorm.
@@ -30,7 +34,7 @@ import sysinfo from '../../assets/sysinfo.png';
 <section class="band tinted not-content">
 	<div class="intro">
 		<h2 id="inside">What is inside</h2>
-		<p>An Amiga 4000, and a few things it never had.</p>
+		<p>The Amiga 4000 was Commodore’s big Amiga of 1992. This is one in software, with a few things it never had.</p>
 	</div>
 	<div class="inside">
 		<dl class="specs">

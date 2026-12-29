@@ -1,6 +1,9 @@
 ---
 title: Download
 description: Get the Pi4000 image for the Raspberry Pi, and find out which file you need.
+head:
+  - tag: title
+    content: "Download Pi4000, the Amiga 4000 for Raspberry Pi"
 ---
 
 Pi4000 is free. All versions are on the project's GitHub page:

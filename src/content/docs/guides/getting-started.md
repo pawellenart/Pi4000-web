@@ -1,6 +1,9 @@
 ---
 title: Getting started
 description: From the SD card image to a running Amiga on the Raspberry Pi.
+head:
+  - tag: title
+    content: "Getting started: an Amiga on your Raspberry Pi | Pi4000"
 ---
 
 ## What you need

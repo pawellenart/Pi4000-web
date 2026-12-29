@@ -1,6 +1,9 @@
 ---
 title: Kickstart ROMs
 description: Add your own Kickstart ROM to Pi4000 and choose it in the menu.
+head:
+  - tag: title
+    content: "Amiga Kickstart ROMs on the Raspberry Pi | Pi4000"
 ---
 
 Without a Kickstart ROM, Pi4000 starts with the free AROS. Many Amiga programs need the original.

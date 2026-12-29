@@ -1,6 +1,9 @@
 ---
 title: Questions and answers
 description: Short answers to what people ask first about Pi4000, and what the Amiga words mean.
+head:
+  - tag: title
+    content: "Questions about the Amiga on a Raspberry Pi | Pi4000"
 ---
 
 ## About Pi4000
@@ -8,7 +11,7 @@ description: Short answers to what people ask first about Pi4000, and what the A
 ### Is it an emulator?
 
 Yes. Pi4000 copies the processor and the chips of an Amiga 4000 in software. Unlike most emulators, it needs no Linux or Windows below it:
-it runs directly on the Raspberry Pi.
+it runs directly on the Raspberry Pi. This is called "bare metal".
 
 ### Do I need a real Amiga or a PiStorm?
 

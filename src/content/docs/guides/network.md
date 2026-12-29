@@ -1,6 +1,9 @@
 ---
 title: WLAN and network
 description: Copy files to Pi4000 over WLAN and take the Amiga online.
+head:
+  - tag: title
+    content: "Take the Amiga online over WLAN (Wi-Fi) | Pi4000"
 ---
 
 WLAN does two things: it lets you copy files to the SD card from another device, and it connects the Amiga itself.

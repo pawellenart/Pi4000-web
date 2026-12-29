@@ -1,6 +1,9 @@
 ---
 title: Raspberry Pi 5 (experimental)
 description: Pi4000 on the newer Raspberry Pi 5. Which board you need, what is known to work, and what is missing.
+head:
+  - tag: title
+    content: "Amiga on the Raspberry Pi 5 (experimental) | Pi4000"
 ---
 
 Since v1.92, Pi4000 also starts on a Raspberry Pi 5. This is **experimental**, and only for the newer board, "Rev 1.1".

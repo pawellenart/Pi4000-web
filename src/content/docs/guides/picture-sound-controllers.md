@@ -1,6 +1,9 @@
 ---
 title: Picture, sound and controllers
 description: Smooth scrolling, PAL and NTSC, sound output, controllers and the RTG graphics card in Pi4000.
+head:
+  - tag: title
+    content: "Amiga picture, sound and controllers | Pi4000"
 ---
 
 Almost everything here is in the **F11** menu. Choose **Save** afterwards to keep it.
