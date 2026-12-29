@@ -4,7 +4,7 @@ import { features, models } from '../data/models';
 
 <div class="scroll" tabindex="0" role="region" aria-label="What works on which model">
 	<table>
-		<thead><tr><th scope="col">Feature</th>{models.map((m) => <th scope="col">{m.name}</th>)}</tr></thead>
+		<thead><tr><th scope="col">Feature</th>{models.map((m) => <th scope="col">{m.name}{m.experimental && <small>experimental</small>}</th>)}</tr></thead>
 		<tbody>
 			{features.map((f, i) => <tr><td>{f}</td>{models.map((m) => <td class={m.works[i][0]}>{m.works[i][1]}</td>)}</tr>)}
 		</tbody>
@@ -14,10 +14,11 @@ import { features, models } from '../data/models';
 <style>
 	.scroll { overflow-x: auto; }
 	table { font-size: var(--sl-text-sm); }
+	th small { display: block; font-size: var(--sl-text-xs); font-weight: 400; }
 	@media (min-width: 40.01rem) {
 		.scroll { container-type: inline-size; }
 		:is(th, td):nth-child(n) { padding-inline: 0.5rem; }
-		@container (max-width: 38rem) { td:is(.yes, .part, .no) { white-space: normal; } }
+		@container (max-width: 48rem) { td:is(.yes, .part, .no) { white-space: normal; } }
 	}
 	@media (max-width: 40rem) {
 		/* The features stay in view, and a cut-off column shows that there is more */

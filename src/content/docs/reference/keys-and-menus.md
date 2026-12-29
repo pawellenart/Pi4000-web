@@ -34,7 +34,7 @@ You can [try this menu](/#menu) on the start page. It explains every row.
 
 | Area | What is in it |
 | --- | --- |
-| System | Kickstart, CPU speed, Chip RAM speed, Pi clock and temperature, AGA or ECS, PAL or NTSC, quick start, Amiga reset |
+| System | Kickstart, CPU speed, Chip RAM speed, Pi clock and temperature, AGA or ECS, PAL or NTSC, quick start, Amiga reset, log, Pi4000 update |
 | Memory | Size of the Chip RAM, Fast RAM at Max or 8 MB, and how much memory is free |
 | Display | Scanlines, CRT mask, size, scale, brightness, gamma, flicker fixer, HDMI output, smooth scrolling, temperature on the screen |
 | Drives | Floppy drives and turbo, hard disks DH0 to DH3, CD drive, USB stick (Pi 4, 400 and 500), new hard disk |

@@ -18,6 +18,9 @@ site for it.
 | TinyUSB, for USB | Ha Thach and contributors | MIT |
 | ODFileSystem, the CD file system | Stefan Reinauer | BSD-2-Clause |
 | [Amiga 600 floppy drive sounds](https://opengameart.org/content/amiga-600-floppy-drive-sounds), the clicks of the floppy drives | asie | CC0 |
+| [Mbed TLS](https://github.com/Mbed-TLS/mbedtls), the secure connection for updates | The Mbed TLS contributors | GPL-2.0-or-later |
+| [miniz](https://github.com/richgel999/miniz), to unpack updates | Rich Geldreich and others | MIT |
+| The list of trusted certificate authorities | Mozilla, from the package certifi | MPL-2.0 |
 | AmiTCP_NG, the TCP/IP stack | Andy Taylor (MW0MWZ), based on AmiTCP/IP by the AmiTCP/IP Group | GPL-2.0 |
 
 The menus and folders follow those of BMCA, another project by the same developer. Please support the original projects directly.
@@ -34,7 +37,7 @@ The menus and folders follow those of BMCA, another project by the same develope
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The floppy disk
 on the start page was drawn for this site. The SysInfo picture comes from Pi4000's repository. The menu pictures were drawn on
-a PC with the menu code of v1.91. Their values are examples. The menu's letters are Daniel Hepper's font8x8,
+a PC with the menu code of v1.94. Their values are examples. The menu's letters are Daniel Hepper's font8x8,
 which is in the public domain. The other fonts are
 [Archivo](https://github.com/Omnibus-Type/Archivo) and [Jersey 15](https://github.com/scfried/soft-type-jersey), both under the
 SIL Open Font License.

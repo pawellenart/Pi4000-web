@@ -7,8 +7,8 @@ Since v1.54, Pi4000 can light three LEDs on the Pi's GPIO pins. This is for peop
 [built-in light](#the-pi-400s-own-light) works without any wiring.
 
 :::note[Confirmed on a Pi 4]
-All three LEDs work on a Pi 4. They should also work on the pins of a Pi 3 and 400, but this has not been tested yet. The Pi 500 cannot
-do it yet.
+All three LEDs work on a Pi 4. They should also work on the pins of a Pi 3 and 400, but this has not been tested yet. The Pi 500 and 5
+cannot do it yet.
 :::
 
 ## What they show

@@ -9,33 +9,52 @@ This page is a short version. If there is a newer one, you find it under
 
 To get a new version, see [Updating](/guides/updating/).
 
+## v1.94
+
+- **Update from the menu.** **F11 → System → Pi4000 update** looks for a newer version, shows what is new and installs it over WLAN. To get
+  v1.94 itself, you still copy the files by hand. [How to update](/guides/updating/#from-the-menu). The project tested it on a Pi 400. Not
+  tested on other models yet.
+- **Log switch:** if something goes wrong, switch on **F11 → System → Log**. You no longer need to make a file for it.
+  [Make a log](/help/troubleshooting/#make-a-log)
+- **The update file is a ZIP now**, which every PC can open.
+
+## v1.93
+
+- **Bluetooth controllers on the Pi 500**, one at a time. Tested with one PlayStation 4 type controller, for up to 65 minutes. Other controllers
+  are not tested there yet. [How to pair one](/guides/picture-sound-controllers/#bluetooth-controllers)
+
+## v1.92
+
+- **Raspberry Pi 5, experimental.** Pi4000 now also starts on the newer Pi 5 board, "Rev 1.1". The older "Rev 1.0" is not supported. One user
+  has it running, but most things are not tested yet. [What to know first](/hardware/pi-5/)
+
 ## v1.91
 
 - **Bluetooth controllers: buttons no longer go dead** in the middle of a game. Pi4000 threw signals away when they came in pieces.
 - **Bluetooth controllers that connected but then only blinked** now work. Some PlayStation 4 type controllers wait for Pi4000 to begin. Both
-  fixes worked with one such controller in a test version on a Pi 500. They are not tested on a Pi 3, Zero 2 W, 4 or 400 yet, and the
-  release has no Bluetooth on the Pi 500 yet.
+  fixes worked with one such controller in a test version on a Pi 500. They are not tested on a Pi 3, Zero 2 W, 4 or 400 yet.
 - **Fast RAM: Max or 8 MB**, for old programs that cannot handle more. [When to use it](/guides/disks-and-workbench/#old-programs-and-fast-ram).
-  Tested in an emulator only, not on a real Pi yet.
+  A user confirmed that it works ([issue 63](https://github.com/simplemusic-repo/Pi4000/issues/63)).
 
 ## v1.90
 
 - **PlayStation 4 controllers over Bluetooth:** Pi4000 drops damaged signals however long you play. Before, one could slip through about every
-  17 minutes and press a button that nobody pressed. A test version ran for 44 minutes on a Pi 500, but the release has no Bluetooth
-  there yet. Not tested on a Pi 3, Zero 2 W, 4 or 400 yet.
+  17 minutes and press a button that nobody pressed. A test version ran for 44 minutes on a Pi 500.
+  Not tested on a Pi 3, Zero 2 W, 4 or 400 yet.
 - **Coming from v1.85 or v1.86** with an Xbox or other Bluetooth LE controller?
   [Pair it once more](/guides/picture-sound-controllers/#bluetooth-controllers), if you have not done so since v1.87.
 
 ## v1.89
 
-- **Steadier WLAN when you copy a lot from the network share.** Pi4000 now waits when the WLAN chip needs a break. This is the likely
-  reason why long copies stopped on a user's Pi 3 ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)). Not tested on a real Pi yet.
+- **Steadier WLAN when you copy a lot from the network share.** Pi4000 now waits when the WLAN chip needs a break. It did not
+  cure the long copies that stop on a user's Pi 3 ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
 - **Several access points with the same name:** Pi4000 stays with the strongest one.
 
 ## v1.88
 
 - **The SD card gets a second chance**, on all models. If a write fails, Pi4000 starts the card again and repeats it. Before, installing
-  software to a folder drive could stop with "Please replace volume" on a Pi 3 ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)). Not tested on a real Pi yet.
+  software to a folder drive stopped with "Please replace volume" on a user's Pi 3. There it still does, also with v1.93
+  ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)).
 
 ## v1.87
 

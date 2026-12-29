@@ -1,7 +1,7 @@
 {
-	"release": "v1.91",
-	"commit": "832fa7a9ef33296e8a56bae479913014d75ef7fc",
-	"uploaded": "2026-12-28T21:19:32Z",
-	"knownIssues": "5ba967b32b86689ecfaf5903ceeddf663b5895a3",
-	"checkedOn": "2026-12-28"
+	"release": "v1.94",
+	"commit": "7e692f3a5d655181ee69937691f7f562c564461e",
+	"uploaded": "2026-12-29T09:04:38Z",
+	"knownIssues": "f8455ad5f9dfedbe4ff8d10ad90a1edc962749c9",
+	"checkedOn": "2026-12-29"
 }

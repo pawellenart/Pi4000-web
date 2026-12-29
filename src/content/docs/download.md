@@ -14,7 +14,7 @@ On that page, open **Assets** and click the file you need.
 | File | Take it when |
 | --- | --- |
 | `Pi4000v….img.xz` | You are installing Pi4000 for the first time. It fits every supported Raspberry Pi and is only a few MB in size. |
-| `Pi4000v…-update.7z` | You already have v1.70 or newer and want to keep your card as it is. See [Updating](/guides/updating/). |
+| `Pi4000v…-update.zip` | You already have v1.70 or newer and want to keep your card as it is. From v1.94 on, you can also [update from the menu](/guides/updating/#from-the-menu). |
 
 :::caution
 Writing the image erases the whole SD card.

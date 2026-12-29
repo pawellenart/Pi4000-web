@@ -50,7 +50,7 @@ export default defineConfig({
 						'guides/updating',
 					],
 				},
-				{ label: 'Hardware', items: ['hardware/models', 'hardware/pi-500'] },
+				{ label: 'Hardware', items: ['hardware/models', 'hardware/pi-500', 'hardware/pi-5'] },
 				{ label: 'Reference', items: ['reference/keys-and-menus', 'reference/card-and-config'] },
 				{ label: 'Help', items: ['help/faq', 'help/troubleshooting', 'help/known-issues'] },
 				{ label: 'Credits and licences', slug: 'credits' },

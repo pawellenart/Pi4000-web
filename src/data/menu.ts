@@ -1,4 +1,4 @@
-// The F11 menu of Pi4000 v1.91, for the working copy of it on the start page.
+// The F11 menu of Pi4000 v1.94, for the working copy of it on the start page.
 // Areas, rows, choices and their order come from machine/arm/aga_hvs.c and bm_cfg.c.
 // A row without `choices` only shows something, or does something on Enter.
 
@@ -17,7 +17,7 @@ export interface Area {
 	rows: Row[];
 }
 
-export const menuVersion = 'v1.91';
+export const menuVersion = 'v1.94';
 
 export const areas: Area[] = [
 	{
@@ -84,11 +84,32 @@ export const areas: Area[] = [
 			{
 				label: 'Quick start',
 				choices: ['On', 'Off (next start)'],
-				text: 'Since v1.77. Pi4000 remembers your Pi, and from the second start on the Amiga is there sooner. Switch it off for one start after you put a HAT or a PoE fan on the Pi. Not in the menu on the Pi 500.',
+				text: 'Since v1.77. Pi4000 remembers your Pi, and from the second start on the Amiga is there sooner. Switch it off for one start after you put a HAT or a PoE fan on the Pi. Not in the menu on the Pi 500 and 5.',
 				href: '/guides/getting-started/#later-starts-are-quicker',
 				link: 'Later starts are quicker',
 			},
 			{ label: 'Amiga reset', text: 'Resets the Amiga after you press Enter twice. The Pi keeps running.' },
+			{
+				label: 'Log',
+				choices: ['Off', 'On'],
+				text: 'Since v1.94. Writes down what happens, for a report about a problem. It works at once, without Save. Switch it off afterwards, as it slows the Amiga down a little.',
+				href: '/help/troubleshooting/#make-a-log',
+				link: 'Make a log',
+			},
+			{
+				label: 'Pi4000 update',
+				shows: 'Enter: look for one',
+				text: 'Since v1.94. Looks for a newer version over WLAN, shows what is new, and installs it if you want. Tested on a Pi 400 only so far.',
+				href: '/guides/updating/#from-the-menu',
+				link: 'Update from the menu',
+			},
+			{
+				label: 'Version before',
+				shows: 'None on the card',
+				text: 'Since v1.94. After an update from the menu, this brings back the version you had before. It does not need WLAN.',
+				href: '/guides/updating/#from-the-menu',
+				link: 'Update from the menu',
+			},
 		],
 	},
 	{
@@ -99,7 +120,7 @@ export const areas: Area[] = [
 			{
 				label: 'Fast RAM',
 				choices: ['Max', '8 MB (Zorro II)'],
-				text: 'Since v1.91. Max is right for nearly everything. 8 MB is for old programs that cannot handle more, and is then the only Fast RAM. The Pi restarts after Save. Not tested on a real Pi yet.',
+				text: 'Since v1.91. Max is right for nearly everything. 8 MB is for old programs that cannot handle more, and is then the only Fast RAM. The Pi restarts after Save.',
 				href: '/guides/disks-and-workbench/#old-programs-and-fast-ram',
 				link: 'Old programs and Fast RAM',
 			},
@@ -111,9 +132,9 @@ export const areas: Area[] = [
 		name: 'Display',
 		text: 'How the picture looks on your monitor or TV.',
 		rows: [
-			{ label: 'Scanlines', choices: ['Off', '25%', '50%', '75%', '100%'], text: 'Darkens the gaps between the lines, as on an old monitor. CRT effects are not available on the Pi 500 yet.' },
+			{ label: 'Scanlines', choices: ['Off', '25%', '50%', '75%', '100%'], text: 'Darkens the gaps between the lines, as on an old monitor. CRT effects are not available on the Pi 500 and 5 yet.' },
 			{ label: 'Shape', choices: ['Even', 'Crisp', 'Whole'], text: 'How the scanlines are drawn.' },
-			{ label: 'CRT mask', choices: ['Off', '25%', '50%', '75%', '100%'], text: 'Adds the fine pattern of a picture tube. Not available on the Pi 500 yet.' },
+			{ label: 'CRT mask', choices: ['Off', '25%', '50%', '75%', '100%'], text: 'Adds the fine pattern of a picture tube. Not available on the Pi 500 and 5 yet.' },
 			{ label: 'Look', choices: ['Smooth', 'TV', 'Sharp'], text: 'Sharp shows hard pixels. Smooth and TV soften them.' },
 			{ label: 'Size', choices: ['Full', '720x272', '640x256', 'Custom', 'Auto'], text: 'How much of the Amiga’s picture is shown. Auto cuts it to what the game draws.' },
 			{ label: 'Scale', choices: ['4:3', 'Integer', 'Fill', '5:4', '16:9', '16:10', '21:9', '32:9'], text: 'The shape of the picture on the screen.' },
@@ -126,14 +147,14 @@ export const areas: Area[] = [
 			{
 				label: 'HDMI output',
 				choices: ['Auto (720p)', '720p 50 Hz', '1080p 50 Hz', "Monitor's own mode"],
-				text: 'If games stutter while scrolling, choose 720p or 1080p and then Save. The Pi restarts and sends 50 Hz. It has no effect on the Pi 500.',
+				text: 'If games stutter while scrolling, choose 720p or 1080p and then Save. The Pi restarts and sends 50 Hz. It has no effect on the Pi 500 and 5.',
 				href: '/guides/picture-sound-controllers/#smooth-scrolling',
 				link: 'Smooth scrolling',
 			},
 			{
 				label: 'Smooth scrolling',
 				choices: ['Off', 'On (+0.16%)', 'HDMI lockstep'],
-				text: 'Since v1.75. On takes away the small hitch about every 12 seconds: the Amiga runs a tiny bit faster and follows your display. With HDMI lockstep the display follows the Amiga instead, but some monitors go black for a moment. HDMI lockstep is not tested on a real Pi yet, and the Pi 500 does not have it.',
+				text: 'Since v1.75. On takes away the small hitch about every 12 seconds: the Amiga runs a tiny bit faster and follows your display. With HDMI lockstep the display follows the Amiga instead, but some monitors go black for a moment. HDMI lockstep is not tested on a real Pi yet, and the Pi 500 and 5 do not have it.',
 				href: '/guides/picture-sound-controllers/#the-small-hitch-every-12-seconds',
 				link: 'The small hitch every 12 seconds',
 			},
@@ -234,12 +255,12 @@ export const areas: Area[] = [
 			{ label: 'Start', shows: 'Button 8', text: 'It is Play/Pause on a CD32 pad.' },
 			{ label: 'Home / PS', shows: 'Button 11', text: 'The Amiga gets it as the key * of the number pad.' },
 			{ label: 'Remove setup', shows: 'Enter', text: 'Forgets what you have set for this controller.' },
-			{ label: 'Menu button', choices: ['none', 'Button 9', 'Button 10'], text: 'Since v1.50, and here since v1.76. A button that opens this menu, so that you can use it without a keyboard. Press Enter, then the button you want. Not tested on a real Pi yet.' },
+			{ label: 'Menu button', choices: ['none', 'Button 9', 'Button 10'], text: 'Since v1.50, and here since v1.76. A button that opens this menu, so that you can use it without a keyboard. Press Enter, then the button you want. Tested on a Pi 500 only.' },
 		],
 	},
 	{
 		name: 'Bluetooth',
-		text: 'Wireless controllers. Not available on the Pi 500 yet.',
+		text: 'Wireless controllers. The Pi 500 and 5 take one at a time.',
 		rows: [
 			{ label: 'Bluetooth', shows: 'ready', text: 'Shows whether a controller is connected.' },
 			{ label: 'Search controllers', choices: ['Enter'], text: 'Put the controller into pairing mode first. After about 15 seconds the controllers nearby are listed. Choose one to pair it. Next time it connects by itself.', href: '/guides/picture-sound-controllers/#bluetooth-controllers', link: 'Bluetooth controllers' },

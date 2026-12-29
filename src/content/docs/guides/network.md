@@ -81,7 +81,7 @@ comes too early.
 
 The Shell command `WaitNet` (since v1.54) waits until WLAN is connected, for 30 seconds at most. Since v1.84 it also waits until the
 Amiga has [its own address](#let-other-devices-reach-the-amiga), if you use one. A user confirmed on a Pi 4 that the drive is then there
-after the first start.
+after the first start, but reports that it is missing again with v1.93 ([issue 59](https://github.com/simplemusic-repo/Pi4000/issues/59)).
 
 1. Press **F11 → Drives**, set a free drive such as DH1 to `[tools]`, then **Save**.
 2. In a Shell, type `copy tools:waitnet/WaitNet C:`
@@ -114,8 +114,7 @@ If you pulled the power instead, wait a minute or two. Pi4000 keeps trying the s
 A password you have just typed in is not tried again when it looks wrong. Check it and enter it once more.
 
 **The share disappears during a long copy?** On a user's Pi 3, the WLAN stopped when a lot was copied from the share.
-[Update](/guides/updating/) to v1.89 or newer, which has a likely fix. It is not tested on a real Pi yet
-([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
+v1.89 has not cured it, and the cause is not known yet ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
 
 **Slow copies from the Amiga to a network drive?** First copy the same files from a PC to that drive. If this is slow too, the drive is
 the reason, as it can be with storage plugged into a router. If not, [make a log](/help/troubleshooting/#make-a-log) during the copy. Since v1.64

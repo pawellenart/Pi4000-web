@@ -14,7 +14,7 @@ Set **F11 → Display → HDMI output** to **720p** or **1080p**, then **Save**.
 ![The Display page, with HDMI output near the bottom](../../../assets/menu-display.png)
 
 - Some PC monitors accept 50 Hz but show it at 60 Hz. Only another monitor or a TV helps then.
-- On the Pi 500 this setting has no effect, because its firmware chooses the resolution.
+- On the Pi 500 and 5 this setting has no effect, because their firmware chooses the resolution.
 
 ### The small hitch every 12 seconds
 
@@ -25,7 +25,7 @@ a moment. Since v1.75 you can remove this with **F11 → Display → Smooth scro
 | --- | --- |
 | **Off** | The hitch stays. This is how a new card is set |
 | **On** | The Amiga follows your display and runs a tiny bit faster: 0.16% with PAL, 0.3% with NTSC. The best choice for most |
-| **HDMI lockstep** | Since v1.81, not on the Pi 500. The Amiga keeps its exact speed, and the display follows it. Some monitors go black for a moment now and then. If yours does, choose **On** |
+| **HDMI lockstep** | Since v1.81, not on the Pi 500 and 5. The Amiga keeps its exact speed, and the display follows it. Some monitors go black for a moment now and then. If yours does, choose **On** |
 
 It needs PAL at 50 Hz or NTSC at 60 Hz, and may take up to a minute to settle.
 
@@ -47,7 +47,7 @@ some pictures out, but the Amiga runs at full speed. This needs v1.59 or newer.
 ## CRT look
 
 **F11 → Display** has scanlines, a CRT mask, brightness, gamma and a flicker fixer. The CRT effects are not available on
-the Pi 500 yet.
+the Pi 500 and 5 yet.
 
 ## Sound
 
@@ -57,7 +57,7 @@ Choose the output in **F11 → Sound → Sound output**:
 | --- | --- |
 | HDMI | All models |
 | Headphone jack | Pi 3A+, 3B and 3B+ |
-| USB sound card | Pi 4, Pi 400 and Zero 2 W. Not tested on the Pi 3 and Pi 500 yet |
+| USB sound card | Pi 4, Pi 400 and Zero 2 W. Not tested on the Pi 3, 500 and 5 yet |
 
 :::note[No sound over HDMI on a Pi 3?]
 A Pi 3A+, 3B or 3B+ is set to the headphone jack at first, and HDMI is then silent. Set **Sound output** to **HDMI**, then
@@ -85,16 +85,16 @@ with **Stereo** at **Amiga (100%)**. It is off on a new card, and has not been t
 
 ## Controllers
 
-- **Bluetooth:** [pair it](#bluetooth-controllers) once. Not available on the Pi 500 yet.
-- **USB:** plug it in. On the Pi 4 and 400, [many types](#usb-controllers) should work. Not available on the Pi 500 yet.
+- **Bluetooth:** [pair it](#bluetooth-controllers) once. The Pi 500 and 5 take one controller at a time.
+- **USB:** plug it in. On the Pi 4 and 400, [many types](#usb-controllers) should work. Not available on the Pi 500 and 5 yet.
 - **No controller?** Switch on **F11 → Controller → Keyboard joystick** and use the arrow keys
   with Ctrl. With **Arrows+Ctrl+Alt** (since v1.79), Alt is the second fire button, for games that jump with it.
 - **Use the menu with a controller** (since v1.50): choose **F11 → CD32 pad → Menu button**, press Enter and then the
-  button you want. Before v1.76 it was in **F11 → Controller**. The stick moves, fire chooses and button 2 goes back. Not tested on a real Pi yet.
+  button you want. Before v1.76 it was in **F11 → Controller**. The stick moves, fire chooses and button 2 goes back. Tested on a Pi 500 only.
 
 ### Bluetooth controllers
 
-This works on the Pi 3, Zero 2 W, 4 and 400.
+This works on the Pi 3, Zero 2 W, 4 and 400, and since v1.93 on the Pi 500. On the [Pi 5](/hardware/pi-5/) it is not tested yet.
 
 1. Put the controller into pairing mode:
    - **Xbox:** hold the small button at the top until the Xbox button blinks fast.
@@ -112,6 +112,8 @@ This works on the Pi 3, Zero 2 W, 4 and 400.
 | Older Xbox One with Bluetooth, and many others | Should work since v1.80. Not tested yet |
 | The first Xbox One, before 2016 | Has no Bluetooth. Use a cable |
 
+- **On a Pi 500 or 5, only one controller works at a time.** To change over, switch the first one off and wait up to half a minute. A PlayStation 4 type
+  controller was tested on a Pi 500, but no other type yet.
 - **The Xbox button keeps blinking, or no button works?** This happens if you paired the controller with v1.85 or v1.86. Update, choose
   **F11 → Bluetooth → Paired** to forget all controllers, and pair it again.
 - **The buttons go dead during a game, or a paired controller connects but only blinks?** [Update](/guides/updating/) to v1.91 or newer. The
@@ -190,7 +192,7 @@ your own settings for them rest until you switch it off:
 | L1, R1 | The two shoulder buttons |
 | Start | Play/Pause |
 
-It works with USB and Bluetooth controllers, so not on a Pi 500 yet. It has not been tested on a real Pi or with a CD32 game yet. Such games
+It works with USB and Bluetooth controllers. It has not been tested on a real Pi or with a CD32 game yet. Such games
 also need [extra software on the Amiga](/guides/cd-rom/#cd32-games).
 
 ## Joysticks on the Pi's pins
@@ -228,7 +230,7 @@ For high resolutions on the Workbench, up to 1920x1080:
 2. Choose a `Pi4000:` mode in Prefs/ScreenMode.
 
 This needs a real Kickstart 3.x, not AROS. Remove CyberGraphX first, because Picasso96 does not start next to it. The
-Pi 500 has no 8-bit modes yet.
+Pi 500 and 5 have no 8-bit modes yet.
 
 ### 3D programs
 

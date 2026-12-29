@@ -135,8 +135,8 @@ Some old programs only know 24-bit addresses, which end at 16 MB. Memory above t
 1. Set **F11 → Memory → Fast RAM** to **8 MB (Zorro II)**.
 2. Choose **Save**. The Pi restarts.
 
-The Amiga then has these 8 MB and no other Fast RAM. For everything else, **Max** is right, as on a new card. This was tested in an emulator only,
-not on a real Pi yet.
+The Amiga then has these 8 MB and no other Fast RAM. For everything else, **Max** is right, as on a new card. A user confirmed
+that it works ([issue 63](https://github.com/simplemusic-repo/Pi4000/issues/63)).
 
 ## Slow programs on the Workbench
 

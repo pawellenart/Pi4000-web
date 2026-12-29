@@ -5,7 +5,8 @@ description: From the SD card image to a running Amiga on the Raspberry Pi.
 
 ## What you need
 
-- A [supported Raspberry Pi](/hardware/models/): 3A+, 3B, 3B+, Zero 2 W, 4, 400 or 500
+- A [supported Raspberry Pi](/hardware/models/): 3A+, 3B, 3B+, Zero 2 W, 4, 400 or 500. The newer Pi 5 is
+  [experimental](/hardware/pi-5/)
 - A microSD card of 8 GB or more. Everything on it will be erased
 - A PC or Mac with a card reader, to write the card
 - A power supply that fits your Pi, best the official one
@@ -17,7 +18,7 @@ description: From the SD card image to a running Amiga on the Raspberry Pi.
   | 3A+ | HDMI cable | A USB hub, as there is only one USB socket |
   | 3B, 3B+ | HDMI cable | Plug them in directly |
   | Zero 2 W | Mini HDMI cable or adapter | A micro USB adapter (OTG) and a USB hub |
-  | 4 | Micro HDMI cable or adapter | Plug them in directly |
+  | 4, 5 | Micro HDMI cable or adapter | Plug them in directly |
   | 400, 500 | Micro HDMI cable or adapter | The keyboard is built in |
 
 - For most Amiga software, [your own Kickstart ROM](/guides/kickstart/) and Workbench disks
@@ -47,7 +48,7 @@ Do not switch off until the welcome window appears.
 Press Enter on **Continue**. The Amiga is running, with the free AROS.
 
 :::tip[No picture?]
-A Pi 4, 400 or 500 has two HDMI sockets, and Pi4000 uses only the first one, HDMI0. On a Pi 500, it is the one next to the power
+A Pi 4, 400, 500 or 5 has two HDMI sockets, and Pi4000 uses only the first one, HDMI0. On a Pi 500 and 5, it is the one next to the power
 socket. On a Pi 4 or 400, try the other one.
 :::
 
@@ -59,7 +60,7 @@ At first, a Pi 3A+, 3B or 3B+ sends the sound to its headphone jack, and HDMI is
 ### Later starts are quicker
 
 The first start looks at your Pi and remembers what it finds. Since v1.77, the next ones are quicker. On a Pi 400, the Workbench was there about
-2.5 seconds after Pi4000 started. The Pi's own start comes before that. The Pi 500 does not have this yet.
+2.5 seconds after Pi4000 started. The Pi's own start comes before that. The Pi 500 and 5 do not have this yet.
 
 :::note[A new HAT or a PoE fan?]
 Pi4000 does not notice it by itself, so the fan may stand still. Set **F11 → System → Quick start** to **Off**, choose **Save**, and start

@@ -23,6 +23,8 @@ export interface Model {
 	state: string;
 	text: string;
 	works: State[];
+	/** gets faint stripes on the start page */
+	experimental?: boolean;
 	href?: string;
 	link?: string;
 }
@@ -61,8 +63,18 @@ export const models: Model[] = [
 		name: 'Pi 500',
 		state: 'Supported',
 		text: 'Only one of the two HDMI sockets is used: the one next to the power socket.',
-		works: [yes, ['no', 'No jack'], untested, yes, readOnly, notYet, notYet, notYet, yes, notYet, ['yes', '16 and 32 bit'], notYet],
+		works: [yes, ['no', 'No jack'], untested, yes, readOnly, notYet, ['part', 'One at a time'], notYet, yes, notYet, ['yes', '16 and 32 bit'], notYet],
 		href: '/hardware/pi-500/',
 		link: 'More about the Pi 500',
+	},
+	{
+		id: 'pi5',
+		name: 'Pi 5',
+		state: 'Experimental',
+		text: 'Since v1.92, and only for the newer board, “Rev 1.1”. One user has it running. Most things are not tested yet.',
+		works: [['part', 'Partly tested'], ['no', 'No jack'], untested, ['part', 'Partly tested'], untested, notYet, untested, notYet, untested, notYet, untested, notYet],
+		href: '/hardware/pi-5/',
+		link: 'Read this before you try it',
+		experimental: true,
 	},
 ];

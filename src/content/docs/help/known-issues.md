@@ -16,6 +16,7 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 - Some programs that work a lot in Chip RAM are slow, as on a real A4000. In the one report so far, **Chip RAM speed** set to
   Fast did not help ([issue 24](https://github.com/simplemusic-repo/Pi4000/issues/24)).
 - Kickstart 1.3 has hardly been tested.
+- On a user's Pi 4, Doom shows picture faults and quits after a few seconds ([issue 67](https://github.com/simplemusic-repo/Pi4000/issues/67)).
 - Pi4000 does not emulate a CD32 or CDTV. [CD32 games](/guides/cd-rom/#cd32-games) need extra software on the Amiga, and none has been
   tested.
 
@@ -25,6 +26,8 @@ Pi4000 is still in development. These are the limits you are most likely to meet
   ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
 - Hard disk files of 1 GiB or more that were formatted with v1.48 or older are only partly used by Kickstart 3.1. For the
   full size, make a new disk and copy the files over.
+- On a user's Pi 3, installing software to a folder drive stops with "Please replace volume". v1.88 tried to fix this, but it still happens with
+  v1.93 ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)).
 - Folder drives do not keep Amiga protection bits, comments and dates. AmigaOS cannot open files over 4 GB in them.
 - File names of disk images can have at most 63 characters.
 - [USB sticks](/guides/disks-and-workbench/#usb-sticks) can only be read, must be FAT32 or exFAT, and do not work on the Pi 3 and
@@ -50,14 +53,18 @@ Pi4000 is still in development. These are the limits you are most likely to meet
   ([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
 - Copies from the Amiga to a network drive can be slow. On a Pi 4, a user got about 0.5 MB/s to a Mac, and up to 2 MB/s to a fast USB stick on
   their router ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
-- On a user's Pi 3, the WLAN stopped during long copies from the network share. v1.89 has a likely fix, but it is not tested on a real Pi yet
+- On a user's Pi 3, the WLAN stopped during long copies from the network share. v1.89 has not cured it, and the cause is not known yet
   ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
+- On a user's Pi 4, a network drive was missing again after the first start with v1.93, although `WaitNet` is used
+  ([issue 59](https://github.com/simplemusic-repo/Pi4000/issues/59)).
 - If an upload breaks off, it leaves an incomplete file.
 
 ## Controllers
 
 - On the Pi 4 and 400, many [USB controllers](/guides/picture-sound-controllers/#usb-controllers) should work, but only a few have been tested.
-  The Pi 500 cannot use any yet.
+  The Pi 500 and 5 cannot use any yet.
+- The Pi 500 and 5 take only one Bluetooth controller at a time, so no two players over Bluetooth yet. A second one is refused while the first is
+  connected. A paired controller with Bluetooth LE that does not connect can block the place: switch it off.
 - On a Pi 3, Xbox controllers with a cable give only directions and fire.
 - A USB and a Bluetooth controller go to the same port, so use one at a time.
 
@@ -73,7 +80,9 @@ in Prefs/Time.
 
 ## By model
 
-See [Supported models](/hardware/models/) and [Raspberry Pi 500](/hardware/pi-500/).
+The Raspberry Pi 5 is [experimental](/hardware/pi-5/), and only the newer board, "Rev 1.1", is supported.
+
+See also [Supported models](/hardware/models/) and [Raspberry Pi 500](/hardware/pi-500/).
 
 ## Fixed in newer versions
 
@@ -84,9 +93,8 @@ If you see one of these, [update](/guides/updating/).
 | The buttons of a Bluetooth controller go dead during a game. The fix is tested on a Pi 500 only, with a test version | v1.91 |
 | A paired Bluetooth controller connects, but then only blinks. The fix is tested on a Pi 500 only, with a test version | v1.91 |
 | A PlayStation 4 controller could press a button that nobody pressed, after about 17 minutes over Bluetooth. The fix is tested on a Pi 500 only, with a test version | v1.90 |
-| "Please replace volume" while software is installed to a folder drive. The fix is not tested on a real Pi yet ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)) | v1.88 |
 | An Xbox controller is connected over Bluetooth, but its light blinks and no button works. [Pair it again](/guides/picture-sound-controllers/#bluetooth-controllers) after the update ([issue 60](https://github.com/simplemusic-repo/Pi4000/issues/60)) | v1.87 |
-| A network drive is missing after the first start, although `WaitNet` is used ([issue 59](https://github.com/simplemusic-repo/Pi4000/issues/59)) | v1.84 |
+| A network drive is missing after the first start, although `WaitNet` is used. One user has it again with v1.93 ([issue 59](https://github.com/simplemusic-repo/Pi4000/issues/59)) | v1.84 |
 | Wrong colours in Toki while the screen moves. The fix is not tested on a real Pi yet ([issue 57](https://github.com/simplemusic-repo/Pi4000/issues/57)) | v1.82 |
 | The demo Rampage hangs in its second scene. The fix is not tested on a real Pi yet ([issue 58](https://github.com/simplemusic-repo/Pi4000/issues/58)) | v1.81 |
 | A USB mouse stops after a few seconds on a Pi 4, 400 or 500 ([issue 53](https://github.com/simplemusic-repo/Pi4000/issues/53)) | v1.78 |

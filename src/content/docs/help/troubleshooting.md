@@ -7,7 +7,8 @@ description: Fixes for common Pi4000 problems, and how to make a log.
 
 | What you see | What to do |
 | --- | --- |
-| Black screen, or only the Pi's rainbow picture | On a Pi 4, 400 or 500, try the other HDMI socket first. On a Pi 500, the right one is next to the power socket. If that does not help, see [The screen stays black](#the-screen-stays-black) |
+| Black screen, or only the Pi's rainbow picture | On a Pi 4, 400, 500 or 5, try the other HDMI socket first. On a Pi 500 and 5, the right one is next to the power socket. If that does not help, see [The screen stays black](#the-screen-stays-black) |
+| "Pi4000 does not run on this Raspberry Pi" | You have the older Pi 5, "Rev 1.0", which is [not supported](/hardware/pi-5/#which-board-do-you-have) |
 | No sound | A Pi 3A+, 3B or 3B+ uses the headphone jack at first. For sound over HDMI, set **F11 → Sound → Sound output** to **HDMI**, then **Save**. Also check **Volume** there, and that your monitor has speakers |
 | Scrolling stutters | Set the HDMI output to [720p or 1080p](/guides/picture-sound-controllers/#smooth-scrolling). If it only hitches about every 12 seconds, set [Smooth scrolling](/guides/picture-sound-controllers/#the-small-hitch-every-12-seconds) to **On** |
 | The Pi gets very hot or freezes | See [The Pi gets too hot](#the-pi-gets-too-hot) |
@@ -57,10 +58,11 @@ If it is red although the Pi is cool, try the official power supply.
 | "Software Failure" with DH0 while files are copied | Reset the Amiga, and [update](/guides/updating/) to v1.60 or newer |
 | `CD0:` says "no disk present" with every image | [Update](/guides/updating/) to v1.63 or newer |
 | A USB stick does not appear | Mount it in **F11 → Drives → USB stick**, and give it time. It needs v1.57, a Pi 4, 400 or 500, and [FAT32 or exFAT](/guides/disks-and-workbench/#usb-sticks) |
-| "Please replace volume" while software is installed to a folder drive | [Update](/guides/updating/) to v1.88 or newer |
+| "Please replace volume" while software is installed to a folder drive | Not solved yet ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)). A [log](#make-a-log) helps to find the cause |
 | AmigaVision stays grey | Try another [Kickstart 3.1](/guides/kickstart/#which-file), such as the one for the A1200 |
 | A USB mouse stops after a few seconds | [Update](/guides/updating/) to v1.78 or newer |
-| A USB controller does nothing | On a Pi 4 or 400, [update](/guides/updating/) to v1.72 or newer. See [which ones](/guides/picture-sound-controllers/#usb-controllers) should work. None do on a Pi 500 yet |
+| A USB controller does nothing | On a Pi 4 or 400, [update](/guides/updating/) to v1.72 or newer. See [which ones](/guides/picture-sound-controllers/#usb-controllers) should work. None do on a Pi 500 or 5 yet |
+| The menu says "only one controller" | A Pi 500 or 5 takes one Bluetooth controller at a time. Switch the first one off and wait up to half a minute |
 | A Bluetooth controller is connected, but does nothing | [Update](/guides/updating/) to v1.87 or newer and [pair it again](/guides/picture-sound-controllers/#bluetooth-controllers) |
 | A floppy is missing or does not load | Shorten its name to 63 characters. If a game does not load, switch the floppy turbo off |
 
@@ -68,10 +70,14 @@ For network problems, see [WLAN and network](/guides/network/#if-it-does-not-wor
 
 ## Make a log
 
-1. Put an empty file `log.txt` into `amiga/sys` on the drive **PI4000**.
-2. Start the Pi and repeat the problem.
-3. [Switch off properly](/guides/getting-started/#switch-off-properly). The file now holds what happened.
-4. Delete the file afterwards, because logging slows the Amiga down a little.
+1. Set **F11 → System → Log** to **On**. It works at once, and you do not need **Save**.
+2. Repeat the problem.
+3. [Switch off properly](/guides/getting-started/#switch-off-properly) and put the card into your PC. The log is the file `log.txt` in `amiga/sys` on
+   the drive **PI4000**.
+4. Set **Log** to **Off** afterwards, because logging slows the Amiga down a little.
+
+**No picture, or older than v1.94?** Put an empty file `log.txt` into `amiga/sys` on the drive **PI4000**, then start the Pi. This works as long as you
+have never used the switch in the menu. Before v1.94, delete the file to stop logging.
 
 If copying is slow, [update](/guides/updating/) to v1.62 or newer first. If it still is, make a log while you copy. It shows for every
 second how fast the drives, the SD card and WLAN were. Since v1.64 it also shows where a copy over the network has to wait. For copies,

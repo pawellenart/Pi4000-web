@@ -15,7 +15,7 @@ const RULES = [
 	[/^(KNOWN_ISSUES|ROADMAP)\.md$/, [`${DOCS}help/known-issues.md`, `${DOCS}help/troubleshooting.md`]],
 	[/\/bm_(log|tcpstat)\./, [`${DOCS}help/troubleshooting.md`]],
 	[/^docs\/SETUP\.md$/, [`${DOCS}guides/getting-started.md`, `${DOCS}guides/kickstart.md`, `${DOCS}guides/disks-and-workbench.md`]],
-	[/^docs\/PI500|\/pi500[._]/, [`${DOCS}hardware/pi-500.md`, 'src/data/models.ts']],
+	[/^docs\/PI500|\/pi500[._]/, [`${DOCS}hardware/pi-500.md`, `${DOCS}hardware/pi-5.md`, 'src/data/models.ts']],
 	[/^docs\/ZERO2W/, ['src/data/models.ts', `${DOCS}hardware/models.mdx`]],
 	[/^docs\/NETWORK\.md$|\/bm_(wlan|net|netsvc|anet)\.|^tools\/waitnet\//, [`${DOCS}guides/network.md`]],
 	[/^docs\/CDROM\.md$|\/bm_cd(da)?\./, [`${DOCS}guides/cd-rom.md`]],
@@ -24,13 +24,15 @@ const RULES = [
 	[/^docs\/USB-STICK\.md$|\/bm_(fat|fat_usb|hd|msc|sd|sd_again|sd_cache|sd_emmc2)\.|\/((bm_chip|frf_cpu)_speed|frf_jit_att)\.|^tools\/(bmhd|cpuspeed)\//, [`${DOCS}guides/disks-and-workbench.md`]],
 	[/^machine\/arm\/(aga_(glue|hvs|hdmi|audio|mix|pwm|fx|rgbout|v3d|crop|sync|sharp)|bm_(floppysnd|follow|lockstep|osd_fit))/, [`${DOCS}guides/picture-sound-controllers.md`]],
 	[/^machine\/arm\/(aga_hvs|bm_cfg)\.c$/, ['src/data/menu.ts', `${DOCS}reference/keys-and-menus.md`]],
+	[/\/bm_(update|https|fat_boot)\./, [`${DOCS}guides/updating.md`]],
 	[/\/bm_quick\./, [`${DOCS}guides/getting-started.md`, `${DOCS}help/troubleshooting.md`, 'src/data/menu.ts']],
 	[/^image\/|\/bm_(cfg|default_cfg)\./, [`${DOCS}reference/card-and-config.md`]],
 ];
 // Changes in these files that no rule covers are listed, so that a new feature is not missed.
 const READER_FACING = /^([^/]+\.md|docs\/|image\/|machine\/arm\/)/;
 // bm_native, bm_p256sig: signed modules for programs, with nothing for readers yet (v1.90).
-const IGNORED = /^docs\/(CHANGELOG|AENDERUNGEN|BUILDING|RELEASE-CHECKLIST)\.md$|\/(bm_version|bm_native|bm_p256sig)\.[ch]$/;
+// ext/, bm_inflate, roots.bin: other projects' code and data for the update (v1.94). Their notices are in THIRD_PARTY_NOTICES.md.
+const IGNORED = /^CONTRIBUTING\.md$|^docs\/(CHANGELOG|AENDERUNGEN|BUILDING|RELEASE-CHECKLIST)\.md$|^machine\/arm\/(ext\/|roots\.bin$)|\/(bm_version|bm_native|bm_p256sig|bm_inflate)\.[ch]$/;
 
 const token = process.env.GITHUB_TOKEN;
 

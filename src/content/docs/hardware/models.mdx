@@ -13,8 +13,8 @@ One image fits all supported models and picks the right kernel by itself.
 
 ## Good to know
 
-- **Pi 4, 400 and 500:** only one of the two HDMI sockets is used, HDMI0. If there is no picture, try the other one. On a
-  Pi 500, it is the one next to the power socket.
+- **Pi 4, 400, 500 and 5:** only one of the two HDMI sockets is used, HDMI0. If there is no picture, try the other one. On a
+  Pi 500 and 5, it is the one next to the power socket.
 - **Pi 4, 400 and 500:** since v1.57 you can plug in USB devices at any time. A mouse on a Pi 500 and a
   controller's receiver on a Pi 400 were found again. Not tested with a hub or on a Pi 4 yet. If a device is not found, restart
   the Pi.
@@ -23,7 +23,7 @@ One image fits all supported models and picks the right kernel by itself.
 - **Pi 3 and Zero 2 W:** Xbox controllers with a cable give only directions and fire.
 - **Pi 3A+, 3B and 3B+:** at first, the sound comes from the headphone jack, not from HDMI. See [Sound](/guides/picture-sound-controllers/#sound).
 - **Pi 3B:** WLAN uses the 2.4 GHz band only.
-- **Pi 500:** see [what works on it](/hardware/pi-500/).
+- **Pi 500:** see [what works on it](/hardware/pi-500/). It takes one Bluetooth controller at a time.
 - **Zero 2 W:** it can also drive an old TV over composite. See the
   [notes](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/ZERO2W-COMPOSITE-USB-AUDIO.md).
 
@@ -41,4 +41,5 @@ otg_mode=1
 
 ## Raspberry Pi 5
 
-The Pi 5 is not supported yet. The current image does not start on it.
+Since v1.92, Pi4000 also starts on a Pi 5, but this is experimental. It needs the newer board, "Rev 1.1". The older "Rev 1.0" is not supported.
+One user has it running, and most things are not tested yet. See [Raspberry Pi 5](/hardware/pi-5/) before you try it.
