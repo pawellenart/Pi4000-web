@@ -168,6 +168,7 @@ main kbd {
 .button.primary { background: #fff; border-color: #fff; color: var(--menu-blue); }
 :is(.band, .cta) .button.primary { background: var(--menu-blue); border-color: var(--menu-blue); color: #fff; }
 .button:hover, :is(.band, .cta) .button.primary:hover { background: var(--menu-orange); border-color: var(--menu-orange); color: #000; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .button.kofi { background: var(--menu-orange); border-color: var(--menu-orange); color: #000; }
 .button.kofi:hover { background: #ffb866; border-color: #ffb866; }
 .button.kofi::before {

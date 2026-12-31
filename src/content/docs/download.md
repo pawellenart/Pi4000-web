@@ -8,11 +8,11 @@ head:
 
 Pi4000 is free. All versions are on the project's GitHub page:
 
-<p class="cta"><a class="button primary" href="https://github.com/simplemusic-repo/Pi4000/releases/latest">Go to the latest release</a></p>
+<p class="cta"><a class="button primary" href="https://github.com/simplemusic-repo/Pi4000/releases/latest">Go to the latest release</a> <a class="button kofi" href="https://ko-fi.com/benticker">Support Pi4000 on Ko-fi</a></p>
 
-On that page, open **Assets** and click the file you need.
+On the release page, open **Assets** and click the file you need.
 
-Do you like it? You can [support its developer on Ko-fi](https://ko-fi.com/benticker).
+A tip on Ko-fi is up to you. It goes to Ben Ticker, who develops Pi4000, not to this website.
 
 ## Which file
 
