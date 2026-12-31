@@ -9,6 +9,76 @@ This page is a short version. If there is a newer one, you find it under
 
 To get a new version, see [Updating](/guides/updating/).
 
+## v2.03
+
+- **Up to 16 hard disks**, DH0 to DH15. DH4 and the ones after it appear in **F11 → Drives** as soon as the one before is in use. A set with
+  twelve ran on a user's Pi 400. A few details changed after that, and those were tested on a PC only.
+- **8BitDo's mechanical keyboards** work over their wireless receiver. A user confirmed it on a Pi 4 ([issue 82](https://github.com/simplemusic-repo/Pi4000/issues/82)).
+- **Game launchers made for UAE** can set the CPU speed for each game. [How to switch it on](/guides/disks-and-workbench/#systems-made-for-uae)
+
+## v2.02
+
+- **The menu in French, Italian and Spanish.** Choose it in **F11 → Menu → Language**. You can also
+  [add a language of your own](/reference/keys-and-menus/#menu-language). Tested on a PC only.
+- **Sound in systems made for UAE**, such as Coffin R65, without installing anything. A test version ran on a user's Pi 400.
+  [How to switch it on](/guides/disks-and-workbench/#systems-made-for-uae)
+
+## v2.01
+
+- **256 colours on the Pi 500.** Picasso96 screens with 8 bits stayed grey before. Tested on a Pi 500. After you quit Duke Nukem 3D, the Amiga
+  can stand still. Not tested on a Pi 5 yet.
+- **[Real floppy disks](/guides/disks-and-workbench/#real-floppy-disks) on the Pi 3 and Zero 2 W**, too. Tested on a Zero 2 W.
+- **F12 lists all floppies of a folder**, up to 8192. Before, the list ended after 256. A letter now jumps to the next name that starts with it.
+- **Cheap USB pads in the style of the SNES**, by DragonRise: left and right work now. The user who fixed it tested it on a Pi 400.
+- **The flicker fixer is really on** when the menu says so. On a new card it was off until you saved the display settings once.
+- **An SD card that stops answering** gets its power switched off and on, on the Pi 4 and 400. This helped with a user's card, but it takes about
+  a minute ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)).
+
+## v2.00
+
+- **Real floppy disks**, as a beta: read them from a PC floppy drive on a USB adapter, a Greaseweazle or a DrawBridge.
+  [What you need](/guides/disks-and-workbench/#real-floppy-disks)
+- **Long file names:** names of disk images can now have 95 characters instead of 63.
+- **An LED for the floppy drives** in your own case. [How to set it](/guides/leds/#switch-them-on). Not tested with a real LED yet.
+
+## v1.99
+
+- **Picasso96 stays quick when the CPU is slowed down.** Before, with a setting such as 68020 14 MHz, you could watch windows build up from top to
+  bottom. Not tested on a real Pi yet.
+- **FTP programs that use "active" mode** get their lists and files, such as the one in Directory Opus. A user confirmed it on a Pi 3A+
+  ([issue 71](https://github.com/simplemusic-repo/Pi4000/issues/71)).
+- **Copies of the Switch Pro Controller** that paired, but whose buttons did nothing, may work now. Not tested with such a controller yet.
+- **Replacing a folder on the network share from a Mac** should work at the first try. Not tested with a Mac yet.
+
+## v1.98
+
+- **The search for WLAN networks works on a new card.** Before, it could say "No network found" at once. A user confirmed the fix on a
+  Pi 3B+ ([issue 73](https://github.com/simplemusic-repo/Pi4000/issues/73)).
+- **Bluetooth has a switch** in **F11 → Bluetooth**. Your paired controllers stay paired. Not tested on a real Pi yet.
+- **Big game collections:** no more "not enough memory" with thousands of files in a folder drive. A user confirmed it with GamesMenu on a
+  Pi 3B+ ([issue 65](https://github.com/simplemusic-repo/Pi4000/issues/65)).
+
+## v1.97
+
+- **Xbox controllers pair while WLAN is on** at 2.4 GHz. A user tested it on a Pi 4 with two of them. Not tested on other models yet.
+- **More USB keyboards**, such as adapters for real Amiga keyboards made with an Arduino. Not tested with a real one yet.
+- **A busy SD card** gets more time. The screen then says "SD card is busy, please wait".
+
+## v1.96
+
+- **USB controllers on the Pi 500 and 5**, two at once. A user's GameSir pad works on a Pi 5 ([issue 68](https://github.com/simplemusic-repo/Pi4000/issues/68)). Not
+  tested on a Pi 500 yet.
+- **AHI sound over HDMI**, in 16 or 24 bits. Tested on a Pi 400. [How to set it up](/guides/picture-sound-controllers/#ahi-sound-over-hdmi)
+- **Compatibility**, a switch for software that looks for UAE. It was called "Fake identity" until v2.02.
+- **Four floppies at once** no longer take the memory that WLAN and the hard disk need. Tested on a Pi 500.
+
+## v1.95
+
+- **Long copies from the network share** no longer stop on a user's Pi 3 ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
+- **Faster copying from the network to the SD card** on the Pi 4, 400, 500 and 5. Not measured on a real Pi yet.
+- **Trouble with the SD card is shown** in a line at the bottom of the screen.
+- **Version before** is no longer in the menu. You can still [go back by hand](/guides/updating/#from-the-menu).
+
 ## v1.94
 
 - **Update from the menu.** **F11 → System → Pi4000 update** looks for a newer version, shows what is new and installs it over WLAN. To get
@@ -47,13 +117,13 @@ To get a new version, see [Updating](/guides/updating/).
 ## v1.89
 
 - **Steadier WLAN when you copy a lot from the network share.** Pi4000 now waits when the WLAN chip needs a break. It did not
-  cure the long copies that stop on a user's Pi 3 ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
+  cure the long copies that stopped on a user's Pi 3. v1.95 did ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
 - **Several access points with the same name:** Pi4000 stays with the strongest one.
 
 ## v1.88
 
 - **The SD card gets a second chance**, on all models. If a write fails, Pi4000 starts the card again and repeats it. Before, installing
-  software to a folder drive stopped with "Please replace volume" on a user's Pi 3. There it still does, also with v1.93
+  software to a folder drive stopped with "Please replace volume" on a user's Pi 3. In the end it was one of their SD cards
   ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)).
 
 ## v1.87

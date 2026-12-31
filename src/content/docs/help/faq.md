@@ -23,6 +23,11 @@ No. You need a [supported Raspberry Pi](/hardware/models/), an SD card, a monito
 Nothing. You can download it from [GitHub](https://github.com/simplemusic-repo/Pi4000/releases/latest). Its parts have
 [different licences](/credits/).
 
+### How can I support Pi4000?
+
+On [Ko-fi](https://ko-fi.com/benticker) you can give a tip to Ben Ticker, who develops Pi4000. It is up to you, and everything stays free. Reports about
+what works on your Pi [help too](/help/troubleshooting/#report-a-problem).
+
 ### Are Kickstart, Workbench or games included?
 
 No, they are copyrighted. Pi4000 starts with AROS, a free replacement. For most Amiga software you need
@@ -41,7 +46,7 @@ It is a community site. Pi4000 itself is developed on [GitHub](https://github.co
 ### Which one is best?
 
 - **Pi 4 and 400** can do the most: Bluetooth, many USB controllers, USB sticks and joysticks on the pins.
-- **Pi 500** has the fastest processor. It takes one Bluetooth controller at a time, and cannot use USB controllers or CRT effects yet.
+- **Pi 500** has the fastest processor. It takes one Bluetooth controller at a time and has no CRT effects yet. USB controllers are not tested there yet.
 - **Pi 5** is only [an experiment](/hardware/pi-5/) so far.
 - **Pi 3A+, 3B, 3B+ and Zero 2 W** are slower and cannot use USB sticks. The Pi 3 models are the only ones with sound on the headphone jack.
 
@@ -49,7 +54,7 @@ The [full list](/hardware/models/) shows what works on each model.
 
 ### Does it run on a Pi 5?
 
-On the newer board, "Rev 1.1", since v1.92. This is experimental: one user has it running, and most things are not tested yet. The older
+On the newer board, "Rev 1.1", since v1.92. This is experimental: one user has it running, also with a USB controller, but many things are not tested yet. The older
 board, "Rev 1.0", is not supported. [How to tell them apart](/hardware/pi-5/#which-board-do-you-have)
 
 ## Disks, games and network
@@ -61,7 +66,8 @@ same Kickstart as before.
 
 ### Can I use real floppy disks or CDs?
 
-No, only image files of them: `.adf` for floppies, and `.iso` or `.cue` with `.bin` for CDs.
+Floppies yes, since v2.00: with a PC floppy drive on a USB adapter you can [read them](/guides/disks-and-workbench/#real-floppy-disks), but not write to
+them. This is a beta. CDs only as image files: `.iso`, or `.cue` with `.bin`.
 
 ### Will my games run?
 
@@ -74,8 +80,13 @@ it yet.
 
 ### Which controllers can I use?
 
-Many with Bluetooth or USB, among them those for Xbox, PlayStation and Switch. A Pi 500 takes one Bluetooth controller at a time and none with USB yet. See
+Many with Bluetooth or USB, among them those for Xbox, PlayStation and Switch. A Pi 500 takes one Bluetooth controller at a time. See
 [which ones have been tested](/guides/picture-sound-controllers/#controllers). You can also play with the keyboard.
+
+### Is the menu there in my language?
+
+It speaks English, German, French, Italian and Spanish. Other languages can be added
+[with a text file](/reference/keys-and-menus/#menu-language).
 
 ### Can I use a network cable?
 

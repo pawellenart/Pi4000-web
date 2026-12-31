@@ -50,7 +50,7 @@ some pictures out, but the Amiga runs at full speed. This needs v1.59 or newer.
 ## CRT look
 
 **F11 → Display** has scanlines, a CRT mask, brightness, gamma and a flicker fixer. The CRT effects are not available on
-the Pi 500 and 5 yet.
+the Pi 500 and 5 yet. Before v2.01, the flicker fixer was off on a new card until you saved these settings once.
 
 ## Sound
 
@@ -69,6 +69,19 @@ choose **Save**.
 
 The sound card must be a USB Audio Class 1 device, as most USB sticks and small sound cards are. The menu only shows
 **USB** once a card is found.
+
+### AHI sound over HDMI
+
+Some Amiga programs, mostly music players, use the sound system AHI. Since v1.96 they can play over HDMI in 16 or 24 bits, which sounds better
+than the Amiga's own 8 bits. This was tested on a Pi 400, but not on other models yet. The headphone jack and USB sound cards stay silent.
+
+1. Install [AHI 6](https://aminet.net/package/driver/audio/m68k-amigaos-ahiusr) on the Amiga. With AHI 4 it does not work.
+2. Press **F11 → Drives**, set a free drive such as DH1 to `[tools]`, then **Save**.
+3. In a Shell, type `CD tools:ahi` and then `Execute Install`. Restart the Amiga.
+4. In Prefs/AHI, choose `AGA-STORM HDMI:HiFi 24 bit stereo++` at 48000 Hz for **Unit 0** and **Music unit**, then save there.
+
+To go back, choose a Paula mode in Prefs/AHI. For systems such as Coffin R65, see
+[Systems made for UAE](/guides/disks-and-workbench/#systems-made-for-uae).
 
 ### Floppy drive sounds
 
@@ -89,7 +102,7 @@ with **Stereo** at **Amiga (100%)**. It is off on a new card, and has not been t
 ## Controllers
 
 - **Bluetooth:** [pair it](#bluetooth-controllers) once. The Pi 500 and 5 take one controller at a time.
-- **USB:** plug it in. On the Pi 4 and 400, [many types](#usb-controllers) should work. Not available on the Pi 500 and 5 yet.
+- **USB:** plug it in. On the Pi 4, 400, 500 and 5, [many types](#usb-controllers) should work.
 - **No controller?** Switch on **F11 → Controller → Keyboard joystick** and use the arrow keys
   with Ctrl. With **Arrows+Ctrl+Alt** (since v1.79), Alt is the second fire button, for games that jump with it.
 - **Use the menu with a controller** (since v1.50): choose **F11 → CD32 pad → Menu button**, press Enter and then the
@@ -109,9 +122,9 @@ This works on the Pi 3, Zero 2 W, 4 and 400, and since v1.93 on the Pi 500. On t
 | Controller | State |
 | --- | --- |
 | PlayStation 4 | Works. Use v1.91 or newer, see below |
-| Switch Pro | Works |
+| Switch Pro | Works. Some copies of it paired, but their buttons did nothing. v1.99 tries to fix this. Not tested yet |
 | 8BitDo SN30 Pro | Works in all its modes since v1.80, confirmed on a Pi 400. You may have to pair it once for each mode |
-| Xbox Series X and S, newer Xbox One, others with Bluetooth LE | Since v1.87. One user's Xbox controller works on a Pi 4. Others are not tested yet |
+| Xbox Series X and S, newer Xbox One, others with Bluetooth LE | Since v1.87. An Xbox One controller (model 1708) and one for the Xbox Series (model 1914) work on a Pi 4. Others are not tested yet |
 | Older Xbox One with Bluetooth, and many others | Should work since v1.80. Not tested yet |
 | The first Xbox One, before 2016 | Has no Bluetooth. Use a cable |
 
@@ -123,18 +136,22 @@ This works on the Pi 3, Zero 2 W, 4 and 400, and since v1.93 on the Pi 500. On t
   fixes worked with one PlayStation 4 type controller in a test version on a Pi 500. They are not tested on other models yet.
 - **PlayStation 4, before v1.90:** after about 17 minutes, a damaged signal could press a button that nobody pressed. The fix ran for 44
   minutes in a test version on a Pi 500. It is not tested on other models yet.
+- **An Xbox controller is found, but does not pair?** [Update](/guides/updating/) to v1.97 or newer. A 2.4 GHz WLAN got in its way before. Tested
+  on a Pi 4 only.
+- **Switch Bluetooth off** in the first row of **F11 → Bluetooth** (since v1.98). Your controllers stay paired. Not tested on a real Pi yet.
 - **Forgotten controllers** stay away since v1.83, until you search for them again.
 
 ### USB controllers
 
-The Pi 4 and 400 know many types since v1.72. You can plug them in at any time.
+The Pi 4 and 400 know many types since v1.72, and the Pi 500 and 5 the same ones since v1.96. You can plug them in at any time. On a Pi 500, none
+has been tested yet.
 
 | Controller | State |
 | --- | --- |
 | Wireless Xbox 360 controller | Works with Microsoft's own USB receiver, confirmed on a Pi 400. Only the first controller paired with it is used |
 | Logitech F310 | Works on a Pi 4 with the switch on its back at **D**. **X** is not tested yet |
-| Simple USB joysticks, gamepads and adapters, also with two sockets | An Arduino adapter worked on a Pi 400. Most others are not tested yet |
-| Wired Xbox 360 controllers and similar ones, such as 8BitDo, GameSir and Logitech | An Arduino adapter that acts like one worked on a Pi 400. Real ones are not tested yet |
+| Simple USB joysticks, gamepads and adapters, also with two sockets | An Arduino adapter worked on a Pi 400, and SNES-style pads by DragonRise since v2.01. Most others are not tested yet |
+| Wired Xbox 360 controllers and similar ones, such as 8BitDo, GameSir and Logitech | A GameSir pad works on a Pi 5, and an Arduino adapter that acts like one on a Pi 400. Others are not tested yet |
 | Xbox One and Series, the first Xbox, PlayStation 3, 4 and 5, Switch Pro, all with a cable | Not tested yet |
 
 On a Pi 3, simple USB controllers work. Xbox controllers with a cable give only directions and fire there.
@@ -198,6 +215,17 @@ your own settings for them rest until you switch it off:
 It works with USB and Bluetooth controllers. It has not been tested on a real Pi or with a CD32 game yet. Such games
 also need [extra software on the Amiga](/guides/cd-rom/#cd32-games).
 
+## Keyboards
+
+Nearly every USB keyboard works. These need a newer version:
+
+| Keyboard | State |
+| --- | --- |
+| 8BitDo mechanical keyboards | Work over their wireless receiver since v2.03, confirmed on a Pi 4 |
+| A real Amiga keyboard on an adapter made with an Arduino Leonardo or Pro Micro | Should work since v1.97. Not tested yet |
+
+**No F11 and F12?** Ctrl + Esc opens the menu, and Ctrl + Tab the floppies.
+
 ## Joysticks on the Pi's pins
 
 Since v1.57, the Pi 4 and 400 can read one or two old Commodore or Atari joysticks with a 9-pin plug from the Pi's GPIO pins.
@@ -232,8 +260,8 @@ For high resolutions on the Workbench, up to 1920x1080:
 1. Install Picasso96 and choose the card **uaegfx**.
 2. Choose a `Pi4000:` mode in Prefs/ScreenMode.
 
-This needs a real Kickstart 3.x, not AROS. Remove CyberGraphX first, because Picasso96 does not start next to it. The
-Pi 500 and 5 have no 8-bit modes yet.
+This needs a real Kickstart 3.x, not AROS. Remove CyberGraphX first, because Picasso96 does not start next to it.
+On a Pi 500, modes with 256 colours (8 bit) need v2.01 or newer. They are not tested on a Pi 5 yet.
 
 ### 3D programs
 

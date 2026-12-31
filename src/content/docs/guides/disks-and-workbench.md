@@ -11,7 +11,8 @@ head:
 Copy `.adf` files into `amiga/adf`. Subfolders are fine.
 
 **F12** opens the floppy menu. Left and Right choose the drive, Up and Down the disk, and Enter inserts it.
-`< new blank disk >` makes an empty one.
+`< new blank disk >` makes an empty one. In a long list, a letter jumps to the next name that starts with it, and Shift with Up or Down
+turns a page (since v2.01).
 
 ![The floppy menu](../../../assets/menu-f12.png)
 
@@ -19,11 +20,50 @@ Copy `.adf` files into `amiga/adf`. Subfolders are fine.
   matter to you.
 - **Games on several disks:** put disk 2 into DF1, or change the disk in DF0 when the game asks.
 - **Size:** a normal disk is exactly 901120 bytes and an HD disk 1802240 bytes. Other sizes are not shown.
-- **Long names:** keep file and folder names to 63 characters, including `.adf`.
+- **Long names:** keep file and folder names to 95 characters, including `.adf`. Before v2.00, the limit was 63.
+
+## Real floppy disks
+
+Since v2.00, Pi4000 can read real Amiga disks from a PC floppy drive on a USB adapter.
+
+:::note[Beta, and read only]
+Nothing is ever written to your disks. Users tested it on a Pi 400 and a Zero 2 W. It should also work on a Pi 3, 4 and 500, but this is not
+tested yet.
+:::
+
+You need:
+
+- a 3.5" **PC** floppy drive with its cable and power. A drive from an Amiga does not work yet
+- one of these adapters:
+  - a [Greaseweazle](https://github.com/keirf/greaseweazle/wiki) with the latest firmware
+  - a [DrawBridge](https://amiga.robsmithdev.co.uk) with an FTDI chip and firmware 1.8 or newer. Boards with a CH340 chip and the Arduino Uno
+    do not work yet
+- normal Amiga disks with 880 KB. HD disks do not work yet
+
+1. Plug the adapter into the Pi. A Zero 2 W needs a USB hub for it.
+2. Set **F11 → Drives → Real floppy** to **DF0** or **DF1**, then **Save**. The Pi restarts.
+3. Put in a disk. The first time, it loads about as slowly as on a real Amiga.
+
+The same row in the menu shows how it is going:
+
+| Shown | Meaning |
+| --- | --- |
+| `not found` | There is no adapter on USB |
+| `starting` | The adapter was found. A DrawBridge takes a few seconds |
+| `old firmware` | Update the adapter's firmware on a PC |
+| `no drive` | The adapter answers, but the drive does not. Check its cable and power |
+| `no disk` | All is well, and the drive is empty |
+| `disk in` | There is a disk in the drive |
+
+- **Changing disks:** leave the drive empty for a few seconds, so that Pi4000 notices it.
+- **Some copy-protected games stop while loading**, such as Cannon Fodder. Use their WHDLoad version.
+
+More details are in the project's [notes on real floppies](https://github.com/simplemusic-repo/Pi4000/blob/main/docs/REAL-FLOPPY.md).
 
 ## Hard disks
 
-Pi4000 takes up to four hard disks, DH0 to DH3. **DH0 starts the system.** Each can be one of two kinds:
+Pi4000 takes up to 16 hard disks, DH0 to DH15. Before v2.03 there were four. The menu shows DH4 as soon as DH3 is in use, and so on.
+**DH0 starts the system.** Each can be one of two kinds:
 
 | Kind | Example | In the menu | Good for |
 | --- | --- | --- | --- |
@@ -130,6 +170,16 @@ If you copied `CPUSpeed` to `C:` before v1.66, do step 2 again. The old command 
 
 **The demo 9 Fingers** by Spaceballs needs this earlier. Type `CPUSpeed A1200 CHIP=REAL` in a Shell before you start it with WHDLoad, and
 `CPUSpeed RESTORE` afterwards. It then ran without picture errors on a Pi 400. In the tooltypes it did not help.
+
+## Systems made for UAE
+
+Some ready-made systems and game launchers expect the emulator UAE, such as Coffin R65 or Amiga Game Selector (AGS). For these, set
+**F11 → System → Compatibility** to **UAE**, then **Save**. It then restarts.
+
+- **Sound:** the driver `uae.audio` plays over HDMI. You do not have to install anything. It cannot record.
+- **CPU speed:** launchers can set it for each game with `uae-configuration`. Its other settings have no effect.
+
+Leave it **Off** for everything else. A user tested both on a Pi 400. The versions that came out, v2.02 and v2.03, were tested on a PC only.
 
 ## Old programs and Fast RAM
 

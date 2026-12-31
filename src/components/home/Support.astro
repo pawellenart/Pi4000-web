@@ -1,0 +1,20 @@
+---
+// The one support button of the site. It leads to the developer's own Ko-fi page, as in Pi4000's README.
+---
+
+<section class="band tinted not-content">
+	<div class="support">
+		<div>
+			<h2 id="support">Do you like Pi4000?</h2>
+			<p>Ben Ticker develops it and gives it away for free. A tip on Ko-fi says thank you, and goes to the developer, not to this website.</p>
+		</div>
+		<a class="button kofi" href="https://ko-fi.com/benticker">Support Pi4000 on Ko-fi</a>
+	</div>
+</section>
+
+<style>
+	.band { padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+	.support { display: grid; gap: 1.75rem; justify-items: start; }
+	p { max-width: 38rem; margin-top: 1rem; font-size: 1.1875rem; }
+	@media (min-width: 60rem) { .support { grid-template-columns: 1fr auto; gap: 4.5rem; align-items: center; } }
+</style>

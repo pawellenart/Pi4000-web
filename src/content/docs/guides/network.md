@@ -24,6 +24,8 @@ Pi4000 only uses WLAN. A network cable does not work, even if your Pi has a sock
 Pi4000 can join WPA2 networks with a password, and open ones. It cannot join WPA3-only or WPA2-Enterprise networks. Hidden
 networks do not appear in the list. The Pi 3B only sees 2.4 GHz networks.
 
+**"No network found"?** On a new card, this was a fault. [Update](/guides/updating/) to v1.98 or newer.
+
 ## Copy files from another device
 
 | From | Open |
@@ -60,6 +62,9 @@ Afterwards you can set the DH drive back to **Off**.
 | Genesis, Miami or another one | Asks first |
 
 For your own software, choose the SANA-II device `uaenet.device`, unit 0, with DHCP.
+
+**FTP lists stay empty?** Update to v1.99 or newer, or choose "passive" in the FTP program. The FTP of Directory Opus works for a user since then
+([issue 71](https://github.com/simplemusic-repo/Pi4000/issues/71)). For servers on the internet, "active" also needs a home router that helps with it.
 
 ## Let other devices reach the Amiga
 
@@ -116,8 +121,8 @@ If you pulled the power instead, wait a minute or two. Pi4000 keeps trying the s
 
 A password you have just typed in is not tried again when it looks wrong. Check it and enter it once more.
 
-**The share disappears during a long copy?** On a user's Pi 3, the WLAN stopped when a lot was copied from the share.
-v1.89 has not cured it, and the cause is not known yet ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
+**The share disappears during a long copy?** [Update](/guides/updating/) to v1.95 or newer. On a user's Pi 3, the WLAN stopped when a lot was
+copied from the share, and since then it no longer does ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
 
 **Slow copies from the Amiga to a network drive?** First copy the same files from a PC to that drive. If this is slow too, the drive is
 the reason, as it can be with storage plugged into a router. If not, [make a log](/help/troubleshooting/#make-a-log) during the copy. Since v1.64

@@ -25,8 +25,7 @@ The project tested an update over WLAN on a Pi 400. Not tested on other models y
 Pi4000 only looks for a new version when you open this window.
 
 **The new version does not start?** Put the card into your PC and open the drive **PI4000-BOOT**. Copy everything from its folder `previous`, except
-`files.txt`, over the files next to that folder. This brings back the version before. If v1.94 starts, but you want to go back, you can also
-use **F11 → System → Version before**.
+`files.txt`, over the files next to that folder. This brings back the version before.
 
 ## With the update file
 

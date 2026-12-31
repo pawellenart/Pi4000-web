@@ -12,6 +12,8 @@ Pi4000 is free. All versions are on the project's GitHub page:
 
 On that page, open **Assets** and click the file you need.
 
+Do you like it? You can [support its developer on Ko-fi](https://ko-fi.com/benticker).
+
 ## Which file
 
 | File | Take it when |

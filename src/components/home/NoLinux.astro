@@ -1,7 +1,7 @@
 ---
 // Pi4000 next to the usual way: an emulator on top of Raspberry Pi OS.
 // The processor row comes from start.c and bm_*.c (core 0: 68040, 1: USB, 2: drives and network, 3: chipset).
-// Sizes of the compressed downloads, looked up in December 2026: Pi4000 v1.94 has 7.1 MB, and the Raspberry Pi Imager's list
+// Sizes of the compressed downloads, looked up in December 2026: Pi4000 v2.03 has 7.1 MB, and the Raspberry Pi Imager's list
 // gives 1187 MB for Raspberry Pi OS (64-bit) and 556 MB for the Lite version. Look again when the image grows.
 const AXIS = 1200; // MB, the end of the axis
 const sizes = [
@@ -20,7 +20,7 @@ const rows = [
 	['Switch on', 'Linux starts first. Then you open the emulator, or set it up to open by itself.', 'The Amiga is there after a few seconds. No desktop, no login.'],
 	['Processor', 'The Pi’s four cores also run Linux and its background programs.', 'All four cores work for the Amiga: one is its processor, one its chipset, one looks after USB, and one after drives and WLAN.'],
 	['Settings', 'Some are in the emulator, others in Linux, such as WLAN and Bluetooth.', 'All in one menu. Press <kbd>F11</kbd>, even in the middle of a game.'],
-	['Update', 'Linux and the emulator, each in its own way.', 'Copy a few files to the card on your PC. Your own files stay.'],
+	['Update', 'Linux and the emulator, each in its own way.', 'Choose <b>Pi4000 update</b> in the menu, over WLAN. Your own files stay.'],
 ];
 ---
 

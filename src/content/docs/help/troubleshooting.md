@@ -13,6 +13,8 @@ description: Fixes for common Pi4000 problems, and how to make a log.
 | Scrolling stutters | Set the HDMI output to [720p or 1080p](/guides/picture-sound-controllers/#smooth-scrolling). If it only hitches about every 12 seconds, set [Smooth scrolling](/guides/picture-sound-controllers/#the-small-hitch-every-12-seconds) to **On** |
 | The Pi gets very hot or freezes | See [The Pi gets too hot](#the-pi-gets-too-hot) |
 | Settings are gone after a restart | Choose **F11 → Save** after changing them. If only the display settings and the volume are lost, [update](/guides/updating/) to v1.64 or newer, then set and save them again |
+| A 256-colour screen stays grey on a Pi 500 or 5 | [Update](/guides/updating/) to v2.01 or newer. Not tested on a Pi 5 yet |
+| Only a few keys of an 8BitDo keyboard work | [Update](/guides/updating/) to v2.03 or newer |
 | A new fan or HAT does nothing | Switch [Quick start](/guides/getting-started/#later-starts-are-quicker) off for one start |
 | A keyboard, mouse or controller is missing after the start | Set **F11 → System → Quick start** to **Off**, then **Save**. If the menu does not open, see [The start does not finish](#the-start-does-not-finish) |
 | No drive PI4000 on the PC | It appears after the first start in the Pi. Windows may also need a drive letter, which you set in Disk Management |
@@ -48,6 +50,7 @@ If it is red although the Pi is cool, try the official power supply.
 | What you see | What to do |
 | --- | --- |
 | AROS starts, though my ROM is on the card | Choose it in **F11 → System → Kickstart**, then **Save** |
+| AROS says "Waiting for boot device" | Nothing is wrong. AROS runs, but a new card holds no disk yet. [Add your files](/guides/getting-started/#3-add-your-own-files) and choose them |
 | My ROM is not in the menu | Check its [size](/guides/kickstart/#which-file), and that it is directly in `amiga/rom` |
 | ROM.KEY MISSING | Copy `rom.key` from [Amiga Forever](/guides/kickstart/#roms-from-amiga-forever) into `amiga/rom` |
 | "Insert disk" picture | Correct without a disk. Insert a floppy with F12, or choose a hard disk for DH0 |
@@ -58,13 +61,17 @@ If it is red although the Pi is cool, try the official power supply.
 | "Software Failure" with DH0 while files are copied | Reset the Amiga, and [update](/guides/updating/) to v1.60 or newer |
 | `CD0:` says "no disk present" with every image | [Update](/guides/updating/) to v1.63 or newer |
 | A USB stick does not appear | Mount it in **F11 → Drives → USB stick**, and give it time. It needs v1.57, a Pi 4, 400 or 500, and [FAT32 or exFAT](/guides/disks-and-workbench/#usb-sticks) |
-| "Please replace volume" while software is installed to a folder drive | Not solved yet ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)). A [log](#make-a-log) helps to find the cause |
+| "Please replace volume" or "SD card: no answer" | [Update](/guides/updating/) to v2.01 or newer. If it still happens, use another SD card. For one user, only one of five cards did this ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)) |
+| "SD card is busy, please wait" | Wait, for a minute at most. If you see this often, use another SD card |
+| "Not enough memory" with thousands of files in a folder drive | [Update](/guides/updating/) to v1.98 or newer |
+| A real floppy drive does nothing | Look at **F11 → Drives → Real floppy**. [What its words mean](/guides/disks-and-workbench/#real-floppy-disks) |
 | AmigaVision stays grey | Try another [Kickstart 3.1](/guides/kickstart/#which-file), such as the one for the A1200 |
 | A USB mouse stops after a few seconds | [Update](/guides/updating/) to v1.78 or newer |
-| A USB controller does nothing | On a Pi 4 or 400, [update](/guides/updating/) to v1.72 or newer. See [which ones](/guides/picture-sound-controllers/#usb-controllers) should work. None do on a Pi 500 or 5 yet |
+| A USB controller does nothing | [Update](/guides/updating/): a Pi 4 or 400 needs v1.72 or newer, a Pi 500 or 5 needs v1.96. See [which ones](/guides/picture-sound-controllers/#usb-controllers) should work |
 | The menu says "only one controller" | A Pi 500 or 5 takes one Bluetooth controller at a time. Switch the first one off and wait up to half a minute |
+| No Bluetooth controller is found | **F11 → Bluetooth → Bluetooth** must be **On** |
 | A Bluetooth controller is connected, but does nothing | [Update](/guides/updating/) to v1.87 or newer and [pair it again](/guides/picture-sound-controllers/#bluetooth-controllers) |
-| A floppy is missing or does not load | Shorten its name to 63 characters. If a game does not load, switch the floppy turbo off |
+| A floppy is missing or does not load | [Update](/guides/updating/) to v2.01 or newer, and shorten its name to 95 characters. If a game does not load, switch the floppy turbo off |
 
 For network problems, see [WLAN and network](/guides/network/#if-it-does-not-work).
 

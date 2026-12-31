@@ -13,13 +13,14 @@ Windows, macOS and Linux.
 | `amiga/rom` | [Kickstart ROMs](/guides/kickstart/) |
 | `amiga/adf` | Floppy images, also in subfolders |
 | `amiga/hdf` | Hard disk images, also one folder deeper |
-| `amiga/hdd` | Folders the Amiga sees as hard disks. `tools` has the installers for CD and network, and the commands `CPUSpeed` and `WaitNet` |
+| `amiga/hdd` | Folders the Amiga sees as hard disks. `tools` has the installers for CD, network and [AHI sound](/guides/picture-sound-controllers/#ahi-sound-over-hdmi), and the commands `CPUSpeed` and `WaitNet` |
 | `amiga/iso` | CD images, also one folder deeper |
 | `amiga/config` | The settings file `A4000.uae` |
 | `amiga/scr` | Your screenshots |
 | `amiga/splash` | Your own start picture, `start.png` or `start.jpg` |
 | `amiga/dat` | Pi4000's own files, such as menu settings, the clock and the WLAN password. [LEDs](/guides/leds/) and [joysticks on the Pi's pins](/guides/picture-sound-controllers/#joysticks-on-the-pis-pins) are set here, in `bm-amiga.ini`. So are `quickstart=off` and `smoothscroll=off`, if you cannot reach the menu |
 | `amiga/sys` | `log.txt`, only for [finding faults](/help/troubleshooting/#make-a-log) |
+| `amiga/sys/lang` | Your own [menu languages](/reference/keys-and-menus/#menu-language). Make this folder if you need it |
 | `amiga/bt`, `amiga/wlan` | Firmware for the Pi's radio chip |
 
 ## The settings file

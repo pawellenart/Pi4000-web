@@ -9,7 +9,7 @@ head:
 Since v1.92, Pi4000 also starts on a Raspberry Pi 5. This is **experimental**, and only for the newer board, "Rev 1.1".
 
 :::caution[Hardly tested yet]
-One user reports that v1.94 runs on their Pi 5 ([issue 68](https://github.com/simplemusic-repo/Pi4000/issues/68)). It may not start on yours. For everyday use, take one of the other
+So far, one user has it running on their Pi 5, with v1.94 and v2.00 ([issue 68](https://github.com/simplemusic-repo/Pi4000/issues/68)). It may not start on yours. For everyday use, take one of the other
 [supported models](/hardware/models/).
 :::
 
@@ -41,16 +41,17 @@ The Pi 5 uses the same kernel as the [Pi 500](/hardware/pi-500/), so the same th
 
 | | |
 | --- | --- |
-| Start, picture, keyboard and F11 menu | Work for one user |
-| Mouse, sound over HDMI, WLAN, USB sticks, RTG | Not tested yet |
+| Start, picture, keyboard, mouse and F11 menu | Work for one user |
+| USB controllers | Since v1.96. A GameSir pad works for one user |
+| RTG (Picasso96) | Works for one user. One game stayed grey with v2.00. Screens with 256 colours came with v2.01, but are not tested here yet |
+| Sound over HDMI, WLAN, USB sticks, real floppy drives | Not tested yet |
 | Bluetooth controllers | Since v1.93, one at a time. Not tested yet |
 | Fan in the Pi 5's own socket | Should start at 60 °C and stop below 50 °C, always at full speed. Not tested yet |
 
 ## What is missing
 
-- USB controllers
 - A second Bluetooth controller
-- CRT effects and 8-bit RTG modes
+- CRT effects
 - [LEDs in your own case](/guides/leds/) and [joysticks on the Pi's pins](/guides/picture-sound-controllers/#joysticks-on-the-pis-pins)
 - [Quick start](/guides/getting-started/#later-starts-are-quicker)
 - The **HDMI output** setting has no effect, because the firmware chooses the resolution. **HDMI lockstep** is not there either

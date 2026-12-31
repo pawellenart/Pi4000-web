@@ -1,4 +1,4 @@
-// The F11 menu of Pi4000 v1.94, for the working copy of it on the start page.
+// The F11 menu of Pi4000 v2.03, for the working copy of it on the start page.
 // Areas, rows, choices and their order come from machine/arm/aga_hvs.c and bm_cfg.c.
 // A row without `choices` only shows something, or does something on Enter.
 
@@ -17,7 +17,7 @@ export interface Area {
 	rows: Row[];
 }
 
-export const menuVersion = 'v1.94';
+export const menuVersion = 'v2.03';
 
 export const areas: Area[] = [
 	{
@@ -88,6 +88,13 @@ export const areas: Area[] = [
 				href: '/guides/getting-started/#later-starts-are-quicker',
 				link: 'Later starts are quicker',
 			},
+			{
+				label: 'Compatibility',
+				choices: ['Off', 'UAE (restart)'],
+				text: 'UAE is for systems and game launchers made for the emulator UAE, such as Coffin R65. Their sound then plays over HDMI. Leave it off for everything else. Since v1.96, and until v2.02 it was called Fake identity.',
+				href: '/guides/disks-and-workbench/#systems-made-for-uae',
+				link: 'Systems made for UAE',
+			},
 			{ label: 'Amiga reset', text: 'Resets the Amiga after you press Enter twice. The Pi keeps running.' },
 			{
 				label: 'Log',
@@ -100,13 +107,6 @@ export const areas: Area[] = [
 				label: 'Pi4000 update',
 				shows: 'Enter: look for one',
 				text: 'Since v1.94. Looks for a newer version over WLAN, shows what is new, and installs it if you want. Tested on a Pi 400 only so far.',
-				href: '/guides/updating/#from-the-menu',
-				link: 'Update from the menu',
-			},
-			{
-				label: 'Version before',
-				shows: 'None on the card',
-				text: 'Since v1.94. After an update from the menu, this brings back the version you had before. It does not need WLAN.',
 				href: '/guides/updating/#from-the-menu',
 				link: 'Update from the menu',
 			},
@@ -168,6 +168,13 @@ export const areas: Area[] = [
 			{ label: 'Floppy drives', choices: ['4', '1', '2', '3'], text: 'How many floppy drives the Amiga has. You put disks in with F12.' },
 			{ label: 'Floppy turbo', choices: ['On', 'Off'], text: 'Loads from floppy faster than a real drive. Switch it off for a game that does not load.' },
 			{
+				label: 'Real floppy',
+				choices: ['Off', 'DF0 (restart)', 'DF1 (restart)'],
+				text: 'Since v2.00, as a beta. DF0 or DF1 becomes a real PC floppy drive on a USB adapter, a Greaseweazle or a DrawBridge. It can only read.',
+				href: '/guides/disks-and-workbench/#real-floppy-disks',
+				link: 'Real floppy disks',
+			},
+			{
 				label: 'DH0',
 				choices: ['Off', 'Workbench.hdf', '[Games]', '[tools]'],
 				text: 'The Amiga starts from this hard disk. Names in brackets are plain folders on the SD card. The names here are examples.',
@@ -176,7 +183,7 @@ export const areas: Area[] = [
 			},
 			{ label: 'DH1', choices: ['Off', '[tools]', '[Games]', 'Workbench.hdf'], text: 'A second hard disk. Choose [tools] here to reach the installers for the CD drive and the network.' },
 			{ label: 'DH2', choices: ['Off', '[Games]', '[tools]', 'Workbench.hdf'], text: 'A third hard disk.' },
-			{ label: 'DH3', choices: ['Off', '[Games]', '[tools]', 'Workbench.hdf'], text: 'A fourth hard disk.' },
+			{ label: 'DH3', choices: ['Off', '[Games]', '[tools]', 'Workbench.hdf'], text: 'A fourth hard disk. Since v2.03 there can be 16. DH4 appears here once DH3 is in use, and so on.' },
 			{ label: 'CD0', choices: ['Empty', 'AmigaOS.iso'], text: 'Puts a disc image from amiga/iso into the CD drive. It changes at once. The name here is an example.', href: '/guides/cd-rom/', link: 'CD-ROM drive' },
 			{ label: 'CD0 automatic', choices: ['Off', 'On'], text: 'Since v1.48. Pi4000 then sets up the CD drive by itself at every start. Not tested on a real Pi yet.', href: '/guides/cd-rom/#the-simplest-way', link: 'The simplest way' },
 			{ label: 'USB stick', choices: ['7.4 GB: mount', 'MYSTICK: eject'], text: 'Since v1.57, on the Pi 4, 400 and 500 only. Enter puts the stick on the Workbench. Eject it here before you pull it out. The size and name here are examples.', href: '/guides/disks-and-workbench/#usb-sticks', link: 'USB sticks' },
@@ -262,7 +269,8 @@ export const areas: Area[] = [
 		name: 'Bluetooth',
 		text: 'Wireless controllers. The Pi 500 and 5 take one at a time.',
 		rows: [
-			{ label: 'Bluetooth', shows: 'ready', text: 'Shows whether a controller is connected.' },
+			{ label: 'Bluetooth', choices: ['On', 'Off'], text: 'Since v1.98. Switches Bluetooth on or off at once, without Save. Your controllers stay paired. Not tested on a real Pi yet.' },
+			{ label: 'Status', shows: 'ready', text: 'Shows whether a controller is connected.' },
 			{ label: 'Search controllers', choices: ['Enter'], text: 'Put the controller into pairing mode first. After about 15 seconds the controllers nearby are listed. Choose one to pair it. Next time it connects by itself.', href: '/guides/picture-sound-controllers/#bluetooth-controllers', link: 'Bluetooth controllers' },
 			{ label: 'Paired', choices: ['1'], text: 'How many controllers Pi4000 knows. Enter makes it forget them all, after asking. Since v1.83 they then stay away until you search for them again.' },
 		],
@@ -322,7 +330,7 @@ export const areas: Area[] = [
 	{
 		name: 'Menu',
 		text: 'The menu itself.',
-		rows: [{ label: 'Language', choices: ['English', 'Deutsch'], text: 'English or German.' }],
+		rows: [{ label: 'Language', choices: ['English', 'Deutsch', 'Español', 'Français', 'Italiano'], text: 'English or German, and since v2.02 Spanish, French and Italian. You can add another one with a text file.', href: '/reference/keys-and-menus/#menu-language', link: 'Menu language' }],
 	},
 ];
 

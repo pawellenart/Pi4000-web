@@ -48,7 +48,8 @@ Do not switch off until the welcome window appears.
 
 ![The welcome window, which lists the folders for your own files](../../../assets/welcome.png)
 
-Press Enter on **Continue**. The Amiga is running, with the free AROS.
+Press Enter on **Continue**. The Amiga is running, with the free AROS. It may say "Waiting for boot device". That is fine: a new card holds no disk
+yet, so go on with [step 3](#3-add-your-own-files).
 
 :::tip[No picture?]
 A Pi 4, 400, 500 or 5 has two HDMI sockets, and Pi4000 uses only the first one, HDMI0. On a Pi 500 and 5, it is the one next to the power

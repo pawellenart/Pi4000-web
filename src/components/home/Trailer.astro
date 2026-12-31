@@ -1,0 +1,90 @@
+---
+// The trailer. Nothing is loaded from YouTube before you press play; without JavaScript the picture is a link.
+// The picture is our own, because YouTube's shows the red and white ball, a registered trademark.
+import logo from '../../assets/logo.svg?url';
+
+const id = 'jId_QiiHemU';
+---
+
+<section class="band tinted not-content">
+	<div class="trailer">
+		<div class="words">
+			<h2 id="trailer">See it in two and a half minutes</h2>
+			<p>The trailer by Ben Ticker, who develops Pi4000. It shows the start, games and demos, the menu and the languages.</p>
+			<p class="small">The video comes from YouTube and only loads when you press play. Its game scenes were captured on a PC.</p>
+		</div>
+		<div class="screen" data-video={id}>
+			<a href={`https://www.youtube.com/watch?v=${id}`} aria-label="Play the Pi4000 trailer, 2 minutes 33 seconds">
+				<img src={logo} alt="" width="8" height="3" />
+				<span class="play" aria-hidden="true">
+					<svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor"><path d="M3 1h2v1h1v1h2v1h1v1h1v2H9v1H8v1H6v1H5v1H3z" /></svg>
+				</span>
+				<span class="time" aria-hidden="true">Trailer 2:33</span>
+			</a>
+		</div>
+	</div>
+</section>
+
+<script>
+	const screen = document.querySelector<HTMLElement>('[data-video]')!;
+	const play = () => {
+		const frame = document.createElement('iframe');
+		frame.src = `https://www.youtube-nocookie.com/embed/${screen.dataset.video}?autoplay=1&rel=0`;
+		frame.title = 'Pi4000 trailer on YouTube';
+		frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+		frame.allowFullscreen = true;
+		frame.referrerPolicy = 'strict-origin-when-cross-origin';
+		screen.replaceChildren(frame);
+		frame.focus();
+	};
+	screen.querySelector('a')!.addEventListener('click', (e) => {
+		if (e.ctrlKey || e.metaKey || e.shiftKey) return; // a new tab, as asked
+		e.preventDefault();
+		play();
+	});
+</script>
+
+<style>
+	.trailer { display: grid; gap: 2rem; }
+	.words p { max-width: 34rem; margin-top: 1rem; font-size: 1.1875rem; }
+	.words .small { color: var(--soft); font-size: 0.9375rem; line-height: 1.55; }
+	.screen { aspect-ratio: 16 / 9; border: 3px solid #fff; outline: 1px solid var(--line-strong); background: #050512; }
+	.screen :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+	/* copper bars on night blue, like the start of the page */
+	a {
+		--blue: #00234a 0 11%, #003a78 0 22%, #0055aa 0 33%, #3b8ae0 0 44%, #9cc8fb 0 56%, #3b8ae0 0 67%, #0055aa 0 78%, #003a78 0 89%, #00234a 0;
+		--orange: #4a1e00 0 11%, #8a3f00 0 22%, #c96200 0 33%, #ff8800 0 44%, #ffd08a 0 56%, #ff8800 0 67%, #c96200 0 78%, #8a3f00 0 89%, #4a1e00 0;
+		position: relative;
+		display: grid;
+		grid-template-rows: 56% 44%;
+		place-items: center;
+		height: 100%;
+		background:
+			linear-gradient(var(--blue)) 0 66% / 100% 8% no-repeat,
+			linear-gradient(var(--orange)) 0 77.5% / 100% 8% no-repeat,
+			linear-gradient(var(--blue)) 0 89% / 100% 8% no-repeat,
+			linear-gradient(#050512, #14102e);
+		color: #fff;
+	}
+	a img { width: 44%; max-width: none; height: auto; margin-top: 4%; border: 0; outline: 0; }
+	/* a raised Workbench gadget */
+	.play {
+		display: grid;
+		place-items: center;
+		width: clamp(4rem, 15%, 6.5rem);
+		aspect-ratio: 1;
+		margin-top: -4%;
+		border: 4px solid;
+		border-color: #fff #001f45 #001f45 #fff;
+		outline: 1px solid #000;
+		background: var(--menu-blue);
+		color: #fff;
+	}
+	.play svg { width: 60%; }
+	a:hover .play { background: var(--menu-orange); color: #000; }
+	a:active .play { border-color: #001f45 #fff #fff #001f45; }
+	.time { position: absolute; right: 0.75rem; bottom: 0.75rem; padding: 0.375rem 0.5rem 0.25rem; background: #000; color: #fff; font: 16px/1 var(--menu-font); }
+	@media (min-width: 60rem) {
+		.trailer { grid-template-columns: 5fr 8fr; gap: 4.5rem; align-items: center; }
+	}
+</style>

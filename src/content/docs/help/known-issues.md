@@ -16,6 +16,9 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 - Some programs that work a lot in Chip RAM are slow, as on a real A4000. In the one report so far, **Chip RAM speed** set to
   Fast did not help ([issue 24](https://github.com/simplemusic-repo/Pi4000/issues/24)).
 - Kickstart 1.3 has hardly been tested.
+- Games with the copy protection Rob Northen Copylock, such as Cannon Fodder, stop while loading, from an image or a real floppy. Use their WHDLoad
+  version.
+- On a Pi 500, the Amiga can stand still after you quit Duke Nukem 3D on a screen with 256 colours.
 - On a user's Pi 4, Doom shows picture faults and quits after a few seconds ([issue 67](https://github.com/simplemusic-repo/Pi4000/issues/67)).
 - Pi4000 does not emulate a CD32 or CDTV. [CD32 games](/guides/cd-rom/#cd32-games) need extra software on the Amiga, and none has been
   tested.
@@ -26,10 +29,11 @@ Pi4000 is still in development. These are the limits you are most likely to meet
   ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
 - Hard disk files of 1 GiB or more that were formatted with v1.48 or older are only partly used by Kickstart 3.1. For the
   full size, make a new disk and copy the files over.
-- On a user's Pi 3, installing software to a folder drive stops with "Please replace volume". v1.88 tried to fix this, but it still happens with
-  v1.93 ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)).
+- Some SD cards stop in the middle of writing. This happened with one 128 GB card of a user, on a Pi 3 and a Pi 4. Four other cards were fine.
+  Since v2.01, a Pi 4 or 400 brings such a card back after about a minute ([issue 62](https://github.com/simplemusic-repo/Pi4000/issues/62)). Better use another card.
+- [Real floppy disks](/guides/disks-and-workbench/#real-floppy-disks) are a beta. They can only be read, and only with 880 KB.
 - Folder drives do not keep Amiga protection bits, comments and dates. AmigaOS cannot open files over 4 GB in them.
-- File names of disk images can have at most 63 characters.
+- File names of disk images can have at most 95 characters.
 - [USB sticks](/guides/disks-and-workbench/#usb-sticks) can only be read, must be FAT32 or exFAT, and do not work on the Pi 3 and
   Zero 2 W. On a Pi 4, it can take a while until one appears.
 - If you pull the power right after saving, the last changes are lost. With a hard disk image on a Pi 4, 400 or 500, this can be up to
@@ -53,16 +57,15 @@ Pi4000 is still in development. These are the limits you are most likely to meet
   ([issue 21](https://github.com/simplemusic-repo/Pi4000/issues/21)).
 - Copies from the Amiga to a network drive can be slow. On a Pi 4, a user got about 0.5 MB/s to a Mac, and up to 2 MB/s to a fast USB stick on
   their router ([issue 36](https://github.com/simplemusic-repo/Pi4000/issues/36)).
-- On a user's Pi 3, the WLAN stopped during long copies from the network share. v1.89 has not cured it, and the cause is not known yet
-  ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)).
+- SFTP in Directory Opus 5 does not work for a user on a Pi 3A+ ([issue 89](https://github.com/simplemusic-repo/Pi4000/issues/89)). Normal FTP does.
 - On a user's Pi 4, a network drive was missing again after the first start with v1.93, although `WaitNet` is used
   ([issue 59](https://github.com/simplemusic-repo/Pi4000/issues/59)).
 - If an upload breaks off, it leaves an incomplete file.
 
 ## Controllers
 
-- On the Pi 4 and 400, many [USB controllers](/guides/picture-sound-controllers/#usb-controllers) should work, but only a few have been tested.
-  The Pi 500 and 5 cannot use any yet.
+- On the Pi 4, 400, 500 and 5, many [USB controllers](/guides/picture-sound-controllers/#usb-controllers) should work, but only a few have been
+  tested, and none on a Pi 500.
 - The Pi 500 and 5 take only one Bluetooth controller at a time, so no two players over Bluetooth yet. A second one is refused while the first is
   connected. A paired controller with Bluetooth LE that does not connect can block the place: switch it off.
 - On a Pi 3, Xbox controllers with a cable give only directions and fire.
@@ -72,6 +75,9 @@ Pi4000 is still in development. These are the limits you are most likely to meet
 
 A HAT or a PoE fan that you add later is not found until you switch
 [Quick start](/guides/getting-started/#later-starts-are-quicker) off for one start.
+
+Without a hard disk, the keyboard did nothing for about 20 seconds after the start on a user's Zero 2 W, with v2.01 or newer
+([issue 91](https://github.com/simplemusic-repo/Pi4000/issues/91)).
 
 ## Clock
 
@@ -90,6 +96,14 @@ If you see one of these, [update](/guides/updating/).
 
 | Problem | Fixed in |
 | --- | --- |
+| Only a few keys work on an 8BitDo mechanical keyboard ([issue 82](https://github.com/simplemusic-repo/Pi4000/issues/82)) | v2.03 |
+| F12 shows only some of the floppies in a big folder ([issue 84](https://github.com/simplemusic-repo/Pi4000/issues/84)) | v2.01 |
+| Picasso96 screens with 256 colours stay grey on a Pi 500. The fix is not tested on a Pi 5 yet | v2.01 |
+| Interlaced screens flicker on a new card, although **Flicker fixer** is on ([issue 80](https://github.com/simplemusic-repo/Pi4000/issues/80)) | v2.01 |
+| A disk image with a long name "could not be read" ([issue 77](https://github.com/simplemusic-repo/Pi4000/issues/77)) | v2.00 |
+| "No network found" when no network is saved yet ([issue 73](https://github.com/simplemusic-repo/Pi4000/issues/73)) | v1.98 |
+| "Not enough memory" with thousands of files in a folder drive ([issue 65](https://github.com/simplemusic-repo/Pi4000/issues/65)) | v1.98 |
+| WLAN stops during long copies from the network share on a Pi 3 ([issue 61](https://github.com/simplemusic-repo/Pi4000/issues/61)) | v1.95 |
 | The buttons of a Bluetooth controller go dead during a game. The fix is tested on a Pi 500 only, with a test version | v1.91 |
 | A paired Bluetooth controller connects, but then only blinks. The fix is tested on a Pi 500 only, with a test version | v1.91 |
 | A PlayStation 4 controller could press a button that nobody pressed, after about 17 minutes over Bluetooth. The fix is tested on a Pi 500 only, with a test version | v1.90 |
